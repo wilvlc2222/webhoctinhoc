@@ -1495,8 +1495,9 @@ html.eink .settings-btn[aria-expanded="true"] { background: #000; color: #fff; }
    rows of two, so the left and right columns line up. */
 .lesson-body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 0; }
 .lesson-body .t { font-size: 19px; line-height: 1.2; }
-.lesson-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.lesson-meta .stars { flex: none; margin-left: auto; }
+.lesson-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; }
+/* 15-star lessons (Lớp 5 bài 4) are wider than a phone card: let the bar wrap instead of sticking out */
+.lesson-meta .stars { flex: 0 1 auto; min-width: 0; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
 .lesson-body .star-ico { width: 16px; height: 16px; }
 .lesson-body .star-count { font-size: 13px; }
 .lesson-flat .lesson-item { margin-bottom: 8px; }
