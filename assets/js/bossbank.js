@@ -100,5 +100,41 @@ window.BOSS_EXTRA = {
     { t: 'Lấy hình ảnh trên mạng để dùng thì không cần ghi nguồn.', ok: false },
     { t: 'Khi đang làm sản phẩm, tác giả cần giữ bí mật sản phẩm của mình.', ok: true },
     { t: 'Truy cập nội dung của người khác khi chưa được phép, dù vô tình hay cố ý, đều là sai.', ok: true }
+  ],
+  /* Lớp 3, chủ đề 2 (Bài 6. Khám phá thông tin trên Internet) */
+  '3-2': [
+    { q: 'Khi truy cập Internet, em có thể xem những gì?', options: ['Tin tức và chương trình giải trí như phim hoạt hình, ca nhạc.', 'Chỉ xem được giờ.', 'Không xem được gì.'], answer: 0 },
+    { q: 'Ba của Khoa đọc tin tức trong nước và thế giới trên Internet bằng thiết bị nào?', options: ['Điện thoại thông minh', 'Nồi cơm điện', 'Quạt máy'], answer: 0 },
+    { q: 'Muốn xem chương trình giải trí trên Internet bằng ti vi, ti vi cần có gì?', options: ['Kết nối Internet', 'Cái loa thật to', 'Ăng-ten hình con bướm'], answer: 0 },
+    { q: 'Internet được ví như cái gì?', options: ['Kho thông tin khổng lồ', 'Cái tủ đựng quần áo', 'Hộp bút'], answer: 0 },
+    { q: 'Thông tin trên Internet có đặc điểm nào?', options: ['Đa dạng, phong phú và được cập nhật thường xuyên.', 'Lúc nào cũng đúng.', 'Không bao giờ thay đổi.'], answer: 0 },
+    { q: 'Em muốn xem dự báo thời tiết tuần tới. Em có thể tìm ở đâu?', options: ['Trên Internet', 'Trong hộp bút', 'Trong tủ lạnh'], answer: 0 },
+    { q: 'Trang thông tin nào không phù hợp với em?', options: ['Trang có nội dung bạo lực.', 'Trang về trò chơi dân gian.', 'Trang về lịch sử, địa lí.'], answer: 0 },
+    { q: 'Vào Internet, em gặp hình ảnh làm em sợ. Em nên làm gì?', options: ['Tắt đi và kể với ba má hoặc thầy cô.', 'Xem tiếp cho biết.', 'Gửi cho bạn cùng xem.'], answer: 0 },
+    { q: 'Internet có thể giúp em việc nào dưới đây?', options: ['Gọi video hỏi thăm ông bà ở xa.', 'Quét nhà giùm má.', 'Tưới cây ngoài vườn.'], answer: 0 },
+    { t: 'Không phải thông tin nào trên Internet cũng phù hợp với các em.', ok: true },
+    { t: 'Thông tin trên Internet luôn đáng tin cậy và luôn chính xác.', ok: false },
+    { t: 'Khi dùng Internet, em cần được thầy cô hoặc ba má cho phép và hướng dẫn.', ok: true },
+    { t: 'Có những thông tin không có sẵn trong máy tính nhưng tìm thấy được trên Internet.', ok: true },
+    { t: 'Trên Internet chỉ có tin tức, không có phim hoạt hình hay ca nhạc.', ok: false },
+    { t: 'Gặp trang có nội dung khó hiểu, em có thể nhờ người lớn giúp tìm trang phù hợp.', ok: true }
+  ],
+  /* Lớp 3, chủ đề 3 (Bài 7. Sắp xếp để dễ tìm) */
+  '3-3': [
+    { q: 'Vì sao nên sắp xếp đồ vật hợp lí?', options: ['Để quản lí dễ hơn và tìm nhanh hơn.', 'Để người khác khó tìm thấy.', 'Để đồ vật đẹp hơn.'], answer: 0 },
+    { q: 'Sắp xếp là gì?', options: ['Phân loại đồ vật, dữ liệu vào các nhóm có đặc điểm chung.', 'Bỏ hết đồ vật vào một hộp.', 'Vứt bỏ đồ vật cũ.'], answer: 0 },
+    { q: 'Đồ vật nào thuộc nhóm bộ phận của máy tính?', options: ['Bàn phím', 'Nồi cơm điện', 'Máy sấy tóc'], answer: 0 },
+    { q: 'Đồ vật nào thuộc nhóm đồ điện trong nhà?', options: ['Tủ lạnh', 'Chuột máy tính', 'Màn hình máy tính'], answer: 0 },
+    { q: 'Con vật nào sống dưới nước?', options: ['Cá mập', 'Sư tử', 'Ngựa'], answer: 0 },
+    { q: 'Con vật nào sống trong rừng?', options: ['Voi', 'Mèo', 'Chó'], answer: 0 },
+    { q: 'Quyển Toán 3 nên xếp vào ngăn nào của giá sách?', options: ['Sách giáo khoa', 'Truyện, thơ', 'Vở viết'], answer: 0 },
+    { q: 'Quyển Truyện cổ tích nên xếp vào ngăn nào của giá sách?', options: ['Truyện, thơ', 'Sách giáo khoa', 'Vở viết'], answer: 0 },
+    { q: 'Nhóm xe buýt, xe hơi, vợt cầu lông, xe jeep: đồ chơi nào bị xếp nhầm?', options: ['Vợt cầu lông', 'Xe buýt', 'Xe jeep'], answer: 0 },
+    { q: 'Cà rốt thuộc nhóm nào?', options: ['Củ', 'Trái', 'Rau'], answer: 0 },
+    { q: 'Mồng tơi thuộc nhóm nào?', options: ['Rau', 'Củ', 'Trái'], answer: 0 },
+    { t: 'Tìm cục gôm trong khay đã chia ngăn nhanh hơn tìm trong đống đồ lộn xộn.', ok: true },
+    { t: 'Khi đồ vật đã được sắp xếp, muốn tìm một đồ vật em chỉ cần tìm trong nhóm tương ứng.', ok: true },
+    { t: 'Nhóm càng nhiều đồ vật thì tìm càng nhanh.', ok: false },
+    { t: 'Các số từ 1 đến 20 có thể xếp thành nhóm số chẵn và nhóm số lẻ.', ok: true }
   ]
 };

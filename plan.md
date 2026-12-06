@@ -51,10 +51,14 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
 - [x] **Bài 1. Thông tin và quyết định** (`lop3/bai01.html`, 8 phần, 6 sao): nối thông tin – quyết định, xếp câu
   thông tin / quyết định, câu hỏi vai trò của thông tin, xếp ba dạng thông tin (hình cổng trường), luyện tập, trò
   chơi bỏ rác đúng thùng. `fit.html?pages=all&solve=1`: 36 trang ALL OK. Master cần đọc duyệt câu chữ.
-- [ ] Bài 2–7 (có đủ trong PDF mẫu), mỗi bài một phiên, theo thứ tự.
+- [x] **Bài 2–7** (2026-12-06, một phiên): bai02 (5 sao), bai03 (6), bai04 (8), bai05 Sử dụng bàn phím (9: khu vực,
+  tìm hàng phím, ngón tay, Kiran, kết quả, 3 khoá tutor, luyện tập), bai06 Khám phá thông tin trên Internet (7: mô
+  phỏng tìm trong máy và trên Internet), bai07 Sắp xếp để dễ tìm (8: tìm cục gôm trong đống lộn xộn và trong khay,
+  sáu bài xếp nhóm). Ghi chép sách: `docs/sgk/lop3-bai02..07.md`. Bỏ hết emoji / kí hiệu dingbat ở lop3 (Kindle có
+  thể không hiện). `fit.html?pages=all&solve=1`: 42 trang ALL OK. Master cần đọc duyệt câu chữ.
 - [ ] Bài 8 (thiếu nửa sau) và Bài 9–16: PDF mẫu không có; cần sách đầy đủ (Hành trang số, master tạo tài khoản) hoặc tóm tắt VietJack.
-- [ ] Solo BOSS lớp 3: chủ đề 1 hiện chỉ có câu hỏi của Bài 1 (ít hơn 20 câu → BOSS ít HP hơn); đủ khi xong Bài 1–5
-  hoặc thêm `BOSS_EXTRA['3-1']`.
+- [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
+  thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
 - [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
 - Ghi chú: `sync.js` không còn đếm lượt vào khi xem thử trên localhost (trước đây mỗi lần xem thử cộng 1 lượt vào Sheet thật).
 

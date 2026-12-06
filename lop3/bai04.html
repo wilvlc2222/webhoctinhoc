@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4. Làm việc với máy tính – Tin học 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css?v=1206a">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f6fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin học vui">
+<script src="../assets/js/errbox.js?v=1114j"></script>
+<script src="../assets/js/icons.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1206a"></script>
+<script src="../assets/js/widgets.js?v=1114j"></script>
+<style>
+  /* Bài 4 (lớp 3): mouse picture, power-on box, practice desktop (click, right-click, drag, double-click, close) */
+  .story { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 10px; }
+  .story b.q { display: block; margin-bottom: 4px; }
+  .tips { margin: 6px 0; padding-left: 22px; }
+  .tips li { margin: 3px 0; }
+  .mouse-pic { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+  .ops { margin: 0; padding-left: 20px; font-size: 16px; }
+  .ops li { margin: 4px 0; }
+  .ops b { color: #1971c2; }
+  html.eink .ops b { color: #000; }
+  /* power on */
+  .pc-on { display: flex; gap: 16px; align-items: flex-end; justify-content: center; margin: 6px 0; }
+  .pc-mon { width: 300px; }
+  .pc-scr { position: relative; height: 170px; border: 10px solid #343a40; border-radius: 8px; background: #111; overflow: hidden; }
+  .pc-scr.on { background: #5c7cfa; }
+  .pc-scr .boot { color: #fff; font-weight: 800; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .pc-foot { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; }
+  .pc-stand { width: 80px; height: 14px; margin: 0 auto; background: #343a40; border-radius: 0 0 8px 8px; }
+  .pc-tower { width: 90px; height: 200px; background: #343a40; border-radius: 8px; display: flex; flex-direction: column; align-items: center; padding-top: 18px; gap: 10px; }
+  .pc-tower i { display: block; width: 60px; height: 6px; background: #868e96; border-radius: 3px; }
+  .pwr { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #adb5bd; background: #495057; color: #fff; font-size: 20px; cursor: pointer; }
+  .pwr.small { width: 30px; height: 30px; font-size: 14px; }
+  .pwr.on { background: #2f9e44; border-color: #8ce99a; }
+  .mini-desk { position: absolute; inset: 0; display: none; }
+  .pc-scr.on.ready .mini-desk { display: block; }
+  .mini-desk span { position: absolute; width: 22px; height: 22px; border-radius: 4px; background: #fff; }
+  .mini-desk .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #364fc7; }
+  .mini-desk .st { position: absolute; left: 4px; bottom: 2px; width: 14px; height: 14px; background: #fff; }
+  .mini-desk em { position: absolute; font-style: normal; font-weight: 800; font-size: 13px; color: #fff; background: rgba(0,0,0,.45); padding: 1px 6px; border-radius: 6px; }
+  html.eink .pc-scr, html.eink .pc-scr.on { background: #fff; border-color: #000; }
+  html.eink .pc-scr .boot { color: #000; }
+  html.eink .pc-tower, html.eink .pc-stand { background: #fff; border: 3px solid #000; }
+  html.eink .pwr.on { background: #000; }
+  html.eink .mini-desk span, html.eink .mini-desk .st { border: 2px solid #000; }
+  html.eink .mini-desk .bar { background: #fff; border-top: 2px solid #000; }
+  html.eink .mini-desk em { background: #fff; color: #000; border: 1px solid #000; }
+  /* practice desktop */
+  .desk { position: relative; width: 520px; height: 300px; background: #5c7cfa; border-radius: 8px; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .dicon { position: absolute; width: 84px; height: 78px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 4px;
+    color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.15; border: 2px solid transparent; border-radius: 6px; cursor: default; }
+  .dicon .g { width: 38px; height: 38px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; flex: 0 0 auto; }
+  .dicon.sel { background: rgba(255,255,255,.3); border-color: #fff; }
+  .dicon.drag { opacity: .8; z-index: 5; }
+  .g.pc { background: #4dabf7; } .g.bin { background: #adb5bd; } .g.fold { background: #fab005; } .g.word { background: #1c7ed6; border: 2px solid #fff; }
+  .g.web { background: #f03e3e; border-radius: 50%; } .g.pdf { background: #e8590c; } .g.ppt { background: #d9480f; } .g.img { background: #12b886; }
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #364fc7; }
+  .taskbar .st { position: absolute; left: 6px; top: 6px; width: 18px; height: 18px; background: #fff; border-radius: 2px; }
+  .ctx { position: absolute; z-index: 8; background: #fff; color: #222; border: 1px solid #868e96; box-shadow: 2px 2px 6px rgba(0,0,0,.3); font-size: 13px; min-width: 120px; padding: 3px 0; }
+  .ctx div { padding: 2px 12px; }
+  .ctx hr { border: 0; border-top: 1px solid #dee2e6; margin: 2px 0; }
+  .dwin { position: absolute; left: 30px; top: 18px; right: 30px; bottom: 44px; z-index: 7; background: #fff; border: 2px solid #1c7ed6; border-radius: 4px; display: flex; flex-direction: column; }
+  .dwin .tb { background: #1c7ed6; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding-left: 8px; }
+  .dwin .x { width: 40px; height: 28px; border: 0; background: #e03131; color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; }
+  .dwin .bd { flex: 1; margin: 10px 30px; border: 1px solid #ced4da; background: #f8f9fa; color: #868e96; font-size: 13px; padding: 8px; }
+  .desk-tasks { margin: 0 0 6px; padding-left: 22px; font-size: 16px; }
+  .desk-tasks li.ok { text-decoration: line-through; color: var(--muted, #666); }
+  .desk-tasks li.ok::after { content: " √"; color: #2f9e44; text-decoration: none; }
+  html.eink .desk { background: #fff; border: 3px solid #000; }
+  html.eink .dicon { color: #000; }
+  html.eink .dicon .g { background: #fff; color: #000; border: 2px solid #000; }
+  html.eink .dicon.sel { background: #fff; border: 3px dashed #000; }
+  html.eink .taskbar { background: #fff; border-top: 2px solid #000; }
+  html.eink .taskbar .st { border: 2px solid #000; }
+  html.eink .dwin, html.eink .dwin .tb { border-color: #000; }
+  html.eink .dwin .tb { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  html.eink .dwin .x { background: #000; }
+</style>
+</head>
+<body>
+<header class="topbar lesson-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Về trang chính"><span class="ico" id="brand-ico"></span></a>
+    <div class="lesson-title">
+      <div class="lesson-kicker">Lớp 3 · Chủ đề 1. Máy tính và em</div>
+      <h1>Bài 4. Làm việc với máy tính</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="stars" data-stars-for="l3-b04" data-stars-total="8"></span>
+      <span class="who">Bạn: <b data-current-name>Khách</b></span>
+      <button class="btn btn-small" id="eink-toggle" aria-pressed="false">Màn hình mực</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. KHỞI ĐỘNG -->
+  <section class="step" data-title="Khởi động">
+    <div class="step-head"><span class="phase phase-start">Khởi động</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="card goals">
+          <b>Học xong bài này, em sẽ:</b>
+          <ul>
+            <li>Biết <b>ngồi đúng tư thế</b> khi dùng máy tính và tác hại của ngồi sai, ngồi quá lâu.</li>
+            <li>Biết <b>cầm chuột</b> đúng cách và làm được các <b>thao tác với chuột</b>.</li>
+            <li>Biết <b>bật máy</b>, <b>mở một phần mềm</b> và <b>tắt máy</b> đúng cách.</li>
+            <li>Biết những thao tác sai có thể làm hư máy tính.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="say"><span class="ico" data-icon="people"></span>
+          <div class="bubble"><b>Khoa:</b> Hôm nay là buổi học đầu tiên với máy tính, cả lớp mình háo hức lắm! Mình muốn hỏi thầy cô: cầm chuột thế nào, ngồi trước máy tính ra sao mới là đúng ha?</div>
+        </div>
+        <details class="reveal"><summary>Em đoán thử: ngồi trước máy tính thế nào là đúng?</summary>
+          <div>Cùng tìm hiểu với Khoa ở các phần sau nha: <b>tư thế ngồi</b>, <b>cách cầm chuột</b>, và cách <b>bật, tắt máy</b>.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TƯ THẾ NGỒI -->
+  <section class="step" data-title="Tư thế ngồi">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Tư thế ngồi khi sử dụng máy tính</h2></div>
+    <div class="cols">
+      <div class="col">
+        <ul class="tips">
+          <li>Ngồi <b>thẳng lưng</b>, vai thả lỏng, tư thế thoải mái.</li>
+          <li>Mắt nhìn <b>ngang tầm màn hình</b>, cách màn hình khoảng <b>50 – 80 cm</b>.</li>
+          <li>Tay đặt <b>ngang tầm bàn phím</b>. Hai chân để trên mặt sàn.</li>
+          <li>Không dùng máy tính quá lâu: <b>nghỉ ngơi, thư giãn sau khoảng 30 phút</b>.</li>
+          <li>Đặt máy tính sao cho ánh sáng <b>không chiếu thẳng</b> vào màn hình hoặc vào mắt.</li>
+        </ul>
+        <p>Ngồi đúng tư thế giúp em tránh được các bệnh về <b>cột sống</b> và <b>mắt</b>.</p>
+        <div class="remember"><ul><li>Khi sử dụng máy tính cần <b>ngồi đúng tư thế</b> và <b>giữ đúng khoảng cách</b> để bảo vệ sức khoẻ.</li></ul></div>
+      </div>
+      <div class="col">
+        <p class="mt0"><b>Ngồi đúng tư thế khi dùng máy tính giúp em tránh nguy cơ mắc những bệnh nào?</b></p>
+        <div id="pick-benh"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ĐÚNG HAY SAI TƯ THẾ -->
+  <section class="step" data-title="Đúng hay sai tư thế?">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Bạn nào ngồi đúng tư thế?</h2><span class="step-sub">Hoạt động 1. Xếp mỗi cách ngồi vào đúng chỗ.</span></div>
+    <div id="sort-tuthe"></div>
+  </section>
+
+  <!-- 4. CHUỘT MÁY TÍNH -->
+  <section class="step" data-title="Chuột máy tính">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Chuột máy tính</h2><span class="step-sub">Hoạt động 2. Ghép tên nút với số trong hình.</span></div>
+    <div class="cols">
+      <div class="col-side">
+        <svg class="mouse-pic" viewBox="0 0 230 230" role="img" aria-label="Chuột máy tính có 3 bộ phận được đánh số">
+          <path d="M115 10 C 100 30, 140 40, 115 60" stroke="#868e96" stroke-width="3" fill="none"/>
+          <path d="M70 110 C 70 70, 90 60, 115 60 C 140 60, 160 70, 160 110 L 160 160 C 160 200, 140 215, 115 215 C 90 215, 70 200, 70 160 Z" fill="#e9ecef" stroke="#495057" stroke-width="3"/>
+          <path d="M70 120 H 160 M115 60 V 120" stroke="#495057" stroke-width="3"/>
+          <rect x="108" y="74" width="14" height="30" rx="7" fill="#f08c00" stroke="#495057" stroke-width="2"/>
+          <g font-family="Nunito, sans-serif" font-weight="800" font-size="18" text-anchor="middle">
+            <rect x="4" y="60" width="30" height="30" rx="6" fill="#fff" stroke="#f08c00" stroke-width="3"/><text x="19" y="81">1</text><line x1="34" y1="75" x2="88" y2="95" stroke="#f08c00" stroke-width="2"/>
+            <rect x="196" y="60" width="30" height="30" rx="6" fill="#fff" stroke="#f08c00" stroke-width="3"/><text x="211" y="81">2</text><line x1="196" y1="75" x2="142" y2="95" stroke="#f08c00" stroke-width="2"/>
+            <rect x="4" y="130" width="30" height="30" rx="6" fill="#fff" stroke="#f08c00" stroke-width="3"/><text x="19" y="151">3</text><line x1="34" y1="145" x2="108" y2="96" stroke="#f08c00" stroke-width="2"/>
+          </g>
+        </svg>
+        <p><b>Cách cầm chuột:</b> cầm chuột bằng <b>tay phải</b>, <b>ngón trỏ</b> đặt vào nút trái, <b>ngón giữa</b> đặt vào nút phải, ngón cái và các ngón còn lại giữ hai bên thân chuột.</p>
+      </div>
+      <div class="col"><div id="match-chuot"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. THAO TÁC VỚI CHUỘT -->
+  <section class="step" data-title="Thao tác với chuột">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Các thao tác cơ bản với chuột</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <p class="mt0">Thao tác với chuột chính là điều khiển <b>con trỏ chuột</b> <span aria-hidden="true">↗</span> trên màn hình.</p>
+        <div class="remember"><ul><li>Chuột máy tính thường có: <b>nút trái</b>, <b>nút phải</b>, <b>nút cuộn</b>.</li><li>Các thao tác cơ bản với chuột: <b>di chuyển chuột</b>, <b>nháy chuột</b>, <b>nháy nút phải chuột</b>, <b>nháy đúp chuột</b>, <b>kéo thả chuột</b>.</li></ul></div>
+      </div>
+      <div class="col"><div id="match-thaotac"></div></div>
+    </div>
+  </section>
+
+  <!-- 6. BẬT MÁY TÍNH -->
+  <section class="step" data-title="Bật máy tính">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Bật máy tính</h2><span class="step-sub">Nhiệm vụ 2. Bật máy tính, quan sát sự thay đổi trên màn hình.</span></div>
+    <div class="cols">
+      <div class="col-side">
+        <p class="mt0"><b>Bước 1:</b> Xem máy tính đã nối với nguồn điện chưa. Nhấn <b>nút công tắc</b> trên <b>thân máy</b> và trên <b>màn hình</b>. Chờ máy khởi động xong.</p>
+        <p><b>Bước 2:</b> Quan sát <b>màn hình nền</b>: có các <b>biểu tượng</b> và <b>nút Start</b> ở góc dưới, bên trái.</p>
+        <p>Máy tính xách tay chỉ có <b>một nút công tắc</b> chung cho thân máy và màn hình.</p>
+      </div>
+      <div class="col">
+        <div id="on-howto"></div>
+        <div class="pc-on">
+          <div class="pc-mon">
+            <div class="pc-scr" id="pc-scr"><div class="boot" id="pc-boot"></div>
+              <div class="mini-desk"><span style="left:10px;top:10px"></span><span style="left:10px;top:44px"></span><span style="left:10px;top:78px"></span><span style="left:44px;top:10px"></span><span style="left:44px;top:44px"></span>
+                <em style="left:76px;top:30px">← Các biểu tượng</em><div class="bar"></div><div class="st"></div><em style="left:24px;bottom:22px">↙ Nút Start</em></div></div>
+            <div class="pc-foot"><span></span><button class="pwr small" id="pwr-mon" aria-label="Nút công tắc màn hình">⏻</button></div>
+            <div class="pc-stand"></div>
+          </div>
+          <div class="pc-tower"><i></i><i></i><button class="pwr" id="pwr-tow" aria-label="Nút công tắc thân máy">⏻</button></div>
+        </div>
+        <div id="on-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. THỰC HÀNH CHUỘT TRÊN MÀN HÌNH NỀN -->
+  <section class="step" data-title="Thực hành với chuột">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Thực hành với chuột trên màn hình nền</h2><span class="step-sub">Nhiệm vụ 3. Làm lần lượt các việc trong danh sách.</span></div>
+    <div class="cols">
+      <div class="col-side">
+        <ol class="desk-tasks" id="desk-tasks">
+          <li>Nháy chuột vào một biểu tượng để chọn nó.</li>
+          <li>Nháy nút phải chuột vào một biểu tượng.</li>
+          <li>Kéo thả biểu tượng <b>Recycle Bin</b> đến chỗ khác.</li>
+          <li>Nháy đúp chuột vào biểu tượng <b>Ke hoach hoc tap</b> (W) để mở phần mềm Word.</li>
+          <li>Nháy chuột vào nút <b>×</b> ở góc trên, bên phải để đóng phần mềm.</li>
+        </ol>
+        <div id="desk-fb"></div>
+      </div>
+      <div class="col">
+        <div id="desk-howto"></div>
+        <div class="desk" id="desk" aria-label="Màn hình nền để thực hành"><div class="taskbar"><span class="st"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. TẮT MÁY TÍNH -->
+  <section class="step" data-title="Tắt máy tính">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Tắt máy tính đúng cách</h2><span class="step-sub">Nhiệm vụ 4. Xếp các bước tắt máy tính theo đúng thứ tự.</span></div>
+    <div class="cols">
+      <div class="col"><div id="order-tatmay"></div></div>
+      <div class="col-side">
+        <div class="story"><b class="q">Một số lưu ý khi làm việc với máy tính</b>
+          <ul class="tips">
+            <li><b>Không</b> nhấn nút công tắc trên thân máy để tắt máy tính.</li>
+            <li><b>Không</b> ngắt điện khi máy tính đang hoạt động.</li>
+            <li>Trước khi tắt máy cần <b>đóng các phần mềm</b> đang mở.</li>
+            <li><b>Không</b> tự ý xoá các biểu tượng trên màn hình nền.</li>
+            <li><b>Không</b> di chuyển màn hình, thân máy khi máy tính đang hoạt động.</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. LUYỆN TẬP -->
+  <section class="step" data-title="Luyện tập">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Làm việc với máy tính</h2></div>
+    <div id="quiz-luyentap"></div>
+  </section>
+
+  <!-- 10. VẬN DỤNG -->
+  <section class="step" data-title="Vận dụng">
+    <div class="step-head"><span class="phase phase-apply">Vận dụng</span><h2>Em tự làm ở phòng máy</h2></div>
+    <div class="cols">
+      <div class="col">
+        <details class="reveal"><summary>Ở phòng máy, em hãy nháy nút phải chuột vào biểu tượng This PC trên màn hình nền. Em thấy gì? Làm sao để đóng bảng chọn đó?</summary>
+          <div>Một <b>bảng chọn</b> hiện ra cạnh biểu tượng. Em <b>nháy chuột ra chỗ trống trên màn hình nền</b> để đóng bảng chọn.</div></details>
+        <details class="reveal"><summary>Em hãy luyện tập tư thế ngồi và cách cầm chuột đúng.</summary>
+          <div>Ngồi thẳng lưng, mắt cách màn hình 50 – 80 cm, tay ngang tầm bàn phím, hai chân trên sàn. Cầm chuột bằng tay phải: ngón trỏ trên nút trái, ngón giữa trên nút phải.</div></details>
+      </div>
+      <div class="col-side">
+        <div class="card done-mini"><b>Học xong Bài 4!</b><span class="stars" data-stars-for="l3-b04" data-stars-total="8"></span><a class="btn btn-primary btn-small" href="../index.html"><span class="ico" data-icon="home"></span>Trang chính</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="step-nav" id="step-nav" aria-label="Chuyển phần"></nav>
+
+<script>
+(function () {
+  var L = 'l3-b04';
+  function fillIcons() {
+    var els = document.querySelectorAll('[data-icon]');
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = Icons[els[i].getAttribute('data-icon')] || '';
+    document.getElementById('brand-ico').innerHTML = Icons.robot;
+  }
+
+  /* power on: both switches (tower + monitor) must be on, then the desktop shows */
+  function powerOn() {
+    document.getElementById('on-howto').appendChild(Core.howto('Bấm vào <b>nút công tắc ⏻</b> trên thân máy và trên màn hình.'));
+    var scr = document.getElementById('pc-scr'), boot = document.getElementById('pc-boot'), fb = document.getElementById('on-fb');
+    var tow = document.getElementById('pwr-tow'), mon = document.getElementById('pwr-mon');
+    var st = { tow: false, mon: false }, timer = null;
+    function paint() {
+      tow.className = 'pwr' + (st.tow ? ' on' : ''); mon.className = 'pwr small' + (st.mon ? ' on' : '');
+      clearTimeout(timer);
+      scr.className = 'pc-scr' + (st.mon ? ' on' : '');
+      boot.innerHTML = !st.mon ? '' : !st.tow ? 'Màn hình đã bật. Thân máy chưa bật.' : 'Máy tính đang khởi động...';
+      if (st.mon && st.tow) timer = setTimeout(ready, 900);
+    }
+    function ready() {
+      boot.innerHTML = ''; scr.className = 'pc-scr on ready';
+      Core.celebrate(fb, L, 'batmay', 'Máy tính đã khởi động xong! Đây là màn hình nền.');
+    }
+    Core.on(tow, function () { st.tow = !st.tow; paint(); });
+    Core.on(mon, function () { st.mon = !st.mon; paint(); });
+    return { solve: function () { st.tow = true; st.mon = true; paint(); clearTimeout(timer); ready(); } };
+  }
+
+  /* practice desktop: tap = select, right button or long press = menu, drag = move, two quick taps = open, × = close */
+  function desktop() {
+    var desk = document.getElementById('desk'), fb = document.getElementById('desk-fb'), tasks = document.getElementById('desk-tasks').children;
+    document.getElementById('desk-howto').appendChild(Core.howto('Dùng chuột hoặc ngón tay. Màn hình cảm ứng: <b>chạm giữ</b> thay cho nháy nút phải, <b>chạm nhanh hai lần</b> thay cho nháy đúp.'));
+    var ICONS = [
+      ['This PC', 'pc', ''], ['Recycle Bin', 'bin', ''], ['Toan', 'fold', ''], ['Ke hoach hoc tap', 'word', 'W'],
+      ['Google Chrome', 'web', ''], ['Khoa hoc', 'fold', ''], ['Bai tap du an', 'ppt', 'P'], ['Thoi khoa bieu', 'pdf', 'PDF'], ['anh', 'img', '▲']
+    ];
+    var CW = 90, CH = 84, COLS = 5, ROWS = 3;
+    var done = [false, false, false, false, false], cells = {}, icons = [];
+    function mark(i) {
+      if (done[i]) return;
+      done[i] = true; tasks[i].className = 'ok';
+      if (done.join() === 'true,true,true,true,true') Core.celebrate(fb, L, 'desktop', 'Giỏi quá! Em đã làm được các thao tác cơ bản với chuột.');
+    }
+    function place(el, c, r) {
+      delete cells[el._c + ',' + el._r];
+      el._c = c; el._r = r; cells[c + ',' + r] = el;
+      el.style.left = (6 + c * CW) + 'px'; el.style.top = (4 + r * CH) + 'px';
+    }
+    ICONS.forEach(function (d, i) {
+      var el = Core.el('div', 'dicon', '<span class="g ' + d[1] + '">' + d[2] + '</span><span>' + d[0] + '</span>');
+      el._name = d[0]; el._c = -1; el._r = -1;
+      desk.appendChild(el); icons.push(el);
+      place(el, Math.floor(i / ROWS), i % ROWS);
+    });
+    var menu = null, win = null;
+    function closeMenu() { if (menu) { desk.removeChild(menu); menu = null; } }
+    function select(el) { for (var i = 0; i < icons.length; i++) icons[i].className = 'dicon' + (icons[i] === el ? ' sel' : ''); }
+    function openMenu(el) {
+      closeMenu(); select(el);
+      menu = Core.el('div', 'ctx', '<div><b>Open</b></div><div>Edit</div><div>Print</div><hr><div>Cut</div><div>Copy</div><hr><div>Create shortcut</div><div>Delete</div><div>Rename</div>');
+      menu.style.left = Math.min(el.offsetLeft + 60, 520 - 130) + 'px'; menu.style.top = Math.min(el.offsetTop + 20, 300 - 200) + 'px';
+      desk.appendChild(menu); mark(1);
+    }
+    function openWin(el) {
+      closeMenu(); if (win) return;
+      var word = el._name === 'Ke hoach hoc tap';
+      win = Core.el('div', 'dwin', '<div class="tb"><span>' + (word ? 'Ke hoach hoc tap - Microsoft Word' : el._name) + '</span><button class="x" aria-label="Đóng cửa sổ">×</button></div><div class="bd">' + (word ? 'Phần mềm Word đã mở. Em có thể soạn văn bản ở đây.' : 'Cửa sổ ' + el._name + ' đã mở.') + '</div>');
+      desk.appendChild(win);
+      Core.on(win.querySelector('.x'), function () { desk.removeChild(win); win = null; mark(4); });
+      if (word) mark(3);
+    }
+    var lastTap = { el: null, t: 0 };
+    function tap(el) {
+      closeMenu(); select(el); mark(0);
+      var t = new Date().getTime();
+      if (lastTap.el === el && t - lastTap.t < 500) { lastTap.el = null; openWin(el); return; }
+      lastTap = { el: el, t: t };
+    }
+    function drop(el, x, y) {
+      var c = Math.max(0, Math.min(COLS - 1, Math.round((x - 6) / CW))), r = Math.max(0, Math.min(ROWS - 1, Math.round((y - 4) / CH)));
+      var moved = !(c === el._c && r === el._r) && !cells[c + ',' + r];
+      if (moved) place(el, c, r); else place(el, el._c, el._r);
+      if (moved && el._name === 'Recycle Bin') mark(2);
+    }
+    /* pointer handling shared by mouse and touch; the desk may be scaled by the stage */
+    var drag = null;
+    function scale() { return desk.getBoundingClientRect().width / desk.offsetWidth || 1; }
+    function start(el, cx, cy, touch) {
+      if (win) return;
+      drag = { el: el, x: cx, y: cy, ox: el.offsetLeft, oy: el.offsetTop, moved: false, touch: touch, s: scale() };
+      if (touch) drag.long = setTimeout(function () { if (drag && !drag.moved) { var e = drag.el; drag = null; openMenu(e); } }, 600);
+    }
+    function move(cx, cy) {
+      if (!drag) return;
+      var dx = (cx - drag.x) / drag.s, dy = (cy - drag.y) / drag.s;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+      if (!drag.moved) { drag.moved = true; clearTimeout(drag.long); closeMenu(); select(drag.el); drag.el.className += ' drag'; }
+      drag.el.style.left = (drag.ox + dx) + 'px'; drag.el.style.top = (drag.oy + dy) + 'px';
+    }
+    function end() {
+      if (!drag) return;
+      var d = drag; drag = null; clearTimeout(d.long);
+      if (d.moved) { d.el.className = 'dicon sel'; drop(d.el, d.el.offsetLeft, d.el.offsetTop); mark(0); }
+      else tap(d.el);
+    }
+    icons.forEach(function (el) {
+      el.addEventListener('mousedown', function (e) { if (e.button === 0) { e.preventDefault(); start(el, e.clientX, e.clientY, false); } }, false);
+      el.addEventListener('contextmenu', function (e) { e.preventDefault(); if (!win) openMenu(el); }, false);
+      el.addEventListener('touchstart', function (e) { e.preventDefault(); var t = e.touches[0]; start(el, t.clientX, t.clientY, true); }, false);
+    });
+    document.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY); }, false);
+    document.addEventListener('mouseup', end, false);
+    desk.addEventListener('touchmove', function (e) { if (drag) { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); } }, false);
+    desk.addEventListener('touchend', end, false);
+    desk.addEventListener('mousedown', function (e) { if (e.target === desk) { closeMenu(); select(null); } }, false);
+    desk.addEventListener('touchstart', function (e) { if (e.target === desk) { closeMenu(); select(null); } }, false);
+    desk.addEventListener('contextmenu', function (e) { if (e.target === desk) e.preventDefault(); }, false);
+    return { solve: function () {
+      var bin = icons[1], word = icons[3];
+      tap(icons[0]); openMenu(icons[0]); closeMenu();
+      drop(bin, 6 + 4 * CW, 4 + 2 * CH);
+      tap(word); tap(word);
+      if (win) win.querySelector('.x').click();
+    } };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fillIcons();
+    var pw = powerOn(), dk = desktop();
+    window.__solve = function () { pw.solve(); dk.solve(); };
+    Core.pick(document.getElementById('pick-benh'), {
+      lesson: L, id: 'benh',
+      items: [{ label: 'Vẹo cột sống', ok: true }, { label: 'Đau tai', ok: false }, { label: 'Cận thị', ok: true }, { label: 'Đau chân', ok: false }],
+      doneText: 'Đúng rồi! Ngồi đúng tư thế giúp em tránh vẹo cột sống và cận thị.'
+    });
+    Core.sort(document.getElementById('sort-tuthe'), {
+      lesson: L, id: 'tuthe',
+      bins: [{ id: 'dung', label: 'Đúng tư thế' }, { id: 'sai', label: 'Chưa đúng' }],
+      items: [
+        { label: 'Ngồi thẳng lưng trên ghế, vai thả lỏng', bin: 'dung' },
+        { label: 'Mắt cách màn hình khoảng 50 – 80 cm', bin: 'dung' },
+        { label: 'Tay đặt ngang tầm bàn phím, hai chân để trên sàn', bin: 'dung' },
+        { label: 'Nghỉ ngơi, thư giãn sau khoảng 30 phút', bin: 'dung' },
+        { label: 'Cúi sát mặt vào màn hình', bin: 'sai' },
+        { label: 'Nằm sấp trên sàn để dùng máy tính xách tay', bin: 'sai' },
+        { label: 'Đứng khom lưng gõ bàn phím', bin: 'sai' },
+        { label: 'Quỳ trên ghế, chồm người tới màn hình', bin: 'sai' }
+      ],
+      doneText: 'Giỏi lắm! Em đã biết ngồi thế nào cho đúng để bảo vệ lưng và mắt.'
+    });
+    Core.match(document.getElementById('match-chuot'), {
+      lesson: L, id: 'chuot', leftTitle: 'Số trong hình', rightTitle: 'Tên nút',
+      pairs: [['Số 1', 'Nút trái'], ['Số 2', 'Nút phải'], ['Số 3', 'Nút cuộn']],
+      doneText: 'Đúng rồi! Chuột thường có nút trái, nút phải và nút cuộn.'
+    });
+    Core.match(document.getElementById('match-thaotac'), {
+      lesson: L, id: 'thaotac', leftTitle: 'Thao tác', rightTitle: 'Cách làm',
+      pairs: [
+        ['Di chuyển chuột', 'Đưa chuột đến vị trí khác'],
+        ['Nháy chuột', 'Ngón trỏ nhấn nút trái chuột một lần'],
+        ['Nháy nút phải chuột', 'Ngón giữa nhấn nút phải chuột một lần'],
+        ['Nháy đúp chuột', 'Ngón trỏ nhấn nút trái nhanh hai lần liên tiếp'],
+        ['Kéo thả chuột', 'Nhấn giữ nút trái, đưa con trỏ đến chỗ mới rồi thả ngón tay']
+      ],
+      doneText: 'Tuyệt vời! Em đã biết năm thao tác cơ bản với chuột.'
+    });
+    Core.order(document.getElementById('order-tatmay'), {
+      lesson: L, id: 'tatmay',
+      items: ['Đóng các phần mềm đang mở', 'Nháy chuột vào nút Start ở góc dưới, bên trái', 'Nháy chuột vào Power', 'Nháy chuột vào Shut down', 'Nhấn nút công tắc để tắt màn hình'],
+      doneText: 'Đúng rồi! Đó là cách tắt máy tính đúng cách.'
+    });
+    Core.quiz(document.getElementById('quiz-luyentap'), {
+      lesson: L, id: 'luyentap',
+      questions: [
+        { q: 'Thao tác nào đúng khi tắt máy tính?', options: ['Rút phích cắm điện', 'Nhấn nút công tắc trên thân máy', 'Đóng các phần mềm đang mở rồi chọn Start, Power, Shut down'], answer: 2 },
+        { q: 'Em dùng thao tác nào để di chuyển biểu tượng Recycle Bin đến chỗ khác trên màn hình nền?', options: ['Nháy chuột', 'Nháy đúp chuột', 'Kéo thả chuột'], answer: 2 },
+        { q: 'Điều khiển chuột cũng là điều khiển con trỏ chuột trên màn hình. Câu này đúng hay sai?', options: ['Đúng', 'Sai'], answer: 0 },
+        { q: 'Em muốn mở phần mềm Word từ biểu tượng trên màn hình nền. Em làm thế nào?', options: ['Nháy đúp chuột vào biểu tượng', 'Nháy nút phải chuột vào chỗ trống', 'Nhấn nút công tắc'], answer: 0 },
+        { q: 'Dùng máy tính được khoảng bao lâu thì em nên dừng lại nghỉ ngơi, thư giãn?', options: ['Khoảng 30 phút', 'Khoảng 3 tiếng', 'Không cần nghỉ'], answer: 0 },
+        { q: 'Khi cầm chuột, ngón nào đặt vào nút trái chuột?', options: ['Ngón cái', 'Ngón trỏ', 'Ngón út'], answer: 1 }
+      ]
+    });
+  });
+})();
+</script>
+</body>
+</html>
