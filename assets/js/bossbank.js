@@ -90,8 +90,8 @@ window.BOSS_EXTRA = {
   /* Lớp 5, chủ đề 4 (Bài 5. Bản quyền nội dung thông tin) */
   '5-4': [
     { q: 'Bản quyền nội dung thông tin là quyền của ai?', options: ['Của người đọc', 'Của tác giả', 'Của bất kì ai tìm thấy trên mạng'], answer: 1 },
-    { q: 'Em dùng một bài thơ không rõ tác giả. Em ghi nguồn thế nào?', options: ['Ghi tên mình là tác giả', 'Không cần ghi gì', 'Ghi "Sưu tầm"'], answer: 2 },
-    { q: 'Em kể lại một câu chuyện bằng lời của mình. Em ghi thế nào?', options: ['Ghi "Phỏng theo" và tên câu chuyện', 'Ghi tên mình là tác giả', 'Không ghi gì'], answer: 0 },
+    { q: 'Em dùng một bài thơ không rõ tác giả. Em ghi nguồn ra sao?', options: ['Ghi tên mình là tác giả', 'Không cần ghi gì', 'Ghi "Sưu tầm"'], answer: 2 },
+    { q: 'Em kể lại một câu chuyện bằng lời của mình. Em ghi ra sao?', options: ['Ghi "Phỏng theo" và tên câu chuyện', 'Ghi tên mình là tác giả', 'Không ghi gì'], answer: 0 },
     { q: 'Thông tin nào là thông tin riêng tư?', options: ['Tên một con sông ở Việt Nam', 'Bài thơ in trong sách giáo khoa', 'Địa chỉ nhà và số điện thoại'], answer: 2 },
     { q: 'Thấy bạn xem thư riêng của người khác khi chưa được phép, em nên làm gì?', options: ['Không đồng tình, góp ý và nhắc nhở bạn', 'Cùng xem với bạn', 'Kể cho cả lớp nghe'], answer: 0 },
     { q: 'Nội dung thông tin có thể ở những dạng nào?', options: ['Chỉ ở dạng văn bản', 'Văn bản, hình ảnh, âm thanh hay đa phương tiện', 'Chỉ ở dạng hình ảnh'], answer: 1 },
