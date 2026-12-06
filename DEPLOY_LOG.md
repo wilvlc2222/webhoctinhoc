@@ -375,3 +375,9 @@
 - `main.css`: `.lesson-meta` cho xuống dòng, `.lesson-meta .stars` được co và xuống dòng (trước là `flex: none`). Bài 4 lớp 5 giờ hai hàng sao, lớp 4 vẫn một hàng. Mọi trang đổi `main.css?v=1123a` → `?v=1206a`.
 - Kiểm tra lại: uiscan trang chủ + lop4/bai05 + lop5/bai04 ở 5 cỡ: không tràn, không lỗi; `fit.html?pages=all&solve=1` → `ALL OK (35 pages)` (bài nào giải xong không đủ sao cũng bị báo). Bản live: trang lớp 5 không lỗi console.
 - Gộp vào `main` (fast-forward) và push ngày 2026-12-06 (`4160247`). Bản live ở 375px: trang chủ Lớp 5 không còn cuộn ngang. Trình duyệt giữ trang HTML cũ tối đa 10 phút (GitHub Pages `max-age=600`, không có service worker).
+
+## 2026-12-06 – QA/QC lớp 5: sửa 2 câu Solo BOSS
+
+- Master giao: QA QC. Dò từng từ trong lớp 5 và câu BOSS mới tìm từ miền Bắc: còn 2 câu chủ đề 4 dùng "thế nào" → đổi thành "ra sao?" ("Em ghi nguồn ra sao?", "Em ghi ra sao?"). Chỉ còn "bố trí" (thuật ngữ SGK, giữ). Đọc lại 42 câu BOSS mới: đáp án đúng hết.
+- `thuthach.html`: `bossbank.js?v=1206a` → `?v=1206b`. `boss.html?g=5` → `ALL OK (6 topics, 20+ questions each)`, chủ đề 4 giữ đủ 23 câu.
+- Gộp vào `main` (fast-forward) và push ngày 2026-12-06 (`c57e5dc`). Bản live đã có `?v=1206b` và 2 câu mới.
