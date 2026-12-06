@@ -373,4 +373,5 @@
 - Master giao: thử xem có lỗi không.
 - `tools/uiscan.js` (lớp 5, trang chủ, Solo BOSS lớp 5 cả 6 chủ đề; 1280×720, 375×667, 1024×768, trước đó 744×1133, 1024×1366, 758×1024): không lỗi script. Một lỗi thật: điện thoại 375px, trang chủ Lớp 5 cuộn ngang 16px vì bài 4 có 15 sao (lớp 4 nhiều nhất 13), thanh sao 303px không xuống dòng.
 - `main.css`: `.lesson-meta` cho xuống dòng, `.lesson-meta .stars` được co và xuống dòng (trước là `flex: none`). Bài 4 lớp 5 giờ hai hàng sao, lớp 4 vẫn một hàng. Mọi trang đổi `main.css?v=1123a` → `?v=1206a`.
-- Kiểm tra lại: uiscan trang chủ + lop4/bai05 + lop5/bai04 ở 5 cỡ: không tràn, không lỗi; `fit.html?pages=all&solve=1` → `ALL OK (35 pages)` (bài nào giải xong không đủ sao cũng bị báo). Bản live: trang lớp 5 không lỗi console. Chưa commit.
+- Kiểm tra lại: uiscan trang chủ + lop4/bai05 + lop5/bai04 ở 5 cỡ: không tràn, không lỗi; `fit.html?pages=all&solve=1` → `ALL OK (35 pages)` (bài nào giải xong không đủ sao cũng bị báo). Bản live: trang lớp 5 không lỗi console.
+- Gộp vào `main` (fast-forward) và push ngày 2026-12-06 (`4160247`). Bản live ở 375px: trang chủ Lớp 5 không còn cuộn ngang. Trình duyệt giữ trang HTML cũ tối đa 10 phút (GitHub Pages `max-age=600`, không có service worker).
