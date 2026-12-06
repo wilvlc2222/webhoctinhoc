@@ -367,3 +367,4 @@
 - Đổi chữ 13 tệp `lop5/` sang phương ngữ Sài Gòn (danh sách trong `docs/phuong-ngu.md`); thay bằng script có đếm số lần gặp, lệch số thì bỏ qua rồi sửa tay.
 - `index.html`: nút "Lớp 5 (sắp có)" bỏ `disabled` → "Lớp 5"; trang chủ hiện đủ 18 bài lớp 5 có liên kết.
 - Kiểm tra: `tools/fit.html?pages=all&solve=1` → `ALL OK (35 pages)`; `tools/uiscan.js` lớp 5 + trang chủ + Solo BOSS ở 744×1133, 1024×1366, 758×1024: không tràn ngang, không lòi khung, không lỗi script (chỉ nút nhỏ, chữ 12px như lớp 4). Chưa commit.
+- Gộp vào `main` (fast-forward) và push ngày 2026-12-06 (`1362101`). Bản live đã có: nút Lớp 5, `bossbank.js?v=1206a` với 3 khoá `5-1`, `5-2`, `5-4`, bài 16 "Mèo bắt banh".
