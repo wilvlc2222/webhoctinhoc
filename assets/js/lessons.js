@@ -4,8 +4,23 @@
    index.html loads this file with a script tag before core.js; on other pages core.js loads it before game.js.
    n = number shown to the learner, t = title, id = key of the lesson's stars,
    stars = number of activities that give a star (must match data-stars-total in the lesson page).
-   The page of a lesson is found from its id: 'l5-b08a' → 'lop5/bai08a.html' (href is filled in below). ES5. */
+   The page of a lesson is found from its id: 'l5-b08a' → 'lop5/bai08a.html' (href is filled in below).
+   A lesson without id is not built yet: the home page shows it as "Sắp có" and game.js leaves it out. ES5. */
 window.LESSON_GRADES = {
+  '3': [
+    { topic: 'Chủ đề 1. Máy tính và em', lessons: [
+      { n: 1, t: 'Thông tin và quyết định', id: 'l3-b01', stars: 6 }, { n: 2, t: 'Xử lí thông tin' }, { n: 3, t: 'Máy tính và em' },
+      { n: 4, t: 'Làm việc với máy tính' }, { n: 5, t: 'Sử dụng bàn phím' } ] },
+    { topic: 'Chủ đề 2. Mạng máy tính và Internet', lessons: [ { n: 6, t: 'Khám phá thông tin trên Internet' } ] },
+    { topic: 'Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin', lessons: [
+      { n: 7, t: 'Sắp xếp để dễ tìm' }, { n: 8, t: 'Sơ đồ hình cây. Tổ chức thông tin trong máy tính' }, { n: 9, t: 'Thực hành với tệp và thư mục trong máy tính' } ] },
+    { topic: 'Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số', lessons: [ { n: 10, t: 'Bảo vệ thông tin khi dùng máy tính' } ] },
+    { topic: 'Chủ đề 5. Ứng dụng tin học', lessons: [
+      { n: 11, t: 'Bài trình chiếu của em' }, { n: 12, t: 'Tìm hiểu về thế giới tự nhiên' }, { n: 13, t: 'Luyện tập sử dụng chuột' } ] },
+    { topic: 'Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính', lessons: [
+      { n: 14, t: 'Em thực hiện công việc như thế nào?' }, { n: 15, t: 'Công việc được thực hiện theo điều kiện' },
+      { n: 16, t: 'Công việc của em và sự trợ giúp của máy tính' } ] }
+  ],
   '4': [
     { topic: 'Chủ đề 1. Máy tính và em', lessons: [
       { n: 1, t: 'Phần cứng và phần mềm máy tính', id: 'l4-b01', stars: 9 },
@@ -44,6 +59,6 @@ window.LESSON_GRADES = {
   var G = window.LESSON_GRADES, g, i, k;
   for (g in G) if (G.hasOwnProperty(g)) for (i = 0; i < G[g].length; i++) for (k = 0; k < G[g][i].lessons.length; k++) {
     var l = G[g][i].lessons[k];
-    l.href = l.id.replace(/^l(\d)-b/, 'lop$1/bai') + '.html';
+    if (l.id) l.href =l.id.replace(/^l(\d)-b/, 'lop$1/bai') + '.html';
   }
 })();

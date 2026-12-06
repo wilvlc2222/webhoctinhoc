@@ -119,8 +119,8 @@
   };
   /* counters for the teacher page (sheet "LuotTruyCap"): only the kind of event is sent, no name */
   function hit(kind) { post({ action: 'hit', kind: kind }, function () {}); }
-  /* not the teacher page, not the test tools (asked late: this file runs before the page body exists) */
-  function counted() { return !document.getElementById('teach-board') && !/\/tools\//.test(location.pathname); }
+  /* not the teacher page, not the test tools, not a local preview (asked late: this file runs before the page body exists) */
+  function counted() { return !document.getElementById('teach-board') && !/\/tools\//.test(location.pathname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
   var lastLogin = { name: '', t: 0 };
   /* a learner gets in: typed the name and code, picked the name, or got the stars back from another device.
      One flow can call two of these in a row, so the same name within 5 seconds counts once. */

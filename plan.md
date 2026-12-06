@@ -39,6 +39,25 @@ Bản live (GitHub Pages, repo `wilvlc2222/webhoctinhoc`) đi theo `main`; lịc
 - [x] Danh sách bài lặp ở hai chỗ — xong 2026-11-13: `tools/fit.html` lấy số bài từ `lessons.js`; số sao trên trang bài lấy từ `lessons.js` (`Core.renderStars`), `data-stars-total` trong từng trang chỉ còn là số dự phòng lúc danh sách chưa nạp xong.
 - Ghi chú (không phải lỗi): Kindle không có Web Audio nên im lặng, không có nút nhạc, nút âm thanh.
 
+## 3b. Lớp 3 – đang làm (master giao 2026-12-06, mỗi bài một phiên)
+
+Nguồn: `SGK Tin học 3-mau.pdf` (bản mẫu 40 trang, tới trang sách 39: đủ Bài 1–7, Bài 8 chỉ có 2 trang đầu; trang PDF = trang sách + 1;
+nằm cạnh hai PDF kia, không đưa lên git). Mục lục: `docs/sgk/lop3-muc-luc.md`. Đọc trang PDF: Windows.Data.Pdf qua
+PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh một lần, ghi ra `docs/sgk/lop3-baiNN.md`.
+
+- [x] **Khung Lớp 3** (2026-12-06): nút "Lớp 3" ở trang chủ và trang thầy cô; đủ 16 bài trong `lessons.js`, bài chưa
+  làm không có `id` → hiện "Sắp có" (danh sách, bản đồ, Solo BOSS); `game.js` bỏ qua bài chưa có `id`;
+  `tools/fit.html?pages=l3`. Đổi `?v=1206a` cho core.js / main.css / lessons.js ở mọi trang.
+- [x] **Bài 1. Thông tin và quyết định** (`lop3/bai01.html`, 8 phần, 6 sao): nối thông tin – quyết định, xếp câu
+  thông tin / quyết định, câu hỏi vai trò của thông tin, xếp ba dạng thông tin (hình cổng trường), luyện tập, trò
+  chơi bỏ rác đúng thùng. `fit.html?pages=all&solve=1`: 36 trang ALL OK. Master cần đọc duyệt câu chữ.
+- [ ] Bài 2–7 (có đủ trong PDF mẫu), mỗi bài một phiên, theo thứ tự.
+- [ ] Bài 8 (thiếu nửa sau) và Bài 9–16: PDF mẫu không có; cần sách đầy đủ (Hành trang số, master tạo tài khoản) hoặc tóm tắt VietJack.
+- [ ] Solo BOSS lớp 3: chủ đề 1 hiện chỉ có câu hỏi của Bài 1 (ít hơn 20 câu → BOSS ít HP hơn); đủ khi xong Bài 1–5
+  hoặc thêm `BOSS_EXTRA['3-1']`.
+- [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
+- Ghi chú: `sync.js` không còn đếm lượt vào khi xem thử trên localhost (trước đây mỗi lần xem thử cộng 1 lượt vào Sheet thật).
+
 ## 4. Lớp 5 – đã mở trên trang chủ (2026-12-06)
 
 - [x] **Solo BOSS lớp 5 đủ 20 câu mọi chủ đề** — xong 2026-12-06: thêm vào `assets/js/bossbank.js` 18 câu `'5-1'`, 13 câu `'5-2'`, 11 câu `'5-4'` (bám bài 1, 2, 5). Đếm lại: 5-1 22, 5-2 23, 5-3 20, 5-4 23, 5-5 27, 5-6 54 câu. `bossplay.js?g=5`: 6 chủ đề đều thắng 2 lần, không lỗi, không tràn 720px. Master cần đọc duyệt 42 câu mới.

@@ -13,13 +13,14 @@
   var L = Core.LESSONS = {}, ORDER = [];
   Core.TOPIC_NAMES = [];
   (function () {
-    var G = window.LESSON_GRADES || {}, grades = ['4', '5'], g, t, k;
+    var G = window.LESSON_GRADES || {}, grades = ['3', '4', '5'], g, t, k;
     for (g = 0; g < grades.length; g++) {
       var topics = G[grades[g]] || [];
       for (t = 0; t < topics.length; t++) {
         if (!Core.TOPIC_NAMES[t]) Core.TOPIC_NAMES[t] = topics[t].topic.replace(/^Chủ đề \d+\.\s*/, '');
         for (k = 0; k < topics[t].lessons.length; k++) {
           var l = topics[t].lessons[k];
+          if (!l.id) continue;   /* not built yet ("Sắp có") */
           L[l.id] = [+grades[g], t + 1, l.stars];
           ORDER.push(l.id);
         }

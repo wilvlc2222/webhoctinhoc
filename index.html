@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tin học vui – Lớp 4, Lớp 5</title>
+<title>Tin học vui – Lớp 3, Lớp 4, Lớp 5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css?v=1206a">
@@ -17,8 +17,8 @@
 <!-- ?v=... makes readers that keep old files (Kindle) fetch the new ones; change it when these files change -->
 <script src="assets/js/errbox.js?v=1114j"></script>
 <script src="assets/js/icons.js?v=1114j" onerror="__miss(this)"></script>
-<script src="assets/js/lessons.js?v=1114j" onerror="__miss(this)"></script>
-<script src="assets/js/core.js?v=1123a" onerror="__miss(this)"></script>
+<script src="assets/js/lessons.js?v=1206a" onerror="__miss(this)"></script>
+<script src="assets/js/core.js?v=1206a" onerror="__miss(this)"></script>
 </head>
 <body>
 <header class="topbar">
@@ -47,6 +47,7 @@
     </section>
 
     <div class="grade-tabs" role="group" aria-label="Chọn lớp">
+      <button class="btn" data-grade="3" aria-pressed="false">Lớp 3</button>
       <button class="btn" data-grade="4" aria-pressed="true">Lớp 4</button>
       <button class="btn" data-grade="5" aria-pressed="false">Lớp 5</button>
     </div>
@@ -137,12 +138,15 @@
   function mapHTML(topics, cols) {
     var nodes = [], i, j, n, rowH = 204, pts = [], html = '', cur = -1;
     for (i = 0; i < topics.length; i++) for (j = 0; j < topics[i].lessons.length; j++) nodes.push({ l: topics[i].lessons[j], tp: i + 1 });
-    if (Core.currentName()) for (n = 0; n < nodes.length && cur < 0; n++) if (Core.countStars(nodes[n].l.id) < nodes[n].l.stars) cur = n;
+    if (Core.currentName()) for (n = 0; n < nodes.length && cur < 0; n++) if (nodes[n].l.href && Core.countStars(nodes[n].l.id) < nodes[n].l.stars) cur = n;
     for (n = 0; n < nodes.length; n++) {
       var r = Math.floor(n / cols), c = n % cols, l = nodes[n].l;
       if (r % 2) c = cols - 1 - c;
       var x = (c + 0.5) * 100, y = 46 + r * rowH;
       pts.push(x + ',' + y);
+      /* a lesson not built yet: a grey stop on the road that cannot be opened */
+      if (!l.href) { html += '<div class="map-node is-soon" title="Sắp có" style="left:' + (x / cols).toFixed(2) + '%;top:' + (y - 30) + 'px">' +
+        '<span class="map-dot lesson-num">' + l.n + '</span><span class="map-t">' + l.t + '</span><span class="tag-soon">Sắp có</span></div>'; continue; }
       html += '<a class="map-node' + (n === cur ? ' is-current' : '') + '" href="' + l.href + '" title="' + topics[nodes[n].tp - 1].topic + '" style="left:' + (x / cols).toFixed(2) + '%;top:' + (y - 30) + 'px">' +
         (n === cur ? '<span class="map-bip" data-bip="1"><span class="bip-mini"></span></span>' : '') +
         '<span class="map-dot lesson-num tp-' + nodes[n].tp + '">' + l.n + '</span><span class="map-t">' + l.t + '</span>' +
@@ -150,7 +154,9 @@
     }
     var H = Math.ceil(nodes.length / cols) * rowH;
     /* the stretch Bíp has already walked: from lesson 1 to where Bíp stands now (the whole road once every lesson is done) */
-    var walked = !Core.currentName() ? [] : cur < 0 ? pts : pts.slice(0, cur + 1);
+    var last = nodes.length - 1;
+    while (last > 0 && !nodes[last].l.href) last--;   /* the road stops at the last lesson that is built */
+    var walked = !Core.currentName() ? [] : pts.slice(0, (cur < 0 ? last : cur) + 1);
     return '<div class="lesson-map" style="height:' + H + 'px"><svg class="map-path" viewBox="0 0 ' + cols * 100 + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<polyline class="map-road" points="' + pts.join(' ') + '"/>' +
       (walked.length > 1 ? '<polyline class="map-walked" points="' + walked.join(' ') + '"/>' : '') +
@@ -164,6 +170,11 @@
     for (var t = 1; t <= 6; t++) {
       var won = Core.gems && Core.gems.bossWon(g, t), s = Core.topicStars(g, t), open = Core.bossOpen(g, t);
       /* each row shows the topic's stars towards the 80% that opens its BOSS (Core.bossOpen in game.js) */
+      if (!s.total) {   /* no lesson of this topic is built yet */
+        rows += '<li class="is-locked"><span class="topic-tag tp-' + t + '">Chủ đề ' + t + '</span><span class="boss-name">' + GRADES[g][t - 1].topic.replace(/^Chủ đề \d+\.\s*/, '') + '</span>' +
+          '<span class="boss-prog"></span><span class="boss-act"><span class="tag-soon">Sắp có</span></span></li>';
+        continue;
+      }
       rows += '<li' + (open ? '' : ' class="is-locked"') + '><span class="topic-tag tp-' + t + '">Chủ đề ' + t + '</span>' +
         '<span class="boss-name">' + GRADES[g][t - 1].topic.replace(/^Chủ đề \d+\.\s*/, '') + '</span>' +
         '<span class="boss-prog">' + Core.bossBar(s) + '<small>' + s.have + '/' + s.total + ' sao</small></span>' +

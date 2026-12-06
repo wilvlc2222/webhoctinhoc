@@ -1755,6 +1755,12 @@ html.eink .boss-list li.is-locked .boss-name, html.eink .boss-list li.is-locked 
 .map-stars .star-count { margin-left: 0; font-size: 13px; }
 .map-stars .star-count::before { content: "★ "; color: var(--star); }
 .map-stars .medal-ico { width: 18px; height: 18px; }
+.map-node.is-soon { opacity: 0.55; }
+.map-node.is-soon .map-dot { background: var(--muted); }
+.map-node.is-soon:hover .map-dot { transform: none; }
+.map-node.is-soon .tag-soon { margin-top: 2px; font-size: 12px; padding: 0 6px; background: var(--paper); }
+html.eink .map-node.is-soon { opacity: 1; }
+html.eink .map-node.is-soon .map-dot { background: #fff; color: #000; border: 3px dashed #000; }
 .map-bip { position: absolute; left: 50%; top: -14px; margin-left: 20px; z-index: 2; pointer-events: none; }
 .map-bip .bip-mini { width: 46px; height: 52px; }
 html.eink .map-road { stroke: #ccc; }
