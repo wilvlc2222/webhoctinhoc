@@ -117,7 +117,7 @@
     <div class="cols">
       <div class="col"><div id="fill-1"></div></div>
       <div class="col">
-        <p class="mt0"><b>Sắp xếp lệnh:</b> rô-bốt di chuyển 80 bước, nói "Xin chào bạn!" trong 2 giây, phát một âm thanh, rồi nói "Chúng ta cùng khám phá Scratch nhé!"</p>
+        <p class="mt0"><b>Sắp xếp lệnh:</b> rô-bốt di chuyển 80 bước, nói "Xin chào bạn!" trong 2 giây, phát một âm thanh, rồi nói "Chúng ta cùng khám phá Scratch nha!"</p>
         <div id="order-robot"></div>
       </div>
     </div>
@@ -225,7 +225,7 @@
       lesson: L, id: 'fill1',
       text: 'a) Trong cấu trúc tuần tự, các việc được thực hiện [lần lượt] theo thứ tự.\nb) Trong chương trình có cấu trúc tuần tự, các [lệnh] hoặc nhóm lệnh được thực hiện lần lượt theo [thứ tự].'
     });
-    Core.order(document.getElementById('order-robot'), { lesson: L, id: 'robot', items: [['flag'], ['move', 80], ['sayFor', 'Xin chào bạn!', 2], ['playUntil', 'chuong'], ['say', 'Chúng ta cùng khám phá Scratch nhé!']].map(B) });
+    Core.order(document.getElementById('order-robot'), { lesson: L, id: 'robot', items: [['flag'], ['move', 80], ['sayFor', 'Xin chào bạn!', 2], ['playUntil', 'chuong'], ['say', 'Chúng ta cùng khám phá Scratch nha!']].map(B) });
 
     document.getElementById('path-pic').innerHTML = '<svg viewBox="0 0 260 180"><path d="M30 150H130V50H230" fill="none" stroke="#1c7ed6" stroke-width="5" stroke-dasharray="10 6"/><circle cx="30" cy="150" r="7" fill="#e03131"/><text x="20" y="175" font-size="16" font-weight="800">A</text><path d="M232 50l-14-8v16z" fill="#1c7ed6"/><text x="70" y="142" font-size="13">100</text><text x="136" y="104" font-size="13">100</text><text x="170" y="42" font-size="13">100</text></svg>';
     var OK = [['flag'], ['move', 100], ['turnL', 90], ['move', 100], ['turnR', 90], ['move', 100]];

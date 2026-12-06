@@ -92,7 +92,7 @@
       <div class="col">
         <div class="card tight">
           <p>Phần mềm đồ hoạ có rất nhiều công cụ: <b>chọn</b> một phần hình; <b>vẽ hình</b> (ô van, hình chữ nhật, đường thẳng...); <b>viết chữ</b>, <b>tô màu</b>, <b>tẩy</b>, <b>thay đổi kích thước</b>, <b>quay</b>...</p>
-          <p class="mb0">Với tấm thiệp: vẽ một quả bóng bằng công cụ vẽ hình, dùng công cụ chọn để chọn rồi sao chép thành nhiều quả, tô mỗi quả một màu, rồi viết dòng chữ <i>Happy Birthday</i>.</p>
+          <p class="mb0">Với tấm thiệp: vẽ một trái bong bóng bằng công cụ vẽ hình, dùng công cụ chọn để chọn rồi sao chép thành nhiều trái, tô mỗi trái một màu, rồi viết dòng chữ <i>Happy Birthday</i>.</p>
         </div>
         <div class="remember">Phần mềm đồ hoạ có các công cụ chọn, vẽ hình, viết chữ, tô màu... giúp em vẽ hình hiệu quả, dễ dàng chỉnh sửa.</div>
       </div>
@@ -121,7 +121,7 @@
 
   <!-- 5. NHIỆM VỤ 2 -->
   <section class="step" data-title="Nhiệm vụ 2">
-    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 2: vẽ và tô màu quả bóng bay</h2></div>
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 2: vẽ và tô màu trái bong bóng</h2></div>
     <div class="cols">
       <div class="col-side">
         <div id="tasks-nv2"></div>
@@ -133,7 +133,7 @@
 
   <!-- 6. NHIỆM VỤ 3 -->
   <section class="step" data-title="Nhiệm vụ 3">
-    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 3: tạo chùm bóng bay nhiều màu</h2></div>
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 3: tạo chùm bong bóng nhiều màu</h2></div>
     <div class="cols">
       <div class="col-side"><div id="tasks-nv3"></div></div>
       <div class="col"><div id="pt-nv3"></div></div>
@@ -272,24 +272,24 @@
     docs.nv2 = PaintSim(document.getElementById('pt-nv2'), {
       tasksHost: document.getElementById('tasks-nv2'), lesson: L, id: 'nv2', fileName: 'Untitled',
       tasks: [
-        { text: 'Chọn màu 1 là <b>cam</b>, rồi dùng công cụ <b>Oval</b> vẽ quả bóng bay.', ok: function (p) { var s = p.shapes(); for (var i = 0; i < s.length; i++) if (s[i].k === 'oval' && s[i].s === ORANGE) return true; return false; } },
-        { text: 'Dùng công cụ <b>Line</b> vẽ dây bóng bay.', ok: function (p) { return p.count('line') > 0; } },
-        { text: 'Chọn công cụ <b>Fill</b>, chạm vào bên trong quả bóng để tô màu.', ok: function (p) { return p.filled('oval') > 0; } },
+        { text: 'Chọn màu 1 là <b>cam</b>, rồi dùng công cụ <b>Oval</b> vẽ trái bong bóng.', ok: function (p) { var s = p.shapes(); for (var i = 0; i < s.length; i++) if (s[i].k === 'oval' && s[i].s === ORANGE) return true; return false; } },
+        { text: 'Dùng công cụ <b>Line</b> vẽ dây bong bóng.', ok: function (p) { return p.count('line') > 0; } },
+        { text: 'Chọn công cụ <b>Fill</b>, chạm vào bên trong trái bong bóng để tô màu.', ok: function (p) { return p.filled('oval') > 0; } },
         { text: 'Bấm <b>Save</b>, lưu tệp với tên <b>BongBay</b>.', ok: function (p) { return Core.plain(p.saved() || '').toLowerCase().replace(/\s/g, '') === 'bongbay'; } }
       ],
-      doneText: 'Quả bóng bay đầu tiên của em đây rồi!'
+      doneText: 'Trái bong bóng đầu tiên của em đây rồi!'
     });
     docs.nv3 = PaintSim(document.getElementById('pt-nv3'), {
       shapes: balloon(60, 30, 70, 90, ORANGE, -12), tasksHost: document.getElementById('tasks-nv3'), lesson: L, id: 'nv3', fileName: 'BongBay',
-      hello: 'Chọn công cụ <b>Select</b>, kéo một khung bao quanh quả bóng và dây của nó.',
+      hello: 'Chọn công cụ <b>Select</b>, kéo một khung bao quanh trái bong bóng và dây của nó.',
       tasks: [
-        { text: 'Dùng <b>Select</b> chọn quả bóng (cả dây), bấm <b>Copy</b> rồi <b>Paste</b> để có quả bóng thứ hai.', ok: function (p) { return p.used('copy') && p.used('paste') && p.count('oval') >= 2; } },
-        { text: 'Kéo quả bóng thứ hai sang bên cạnh, bấm <b>Resize</b> cho nó nhỏ hơn.', ok: function (p) { return p.used('resize'); } },
-        { text: 'Bấm <b>Rotate</b> › <b>Flip horizontal</b> để lật quả bóng thứ hai.', ok: function (p) { return p.used('fliph'); } },
-        { text: 'Chọn màu 1 là <b>tím</b>, dùng <b>Fill</b> tô quả bóng thứ hai.', ok: function (p) { var s = p.shapes(); for (var i = 0; i < s.length; i++) if (s[i].k === 'oval' && s[i].f === PURPLE) return true; return false; } },
-        { text: 'Làm tương tự để có chùm <b>ít nhất 4</b> quả bóng, mỗi quả một màu.', ok: function (p) { return p.count('oval') >= 4 && p.fills('oval') >= 4; } }
+        { text: 'Dùng <b>Select</b> chọn trái bong bóng (cả dây), bấm <b>Copy</b> rồi <b>Paste</b> để có trái bong bóng thứ hai.', ok: function (p) { return p.used('copy') && p.used('paste') && p.count('oval') >= 2; } },
+        { text: 'Kéo trái bong bóng thứ hai sang bên cạnh, bấm <b>Resize</b> cho nó nhỏ hơn.', ok: function (p) { return p.used('resize'); } },
+        { text: 'Bấm <b>Rotate</b> › <b>Flip horizontal</b> để lật trái bong bóng thứ hai.', ok: function (p) { return p.used('fliph'); } },
+        { text: 'Chọn màu 1 là <b>tím</b>, dùng <b>Fill</b> tô trái bong bóng thứ hai.', ok: function (p) { var s = p.shapes(); for (var i = 0; i < s.length; i++) if (s[i].k === 'oval' && s[i].f === PURPLE) return true; return false; } },
+        { text: 'Làm tương tự để có chùm <b>ít nhất 4</b> trái bong bóng, mỗi trái một màu.', ok: function (p) { return p.count('oval') >= 4 && p.fills('oval') >= 4; } }
       ],
-      doneText: 'Chùm bóng bay nhiều màu thật đẹp!'
+      doneText: 'Chùm bong bóng nhiều màu thật đẹp!'
     });
 
     Core.pick(document.getElementById('pick-light'), {

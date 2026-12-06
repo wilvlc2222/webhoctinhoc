@@ -49,5 +49,56 @@ window.BOSS_EXTRA = {
     { q: 'Muốn xoá một nhân vật trong Scratch, em chọn nhân vật đó rồi bấm biểu tượng nào?', options: ['Lá cờ xanh', 'Quả địa cầu', 'Thùng rác'], answer: 2 },
     { q: 'Muốn Scratch hiển thị các lệnh bằng tiếng Việt, em bấm biểu tượng nào?', options: ['Quả địa cầu', 'Thùng rác', 'Nút đỏ'], answer: 0 },
     { t: 'Trong Scratch, các lệnh của cùng một nhóm lệnh có cùng màu.', ok: true }
+  ],
+  /* Lớp 5, chủ đề 1 (Bài 1. Em có thể làm gì với máy tính?) */
+  '5-1': [
+    { q: 'Xem phim hoạt hình, nghe nhạc bằng máy tính là máy tính giúp em việc gì?', options: ['Học tập', 'Giải trí', 'Tạo sản phẩm số'], answer: 1 },
+    { q: 'Gọi video cho ông bà ở xa là máy tính giúp em việc gì?', options: ['Giải trí', 'Tạo sản phẩm số', 'Trao đổi thông tin'], answer: 2 },
+    { q: 'Cả nhóm thảo luận qua Google Meet để làm bài chung là máy tính giúp em việc gì?', options: ['Hợp tác với bạn bè', 'Giải trí', 'Tìm kiếm thông tin'], answer: 0 },
+    { q: 'Viết trò chơi bằng Scratch là máy tính giúp em việc gì?', options: ['Trao đổi thông tin', 'Tạo sản phẩm số', 'Hợp tác với bạn bè'], answer: 1 },
+    { q: 'Dùng phần mềm để tìm hiểu thế giới tự nhiên là máy tính giúp em việc gì?', options: ['Giải trí', 'Trao đổi thông tin', 'Học tập'], answer: 2 },
+    { q: 'Dịch một từ tiếng Anh em chưa biết bằng phần mềm là máy tính giúp em việc gì?', options: ['Học tập', 'Giải trí', 'Hợp tác với bạn bè'], answer: 0 },
+    { q: 'Phần mềm nào giúp em tự làm trò chơi có nhân vật biết chạy, biết nói?', options: ['Word', 'Google Meet', 'Scratch'], answer: 2 },
+    { q: 'Muốn viết một câu chuyện có chữ đẹp, đúng chính tả rồi in ra, em dùng loại phần mềm nào?', options: ['Phần mềm trình chiếu', 'Phần mềm soạn thảo văn bản', 'Trò chơi mê cung'], answer: 1 },
+    { q: 'Tấm thiệp chúc mừng sinh nhật em tự làm trên máy tính là gì?', options: ['Một sản phẩm số', 'Một bộ phận của máy tính', 'Một trang web'], answer: 0 },
+    { q: 'Cùng người lớn gửi thư cho người thân ở xa qua Internet, em dùng gì?', options: ['Phần mềm vẽ', 'Thư điện tử', 'Phần mềm luyện gõ bàn phím'], answer: 1 },
+    { q: 'Muốn dùng máy tính làm được nhiều việc hơn, em cần làm gì?', options: ['Chỉ chơi trò chơi trên máy tính', 'Tắt máy tính thật lâu', 'Tập dùng máy tính cho thành thạo'], answer: 2 },
+    { q: 'Trong trò chơi Mê cung, em bấm những phím nào để đưa chú chuột đi?', options: ['Các phím mũi tên', 'Phím cách', 'Phím Enter'], answer: 0 },
+    { t: 'Máy tính có thể giúp em học tập, giải trí và hợp tác với bạn bè.', ok: true },
+    { t: 'Máy tính có thể nấu cơm thay em.', ok: false },
+    { t: 'Em có thể dùng máy tính để tự tạo ra sản phẩm số theo ý mình.', ok: true },
+    { t: 'Máy tính chỉ dùng để chơi trò chơi.', ok: false },
+    { t: 'Sử dụng máy tính thành thạo, em sẽ làm được nhiều việc hơn.', ok: true },
+    { t: 'Với máy tính có kết nối Internet, em có thể học trực tuyến cùng thầy cô, bạn bè.', ok: true }
+  ],
+  /* Lớp 5, chủ đề 2 (Bài 2. Tìm kiếm thông tin trên website) */
+  '5-2': [
+    { q: 'Khi mở một website, trang nào hiện ra đầu tiên?', options: ['Trang chủ', 'Trang cuối cùng', 'Trang thư điện tử'], answer: 0 },
+    { q: 'Trên website, nút về trang chủ thường có hình gì?', options: ['Kính lúp', 'Ngôi nhà', 'Bàn tay'], answer: 1 },
+    { q: 'Trên website, nút tìm kiếm thường có hình gì?', options: ['Ngôi nhà', 'Ngôi sao', 'Kính lúp'], answer: 2 },
+    { q: 'Trên website, các chủ đề thường nằm ở đâu?', options: ['Ở phần đầu trang', 'Ở giữa một bức ảnh', 'Trong ô tìm kiếm'], answer: 0 },
+    { q: 'Để tìm thông tin trên một website, em có thể làm cách nào?', options: ['Tắt máy rồi mở lại', 'Duyệt theo chủ đề hoặc dùng công cụ tìm kiếm của website', 'Gõ thật nhiều phím cùng lúc'], answer: 1 },
+    { q: 'Muốn xem dự báo thời tiết trên website nchmf.gov.vn, em chọn chủ đề nào?', options: ['Giới thiệu', 'Khoa học & Công nghệ', 'Thời tiết'], answer: 2 },
+    { q: 'Cắm USB vào máy tính, máy tính coi USB như cái gì?', options: ['Một con chuột', 'Một ổ đĩa', 'Một bàn phím'], answer: 1 },
+    { q: 'Sao chép tệp vào USB xong, em cần làm gì trước khi rút USB ra?', options: ['Ngắt kết nối USB đúng cách (Eject)', 'Tắt màn hình', 'Không cần làm gì, rút ra ngay'], answer: 0 },
+    { q: 'Cách nào <b>không</b> chia sẻ được tệp lưu trên máy tính?', options: ['Gửi tệp qua thư điện tử', 'Sao chép tệp vào USB', 'Gọi điện thoại, nói lại thông tin'], answer: 2 },
+    { q: 'Muốn tìm bài hát thiếu nhi bằng công cụ tìm kiếm của website, em gõ từ khoá vào đâu?', options: ['Thanh tiêu đề của cửa sổ', 'Ô tìm kiếm của website', 'Thanh công việc của Windows'], answer: 1 },
+    { t: 'Khi làm việc nhóm, các bạn cần hợp tác và chia sẻ thông tin để hoàn thành công việc chung.', ok: true },
+    { t: 'Muốn chia sẻ tệp cho bạn, cách duy nhất là in ra giấy.', ok: false },
+    { t: 'Cắm USB vào máy tính cần nhẹ tay, đúng chiều.', ok: true }
+  ],
+  /* Lớp 5, chủ đề 4 (Bài 5. Bản quyền nội dung thông tin) */
+  '5-4': [
+    { q: 'Bản quyền nội dung thông tin là quyền của ai?', options: ['Của người đọc', 'Của tác giả', 'Của bất kì ai tìm thấy trên mạng'], answer: 1 },
+    { q: 'Em dùng một bài thơ không rõ tác giả. Em ghi nguồn thế nào?', options: ['Ghi tên mình là tác giả', 'Không cần ghi gì', 'Ghi "Sưu tầm"'], answer: 2 },
+    { q: 'Em kể lại một câu chuyện bằng lời của mình. Em ghi thế nào?', options: ['Ghi "Phỏng theo" và tên câu chuyện', 'Ghi tên mình là tác giả', 'Không ghi gì'], answer: 0 },
+    { q: 'Thông tin nào là thông tin riêng tư?', options: ['Tên một con sông ở Việt Nam', 'Bài thơ in trong sách giáo khoa', 'Địa chỉ nhà và số điện thoại'], answer: 2 },
+    { q: 'Thấy bạn xem thư riêng của người khác khi chưa được phép, em nên làm gì?', options: ['Không đồng tình, góp ý và nhắc nhở bạn', 'Cùng xem với bạn', 'Kể cho cả lớp nghe'], answer: 0 },
+    { q: 'Nội dung thông tin có thể ở những dạng nào?', options: ['Chỉ ở dạng văn bản', 'Văn bản, hình ảnh, âm thanh hay đa phương tiện', 'Chỉ ở dạng hình ảnh'], answer: 1 },
+    { q: 'Dòng "Bản quyền © (2024) thuộc nhóm tác giả lớp 5A" ghi trên sản phẩm để làm gì?', options: ['Để trang trí cho đẹp', 'Để mọi người tự do chép mà không cần hỏi', 'Để ghi tác giả và giữ bản quyền cho sản phẩm'], answer: 2 },
+    { t: 'Chép bài của bạn trong giờ kiểm tra là truy cập nội dung của người khác khi chưa được phép.', ok: true },
+    { t: 'Lấy hình ảnh trên mạng để dùng thì không cần ghi nguồn.', ok: false },
+    { t: 'Khi đang làm sản phẩm, tác giả cần giữ bí mật sản phẩm của mình.', ok: true },
+    { t: 'Truy cập nội dung của người khác khi chưa được phép, dù vô tình hay cố ý, đều là sai.', ok: true }
   ]
 };

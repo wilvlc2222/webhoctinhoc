@@ -63,7 +63,7 @@
           </ul>
         </div>
         <div class="say"><span class="ico" data-icon="robot"></span>
-          <div class="bubble">Giờ thể dục, cô dặn Bíp <b>đập bóng 20 lần</b>. Có hai cách viết chương trình cho Bíp. Cách nào gọn hơn?</div>
+          <div class="bubble">Giờ thể dục, cô dặn Bíp <b>đập banh 20 lần</b>. Có hai cách viết chương trình cho Bíp. Cách nào gọn hơn?</div>
         </div>
         <details class="reveal"><summary>Em hãy kể thêm vài việc em làm lặp lại nhiều lần.</summary>
           <div>Đánh răng mỗi sáng tối, chạy 3 vòng sân, nhảy dây 50 cái, chép một từ 5 lần, đạp xe (chân đạp đi đạp lại)...</div></details>
@@ -71,13 +71,13 @@
       <div class="col two-col">
         <div class="card"><b>Cách 1: viết từng lệnh</b>
           <div class="script">
-            <div class="blk blk-motion">đập bóng</div><div class="blk blk-motion">đập bóng</div>
-            <div class="blk blk-motion">đập bóng</div><div class="blk blk-motion">đập bóng</div>
-          </div><div class="more">... còn 16 khối "đập bóng" nữa!</div>
+            <div class="blk blk-motion">đập banh</div><div class="blk blk-motion">đập banh</div>
+            <div class="blk blk-motion">đập banh</div><div class="blk blk-motion">đập banh</div>
+          </div><div class="more">... còn 16 khối "đập banh" nữa!</div>
         </div>
         <div class="card"><b>Cách 2: dùng lặp lại</b>
           <div class="script"><div class="c-wrap"><div class="blk blk-control">lặp lại <span class="slot-num">20</span> lần</div>
-            <div class="c-body"><div class="blk blk-motion">đập bóng</div></div></div></div>
+            <div class="c-body"><div class="blk blk-motion">đập banh</div></div></div></div>
           <div class="ball-count" id="ball-count">0</div>
           <button class="btn btn-primary" id="ball-run"><span class="ico" data-icon="play"></span>Chạy cách 2</button>
         </div>
@@ -121,7 +121,7 @@
     <div class="cols3">
       <div class="card kind"><h3>1. Lặp biết trước số lần</h3>
         <div class="script"><div class="c-wrap"><div class="blk blk-control">lặp lại <span class="slot-num">10</span></div><div class="c-body"><div class="blk blk-motion">...</div></div></div></div>
-        <p style="margin:0">Biết trước phải làm <b>mấy lần</b>. Ví dụ: đập bóng 20 lần, đi 4 cạnh hình vuông.</p></div>
+        <p style="margin:0">Biết trước phải làm <b>mấy lần</b>. Ví dụ: đập banh 20 lần, đi 4 cạnh hình vuông.</p></div>
       <div class="card kind"><h3>2. Lặp liên tục</h3>
         <div class="script"><div class="c-wrap"><div class="blk blk-control">liên tục</div><div class="c-body"><div class="blk blk-motion">...</div></div></div></div>
         <p style="margin:0">Lặp <b>mãi mãi</b>, đến khi em bấm nút dừng. Ví dụ: đèn giao thông đổi màu cả ngày.</p></div>
@@ -284,7 +284,7 @@
       if (t) {
         clearTimeout(t); t = null; clear();
         btn.innerHTML = Core.icon('play') + 'Bật đèn';
-        rounds.innerHTML = 'Đã dừng. Lặp liên tục chỉ dừng khi mình bấm dừng.';
+        rounds.innerHTML = 'Đã dừng. Lặp liên tục chỉ dừng khi em bấm dừng.';
       } else {
         i = 0; r = 0; rounds.innerHTML = '';
         btn.innerHTML = 'Dừng';

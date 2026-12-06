@@ -87,7 +87,7 @@
         <div class="remember">Định dạng kí tự (phông chữ, kiểu chữ, cỡ chữ, màu chữ...) giúp em trình bày văn bản đẹp hơn, dễ đọc và dễ ghi nhớ.</div>
       </div>
       <div class="col">
-        <p class="mt0">Để tiêu đề <b>Kem cầu vồng hoa quả</b> nổi bật, em có thể dùng những lệnh nào? Chọn tất cả.</p>
+        <p class="mt0">Để tiêu đề <b>Kem cầu vồng trái cây</b> nổi bật, em có thể dùng những lệnh nào? Chọn tất cả.</p>
         <div id="pick-cmd"></div>
       </div>
     </div>
@@ -151,7 +151,7 @@
 
   <!-- 8. BÀI TẬP 2 -->
   <section class="step" data-title="Bài tập 2">
-    <div class="step-head"><span class="phase phase-practice">Bài tập</span><h2>Chữ đã được định dạng thế nào?</h2></div>
+    <div class="step-head"><span class="phase phase-practice">Bài tập</span><h2>Chữ đã được định dạng ra sao?</h2></div>
     <div class="cols">
       <div class="col">
         <div class="cmp"><div><small>Chữ ban đầu</small><span id="a0"></span></div><div>→</div><div><small>Chữ sau khi định dạng</small><span id="a1"></span></div></div>
@@ -216,9 +216,9 @@
     document.getElementById('brand-ico').innerHTML = Icons.robot;
   }
   var BLUE = '#1c7ed6', PURPLE = '#7048e8', RED = '#e03131';
-  var KEM = ['Kem cầu vồng hoa quả', 'Nguyên liệu:', 'Xoài, nho xanh, thanh long, dưa hấu, sữa chua.', 'Dụng cụ:', '1 cốc cao.', 'Hướng dẫn:',
-    '1. Làm sạch trái cây.', '2. Nho cắt đôi, các loại quả khác cắt thành miếng vừa ăn.', '3. Cho sữa chua vào đáy cốc.',
-    '4. Lần lượt xếp từng loại trái cây vào cốc: xoài, thanh long, dưa hấu rồi nho.', '5. Đưa cốc kem vào ngăn đá tủ lạnh.'];
+  var KEM = ['Kem cầu vồng trái cây', 'Nguyên liệu:', 'Xoài, nho xanh, thanh long, dưa hấu, sữa chua.', 'Dụng cụ:', '1 ly cao.', 'Hướng dẫn:',
+    '1. Làm sạch trái cây.', '2. Nho cắt đôi, các loại trái khác cắt thành miếng vừa ăn.', '3. Cho sữa chua vào đáy ly.',
+    '4. Lần lượt xếp từng loại trái cây vào ly: xoài, thanh long, dưa hấu rồi nho.', '5. Đưa ly kem vào ngăn đá tủ lạnh.'];
   var HEADS = [1, 3, 5];
   function kemLines(formatted) {
     var out = [];
@@ -248,7 +248,7 @@
       bins: [{ id: 'good', label: 'Điều tích cực' }, { id: 'wish', label: 'Mong muốn thay đổi' }],
       items: [
         { label: 'Tên loại kem trình bày rõ ràng.', bin: 'good' }, { label: 'Không có lỗi chính tả.', bin: 'good' },
-        { label: 'Hình cốc kem minh hoạ hấp dẫn.', bin: 'good' }, { label: 'Các tiêu đề nổi bật thì văn bản dễ đọc hơn.', bin: 'wish' },
+        { label: 'Hình ly kem minh hoạ hấp dẫn.', bin: 'good' }, { label: 'Các tiêu đề nổi bật thì văn bản dễ đọc hơn.', bin: 'wish' },
         { label: 'Ảnh đặt bên phải chữ thì văn bản đẹp hơn.', bin: 'wish' }
       ],
       doneText: 'Để làm theo góp ý, em cần định dạng kí tự và đổi cách bố trí hình ảnh. Bài này sẽ dạy em!'
@@ -278,14 +278,14 @@
     });
     docs.nv2 = RichDoc(document.getElementById('rd-nv2'), {
       fileName: 'CongThucLamKem', lines: kemLines(true), pic: { art: 'icecream', layout: 'inline' }, height: 262, tasksHost: document.getElementById('tasks-nv2'), lesson: L, id: 'nv2',
-      hello: 'Chạm vào hình cốc kem để chọn hình.',
+      hello: 'Chạm vào hình ly kem để chọn hình.',
       tasks: [
-        { text: 'a) Chọn hình cốc kem, bấm nút <b>Layout Options</b> bên cạnh hình, chọn <b>Square</b>.', ok: function (d) { return d.pic().layout === 'square'; } },
+        { text: 'a) Chọn hình ly kem, bấm nút <b>Layout Options</b> bên cạnh hình, chọn <b>Square</b>.', ok: function (d) { return d.pic().layout === 'square'; } },
         { text: 'b) Kéo hình sang <b>bên phải</b> của chữ (hoặc chọn Position: Bên phải).', ok: function (d) { return d.pic().layout === 'square' && d.pic().side === 'right'; } }
       ],
       doneText: 'Hình đã nằm bên phải chữ, văn bản gọn và đẹp hơn.'
     });
-    var TIMES = [['Từ 7h30 – 8h00:', ' Tập trung tại sân trường, lên xe đến Văn Miếu.'], ['Từ 8h00 – 9h00:', ' Dâng hương và tham quan các công trình tại Văn Miếu.'],
+    var TIMES = [['Từ 7h30 – 8h00:', ' Tập trung tại sân trường, lên xe đến Dinh Độc Lập.'], ['Từ 8h00 – 9h00:', ' Tham quan các phòng và khu vườn tại Dinh Độc Lập.'],
       ['Từ 9h00 – 10h30:', ' Đến bảo tàng, nghe giới thiệu, chia nhóm tìm hiểu các hiện vật.'], ['10h30:', ' Tổng kết, điểm danh và lên xe về trường.']];
     var lt = [{ t: 'Lịch trình chuyến đi tham quan', id: 'title' }];
     for (i = 0; i < TIMES.length; i++) lt.push([{ t: TIMES[i][0], id: 't' + i }, { t: TIMES[i][1] }]);

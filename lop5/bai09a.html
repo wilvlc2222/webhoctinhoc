@@ -78,7 +78,7 @@
       <div class="col">
         <div class="card tight">
           <p>Thiệp chúc mừng được tặng người thân, bạn bè, thầy cô vào <b>dịp đặc biệt</b>: sinh nhật, ngày Nhà giáo Việt Nam, ngày Quốc tế Phụ nữ, Tết...</p>
-          <p class="mb0">Nội dung tấm thiệp gồm <b>hình ảnh</b> và <b>chữ</b> (lời chúc). Ví dụ: thiệp sinh nhật có bánh, bóng bay và dòng chữ "Chúc mừng sinh nhật"; thiệp ngày Nhà giáo có hoa và lời tri ân thầy cô.</p>
+          <p class="mb0">Nội dung tấm thiệp gồm <b>hình ảnh</b> và <b>chữ</b> (lời chúc). Ví dụ: thiệp sinh nhật có bánh, bong bóng và dòng chữ "Chúc mừng sinh nhật"; thiệp ngày Nhà giáo có hoa và lời tri ân thầy cô.</p>
         </div>
         <div class="remember">Để tạo tấm thiệp phù hợp, em cần xác định <b>chủ đề</b> và những <b>thành phần</b> (hình ảnh, lời chúc) có trong thiệp.</div>
       </div>
@@ -188,7 +188,7 @@
       tasks: [
         { text: 'Tô <b>nền</b> tấm thiệp một màu (công cụ Fill, chạm vào chỗ trống).', ok: function (p) { return p.bg() !== '#ffffff'; } },
         { text: 'Vẽ các sọc ngang hoặc khung bằng <b>Line</b> / <b>Rectangle</b>.', ok: function (p) { return p.count('line') + p.count('rect') + p.count('rrect') >= 2; } },
-        { text: 'Vẽ ít nhất <b>3 quả bóng bay</b> (Oval + Line), tô mỗi quả một màu.', ok: function (p) { return p.count('oval') >= 3 && p.fills('oval') >= 3; } },
+        { text: 'Vẽ ít nhất <b>3 trái bong bóng</b> (Oval + Line), tô mỗi trái một màu.', ok: function (p) { return p.count('oval') >= 3 && p.fills('oval') >= 3; } },
         { text: 'Dùng công cụ <b>Text</b> viết dòng chữ <b>Happy Birthday</b> (hoặc Chúc mừng sinh nhật).', ok: function (p) { var t = p.texts(); for (var i = 0; i < t.length; i++) if (/happybirthday|chucmungsinhnhat/.test(P(t[i]))) return true; return false; } },
         { text: 'Bấm <b>Save</b> để lưu tấm thiệp.', ok: function (p) { return !!p.saved(); } }
       ],
@@ -203,9 +203,9 @@
       lesson: L, id: 'tet',
       items: [
         { label: 'Hình phong bao lì xì', ok: true }, { label: 'Hình bánh sinh nhật', ok: false }, { label: 'Dòng chữ "Chúc mừng sinh nhật"', ok: false },
-        { label: 'Hình hoa đào', ok: true }, { label: 'Dòng chữ "Chúc mừng năm mới"', ok: true }, { label: 'Hình chùm bóng bay', ok: true }
+        { label: 'Hình hoa đào', ok: true }, { label: 'Dòng chữ "Chúc mừng năm mới"', ok: true }, { label: 'Hình chùm bong bóng', ok: true }
       ],
-      doneText: 'Đúng rồi! Bóng bay hợp với nhiều dịp vui, kể cả năm mới; bánh và lời chúc sinh nhật thì không.'
+      doneText: 'Đúng rồi! Bong bóng hợp với nhiều dịp vui, kể cả năm mới; bánh và lời chúc sinh nhật thì không.'
     });
 
     var cakeShift = CAKE.map(function (o) { var c = JSON.parse(JSON.stringify(o)); c.x += 150; return c; });
@@ -213,7 +213,7 @@
       shapes: cakeShift, tasksHost: document.getElementById('tasks-cake'), lesson: L, id: 'cake', fileName: 'BanhSinhNhat',
       tasks: [
         { text: 'Vẽ <b>cây nến</b> (Rectangle) trên tầng bánh trên cùng, và một <b>ngôi sao</b> (Star) màu vàng làm ngọn lửa.', ok: function (p) { return p.count('rect') >= 1 && p.count('star') >= 1; } },
-        { text: 'Vẽ <b>2 quả bóng bay</b> hai bên bánh (Oval + Line), tô màu.', ok: function (p) { return p.count('oval') >= 2 && p.filled('oval') >= 2 && p.count('line') >= 2; } },
+        { text: 'Vẽ <b>2 trái bong bóng</b> hai bên bánh (Oval + Line), tô màu.', ok: function (p) { return p.count('oval') >= 2 && p.filled('oval') >= 2 && p.count('line') >= 2; } },
         { text: 'Viết dòng chữ <b>Chúc mừng sinh nhật</b> bên dưới bánh.', ok: function (p) { var t = p.texts(); for (var i = 0; i < t.length; i++) if (/chucmungsinhnhat/.test(P(t[i]))) return true; return false; } },
         { text: 'Lưu tệp với tên <b>BanhSinhNhat-BongBay</b>.', ok: function (p) { return /banhsinhnhatbongbay/.test(P(p.saved() || '')); } }
       ],

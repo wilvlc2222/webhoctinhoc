@@ -82,10 +82,10 @@
       </div>
       <div class="col">
         <div class="say"><span class="ico" data-icon="robot"></span>
-          <div class="bubble">Nhóm An, Minh, Khoa được giao làm bài trình chiếu về <b>Ngày hội Trạng Nguyên nhỏ tuổi</b>. Các bạn cần tìm thông tin trên website của một tờ báo thiếu nhi (ví dụ trang <b>thieunien.vn</b>). Theo em, các bạn sẽ tìm như thế nào?</div>
+          <div class="bubble">Nhóm An, Minh, Khoa được giao làm bài trình chiếu về <b>Ngày hội Trạng Nguyên nhỏ tuổi</b>. Các bạn cần tìm thông tin trên website của một tờ báo thiếu nhi (ví dụ trang <b>thieunien.vn</b>). Theo em, các bạn sẽ tìm ra sao?</div>
         </div>
         <details class="reveal"><summary>Ý kiến của Bíp</summary>
-          <div>Có hai cách: <b>duyệt theo chủ đề</b> của website (ví dụ chủ đề Học đường), hoặc dùng <b>nút tìm kiếm</b> của website rồi gõ từ khoá. Mình cùng thử nha!</div></details>
+          <div>Có hai cách: <b>duyệt theo chủ đề</b> của website (ví dụ chủ đề Học đường), hoặc dùng <b>nút tìm kiếm</b> của website rồi gõ từ khoá. Em cùng anh thử nha!</div></details>
       </div>
     </div>
   </section>
@@ -354,7 +354,7 @@
       Core.on(p.querySelector('button'), function () { ejected = true; pop('<b>Safe To Remove Hardware</b><br>Có thể rút USB ra khỏi máy tính an toàn.', 'toast'); Core.say(fbu, 'Giờ em có thể rút USB ra rồi.', 'good'); });
     });
     Core.on(unplug, function () {
-      if (!ejected) { Core.say(fbu, 'Ối! Rút USB khi chưa <b>Eject</b> có thể làm hỏng USB và tệp. Cắm lại và làm đúng cách nha.', 'bad'); }
+      if (!ejected) { Core.say(fbu, 'Ối! Rút USB khi chưa <b>Eject</b> có thể làm hư USB và tệp. Cắm lại và làm đúng cách nha.', 'bad'); }
       else if (fs && fs.has('E:/Logo') && fs.has('E:/ThongtinCuocthi')) tickU(2);
       plugged = false; pop(''); unplug.style.display = 'none'; plug.style.display = ''; mount(false);
     });

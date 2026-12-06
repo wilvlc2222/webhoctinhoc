@@ -355,3 +355,15 @@
 - Mọi trang đổi `core.js?v=1116e` → `?v=1123a`, `main.css?v=1116f` → `?v=1123a`.
 - Kiểm tra trên máy tính (chặn gửi thật): ba lần đăng nhập liền → một gói `hit login`; trang giáo viên với dữ liệu giả hiện đúng ba ô, không tràn ngang. Chưa thử với Sheet thật: master cần dán lại `sheet-sync.gs` và triển khai phiên bản mới.
 - Gộp vào `main` (fast-forward) và push ngày 2026-11-23.
+
+## 2026-12-06 – Solo BOSS lớp 5 đủ 20 câu
+- Master giao: làm nội dung lớp 5. Việc đầu tiên: chủ đề 1, 2, 4 của lớp 5 thiếu câu cho Solo BOSS (4, 10, 12 câu).
+- `assets/js/bossbank.js`: thêm `'5-1'` (18 câu, Bài 1), `'5-2'` (13 câu, Bài 2), `'5-4'` (11 câu, Bài 5); đáp án đúng đặt ở nhiều vị trí khác nhau vì trang đấu không xáo đáp án. Hai câu bị bộ lọc `NEEDS_PAGE` bỏ ("hoạt hình… trên", "ý tưởng của") đã viết lại.
+- `thuthach.html`: `bossbank.js?v=1115b` → `?v=1206a`.
+- Kiểm tra: `tools/boss.html?g=5` → `ALL OK (6 topics, 20+ questions each)`; `tools/bossplay.js?g=5` ở 1280×720: 6 chủ đề thắng 2 lần, không lỗi, không tràn. Chưa commit.
+
+## 2026-12-06 – Lớp 5: đổi giọng Sài Gòn, mở nút Lớp 5
+- Master giao: làm luôn 3 việc còn lại của lớp 5.
+- Đổi chữ 13 tệp `lop5/` sang phương ngữ Sài Gòn (danh sách trong `docs/phuong-ngu.md`); thay bằng script có đếm số lần gặp, lệch số thì bỏ qua rồi sửa tay.
+- `index.html`: nút "Lớp 5 (sắp có)" bỏ `disabled` → "Lớp 5"; trang chủ hiện đủ 18 bài lớp 5 có liên kết.
+- Kiểm tra: `tools/fit.html?pages=all&solve=1` → `ALL OK (35 pages)`; `tools/uiscan.js` lớp 5 + trang chủ + Solo BOSS ở 744×1133, 1024×1366, 758×1024: không tràn ngang, không lòi khung, không lỗi script (chỉ nút nhỏ, chữ 12px như lớp 4). Chưa commit.

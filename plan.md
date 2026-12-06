@@ -1,6 +1,6 @@
 # Việc còn lại của web Tin học vui
 
-Cập nhật: 2026-11-14. Thứ tự ưu tiên: **xong hẳn Lớp 4 rồi mới tới Lớp 5**. Lớp 4 chỉ còn 1 việc ở mục 1: master xem thử Big Bug đổi dáng; phần em làm được đã xong hết.
+Cập nhật: 2026-11-14. Thứ tự ưu tiên: **xong hẳn Lớp 4 rồi mới tới Lớp 5**. 2026-12-06: nút Lớp 5 ở trang chủ đã mở; Solo BOSS lớp 5 đủ câu; chữ lớp 5 đã đổi giọng Sài Gòn. Lớp 4 chỉ còn 1 việc ở mục 1: master xem thử Big Bug đổi dáng; phần em làm được đã xong hết.
 
 Bản live (GitHub Pages, repo `wilvlc2222/webhoctinhoc`) đi theo `main`; lịch sử đưa lên mạng ở `DEPLOY_LOG.md`.
 
@@ -12,7 +12,7 @@ Bản live (GitHub Pages, repo `wilvlc2222/webhoctinhoc`) đi theo `main`; lịc
 
 - [ ] **Thử popup không cuộn nền trên máy thật** (2026-11-16): khi popup (`.bip-modal`: Solo BOSS, kết quả, huy hiệu, tủ đồ) đang mở, `core.js` gắn `has-modal` lên `<html>`, `main.css` tắt cuộn trang phía sau; iPad đời cũ thì huỷ luôn cú vuốt ngoài thẻ popup. Lời chào trang chủ đổi thành câu chung, không còn ghi "Tin học lớp 4 và lớp 5". Tên "Tin học vui" (tiêu đề, thanh trên, `manifest.json`) chưa đổi, chờ master chọn tên.
 - [ ] **Thử cài ứng dụng trên máy thật** (2026-11-16): `manifest.json`, biểu tượng Bíp trong `assets/icons/` (vẽ bằng `tools/make-icons.ps1`), thẻ manifest / icon ở mọi trang, nút "Cài ứng dụng" ở trang chủ (`core.js`, chỉ hiện khi trình duyệt cho cài; iPad thì hiện lời chỉ cách "Thêm vào Màn hình chính"). Chưa có service worker nên chưa chạy được khi mất mạng. Em chỉ mới kiểm trên máy tính: manifest và icon tải được, nút ẩn đúng lúc; chưa bấm cài thật trên Tab A8 / iPad. PPW5 không cài được, chỉ đánh dấu trang.
-- [ ] **Thử màn hình dọc trên máy thật** (2026-11-16, `assets/css/main.css`): Galaxy Tab A8, iPad, PPW5 cầm dọc. Tiêu đề bài giờ có hàng riêng, sao + tên + nút xuống hàng hai (trước đây 13 sao ép tiêu đề thành mỗi dòng một chữ, đầu trang cao tới 258px, giờ 110px). Trên máy tính bảng (không phải màn hình mực), thanh chuyển bước nằm sát đáy màn hình dù bước ngắn. Em đã quét mọi bước Lớp 4 ở 744×1133 và 1024×1366: không chỗ nào tràn ngang; màn ngang 1280×720 không đổi. Chưa thử Lớp 5 và máy thật.
+- [ ] **Thử màn hình dọc trên máy thật** (2026-11-16, `assets/css/main.css`): Galaxy Tab A8, iPad, PPW5 cầm dọc. Tiêu đề bài giờ có hàng riêng, sao + tên + nút xuống hàng hai (trước đây 13 sao ép tiêu đề thành mỗi dòng một chữ, đầu trang cao tới 258px, giờ 110px). Trên máy tính bảng (không phải màn hình mực), thanh chuyển bước nằm sát đáy màn hình dù bước ngắn. Em đã quét mọi bước Lớp 4 ở 744×1133 và 1024×1366: không chỗ nào tràn ngang; màn ngang 1280×720 không đổi. Lớp 5 quét 2026-12-06 ở 744×1133, 1024×1366, 758×1024 (`tools/uiscan.js`): không tràn ngang, không lòi khung, không lỗi script; chỉ còn nút nhỏ và chữ 12px (phần lớn trong cửa sổ giả Windows, website giả), giống Lớp 4. Chưa thử máy thật.
 - [x] **Thử trên Kindle PPW5 thật** — master thử xong, ổn (2026-11-14). sau bản sửa lỗi trang chủ (`5ccb732`, đã có trên bản live): trang chủ có hiện đủ bài không, ô tên và mã số có bấm được không, vào bài học có chạm được không. Xem luôn cỡ chữ và khoảng cách ở bố cục dọc (PPW5 cuộn tự nhiên, không có khung 1280×720). Em mới thử bằng giả lập 758×1024 ở chế độ màn hình mực.
 - [x] **Đọc duyệt câu chữ trang hướng dẫn** (`huongdan.html`, 4 mục) — master giao em tự soát 2026-11-14: chữ đã đúng phương ngữ Sài Gòn theo `docs/phuong-ngu.md`, số liệu (huy chương 4/10, 7/10; mốc lên cấp 3…120; Áo choàng 25 sao) khớp code; không cần sửa.
 - [x] **Nghe thử nhạc mới** — master duyệt 2026-11-14. (2026-11-14, `assets/js/sound.js`): giờ có 8 bài: bài học `study1–4`, trang chủ `home1–2`, Bọ Lỗi `boss1–2`. Mỗi lần vào trang chọn một bài khác bài vừa nghe. Âm thanh stereo (mỗi nốt hai giọng trái/phải, có tiếng vang qua lại) và nhạc phát liền khi vào trang nếu trình duyệt cho (vào bằng cách chạm từ trang chủ thì Chrome cho; iPad có thể vẫn phải chạm một lần). Nhịp chỉnh theo lời master ("hơi chậm", rồi "nhanh vừa thôi, không quá nhanh làm trẻ em hồi hộp"): `TEMPO` trong `sound.js` = bài học 0.88, trang chủ 0.9 (nhanh hơn bản gốc chút xíu), BOSS 1.1 (êm hơn bản gốc). Số nhỏ hơn là nhanh hơn. Bài nào chưa hay thì sửa nốt nhạc trong `SONGS`.
@@ -39,10 +39,9 @@ Bản live (GitHub Pages, repo `wilvlc2222/webhoctinhoc`) đi theo `main`; lịc
 - [x] Danh sách bài lặp ở hai chỗ — xong 2026-11-13: `tools/fit.html` lấy số bài từ `lessons.js`; số sao trên trang bài lấy từ `lessons.js` (`Core.renderStars`), `data-stars-total` trong từng trang chỉ còn là số dự phòng lúc danh sách chưa nạp xong.
 - Ghi chú (không phải lỗi): Kindle không có Web Audio nên im lặng, không có nút nhạc, nút âm thanh.
 
-## 4. Lớp 5 – đang tạm dừng, chỉ làm sau khi Lớp 4 xong
+## 4. Lớp 5 – đã mở trên trang chủ (2026-12-06)
 
-- [ ] **Bọ Lỗi lớp 5 chưa đủ 20 câu ở mọi chủ đề.** Số đếm lần đầu (bộ lọc cũ): chủ đề 1 có 3 câu, chủ đề 2 có 10, chủ đề 3 có 20, chủ đề 4 có 12, chủ đề 5 có 27, chủ đề 6 có 56. Cần đếm lại bằng `tools/boss.html?g=5&list=1` rồi viết thêm câu vào `assets/js/bossbank.js` (khoá `'5-1'`, `'5-2'`, `'5-4'`...).
-- [ ] Trong lúc chưa đủ câu, các chủ đề thiếu vẫn đấu được nhưng Bọ Lỗi có ít máu hơn, trong khi phần luật vẫn ghi "20 máu". Hết lệch khi đủ 20 câu.
+- [x] **Solo BOSS lớp 5 đủ 20 câu mọi chủ đề** — xong 2026-12-06: thêm vào `assets/js/bossbank.js` 18 câu `'5-1'`, 13 câu `'5-2'`, 11 câu `'5-4'` (bám bài 1, 2, 5). Đếm lại: 5-1 22, 5-2 23, 5-3 20, 5-4 23, 5-5 27, 5-6 54 câu. `bossplay.js?g=5`: 6 chủ đề đều thắng 2 lần, không lỗi, không tràn 720px. Master cần đọc duyệt 42 câu mới.
 - [ ] Soát lại các câu lớp 5 mà bộ lọc bỏ nhầm hoặc giữ nhầm (xem danh sách `?list=1`).
 
 ## 5. Cách kiểm tra khi làm tiếp
@@ -63,7 +62,7 @@ Phạm vi master đã duyệt: **chỉ đổi lời dẫn, ví dụ, tên ngư�
 - [x] Bước 1: đã quét, bảng "từ cũ → từ mới" nằm ở `docs/phuong-ngu.md` (2026-11-13). Master duyệt "đổi theo bảng" ngày 2026-11-14.
 - [x] Bước 2: sửa lớp 4, mỗi phiên 3–4 bài. **Xong bài 1–16 (2026-11-14).** Thay chữ bằng `powershell -ExecutionPolicy Bypass -File tools/replace.ps1 -Rules <tệp quy tắc>` (máy chặn chạy script nên phải có `-ExecutionPolicy Bypass`) (mỗi dòng: tệp, chữ cũ, chữ mới, số lần phải gặp, cách nhau bằng Tab; sai số lần thì bỏ qua tệp đó). Sau mỗi bài chạy `tools/fit.html?pages=l4&solve=1` vì đổi chữ làm đổi độ dài dòng. Đáp án và câu hỏi phải khớp nhau sau khi đổi.
 - [x] Bước 3: câu hỏi Bọ Lỗi, trang hướng dẫn, lời của Bíp — xong 2026-11-14 (chi tiết trong `docs/phuong-ngu.md`). Lớp 4 đã đổi giọng xong hết.
-- [ ] Bước 4: lớp 5, sau khi lớp 4 xong.
+- [x] Bước 4: lớp 5 — xong 2026-12-06 (13 tệp `lop5/`, chi tiết trong `docs/phuong-ngu.md` và `DEPLOY_LOG.md`).
 - Ước lượng: lớp 4 khoảng 80 lượt gọi, 60–80% một khung 5 tiếng nếu chia 4–5 phiên ngắn; lớp 5 gấp đôi.
 - Mỗi lần đổi tệp nhớ đổi số `?v=` ở mọi trang (xem `DEPLOY_LOG.md` 2026-11-13).
 

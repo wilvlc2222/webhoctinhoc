@@ -49,7 +49,7 @@
 <main class="wrap">
   <!-- 1. KHỞI ĐỘNG -->
   <section class="step" data-title="Khởi động">
-    <div class="step-head"><span class="phase phase-start">Khởi động</span><h2>Ý tưởng trò chơi "Mèo bắt bóng"</h2></div>
+    <div class="step-head"><span class="phase phase-start">Khởi động</span><h2>Ý tưởng trò chơi "Mèo bắt banh"</h2></div>
     <div class="cols">
       <div class="col">
         <div class="card goals">
@@ -60,7 +60,7 @@
           </ul>
         </div>
         <div class="say"><span class="ico" data-icon="robot"></span>
-          <div class="bubble">Trò chơi có một con <b>mèo</b> và một trái <b>bóng</b>. Bóng di chuyển liên tục trên sân khấu. Mèo đi theo con trỏ chuột. Mỗi lần mèo <b>chạm bóng</b>, điểm của người chơi tăng thêm 1.</div>
+          <div class="bubble">Trò chơi có một con <b>mèo</b> và một trái <b>banh</b>. Banh di chuyển liên tục trên sân khấu. Mèo đi theo con trỏ chuột. Mỗi lần mèo <b>chạm banh</b>, điểm của người chơi tăng thêm 1.</div>
         </div>
       </div>
       <div class="col"><div id="quiz-idea"></div></div>
@@ -73,11 +73,11 @@
     <div class="cols">
       <div class="col">
         <div class="script3">
-          <div><b>Nhân vật:</b> mèo, trái bóng.</div>
+          <div><b>Nhân vật:</b> mèo, trái banh.</div>
           <div><b>Sân khấu:</b> nền trắng (mặc định).</div>
-          <div><b>Hành động:</b> bóng di chuyển liên tục, chạm cạnh thì bật lại. Mèo liên tục đi tới con trỏ chuột; nếu chạm bóng thì tăng <b>Điểm</b> thêm 1.</div>
+          <div><b>Hành động:</b> banh di chuyển liên tục, chạm cạnh thì bật lại. Mèo liên tục đi tới con trỏ chuột; nếu chạm banh thì tăng <b>Điểm</b> thêm 1.</div>
         </div>
-        <div class="remember"><b>Kịch bản</b> trả lời: chương trình có những nhân vật nào, sân khấu là gì, các nhân vật hành động thế nào. Từ kịch bản, em dễ dàng tạo ra chương trình.</div>
+        <div class="remember"><b>Kịch bản</b> trả lời: chương trình có những nhân vật nào, sân khấu là gì, các nhân vật hành động ra sao. Từ kịch bản, em dễ dàng tạo ra chương trình.</div>
       </div>
       <div class="col">
         <p class="mt0">Nối mỗi hành động với cấu trúc phù hợp.</p>
@@ -87,8 +87,8 @@
   </section>
 
   <!-- 3. THỰC HÀNH -->
-  <section class="step" data-title="Mèo bắt bóng">
-    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Tạo chương trình "Mèo bắt bóng"</h2></div>
+  <section class="step" data-title="Mèo bắt banh">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Tạo chương trình "Mèo bắt banh"</h2></div>
     <div class="cols">
       <div class="col-tasks"><div id="tasks-game"></div></div>
       <div class="col"><div id="sc-game"></div></div>
@@ -146,7 +146,7 @@
   var MY = 'D:/Lop 5A/Thu An', FOLDERS = [MY, 'D:/Lop 5A', 'D:'];
   function S(x) { return SL.scriptHTML(x); }
   var BALL = [['flag'], ['point', 45], ['forever', [['move', 8], ['bounce']]]];
-  var CAT = [['flag'], ['setVar', 'Điểm', 0], ['forever', [['gotoMouse'], ['if', ['touching', 'Bóng'], [['changeVar', 'Điểm', 1], ['wait', 0.5]]]]]];
+  var CAT = [['flag'], ['setVar', 'Điểm', 0], ['forever', [['gotoMouse'], ['if', ['touching', 'Banh'], [['changeVar', 'Điểm', 1], ['wait', 0.5]]]]]];
   var DOG = [['flag'], ['rotStyle', 'lr'], ['forever', [['glideRandom', 1], ['playUntil', 'gau'], ['bounce']]]];
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -154,34 +154,34 @@
     Core.quiz(document.getElementById('quiz-idea'), {
       lesson: L, id: 'idea',
       questions: [
-        { q: 'Chương trình gồm những <b>nhân vật</b> nào?', options: ['Mèo và trái bóng', 'Chỉ có mèo', 'Mèo, chó và trái bóng'], answer: 0 },
-        { q: '<b>Trái bóng</b> hành động thế nào?', options: ['Đứng yên một chỗ', 'Di chuyển liên tục trên sân khấu', 'Đi theo con trỏ chuột'], answer: 1 },
-        { q: '<b>Mèo</b> hành động thế nào?', options: ['Đi theo con trỏ chuột; chạm bóng thì tăng điểm thêm 1', 'Chạy ngẫu nhiên khắp nơi', 'Đứng yên và kêu meo'], answer: 0 },
-        { q: 'Lệnh nào dùng cho việc "nếu mèo chạm bóng thì tăng điểm"?', options: [SL.blockHTML(['if', ['touching', 'Bóng'], []]), SL.blockHTML(['forever', []]), SL.blockHTML(['repeat', 10, []])], answer: 0 }
+        { q: 'Chương trình gồm những <b>nhân vật</b> nào?', options: ['Mèo và trái banh', 'Chỉ có mèo', 'Mèo, chó và trái banh'], answer: 0 },
+        { q: '<b>Trái banh</b> hành động ra sao?', options: ['Đứng yên một chỗ', 'Di chuyển liên tục trên sân khấu', 'Đi theo con trỏ chuột'], answer: 1 },
+        { q: '<b>Mèo</b> hành động ra sao?', options: ['Đi theo con trỏ chuột; chạm banh thì tăng điểm thêm 1', 'Chạy ngẫu nhiên khắp nơi', 'Đứng yên và kêu meo'], answer: 0 },
+        { q: 'Lệnh nào dùng cho việc "nếu mèo chạm banh thì tăng điểm"?', options: [SL.blockHTML(['if', ['touching', 'Banh'], []]), SL.blockHTML(['forever', []]), SL.blockHTML(['repeat', 10, []])], answer: 0 }
       ]
     });
     Core.match(document.getElementById('match-struct'), {
       lesson: L, id: 'struct', leftTitle: 'Hành động', rightTitle: 'Cấu trúc',
-      pairs: [['Bóng di chuyển liên tục', 'Cấu trúc lặp'], ['Nếu mèo chạm bóng thì tăng điểm', 'Cấu trúc rẽ nhánh'], ['Đặt điểm bằng 0, rồi mới bắt đầu chơi', 'Cấu trúc tuần tự']]
+      pairs: [['Banh di chuyển liên tục', 'Cấu trúc lặp'], ['Nếu mèo chạm banh thì tăng điểm', 'Cấu trúc rẽ nhánh'], ['Đặt điểm bằng 0, rồi mới bắt đầu chơi', 'Cấu trúc tuần tự']]
     });
 
     apps.game = Scratch(document.getElementById('sc-game'), {
-      project: { backdrop: 'trang', vars: { 'Điểm': 0 }, sprites: [{ art: 'meo', name: 'Mèo', x: -120, y: 0 }, { art: 'bong', name: 'Bóng', x: 60, y: 40, scripts: [BALL] }] },
+      project: { backdrop: 'trang', vars: { 'Điểm': 0 }, sprites: [{ art: 'meo', name: 'Mèo', x: -120, y: 0 }, { art: 'bong', name: 'Banh', x: 60, y: 40, scripts: [BALL] }] },
       folders: FOLDERS, fileName: 'MeoBatBong', cats: ['motion', 'events', 'control', 'sensing', 'variables'],
-      hello: 'Bóng đã có chương trình rồi. Em chọn nhân vật <b>Mèo</b> để tạo chương trình cho mèo nha.',
+      hello: 'Banh đã có chương trình rồi. Em chọn nhân vật <b>Mèo</b> để tạo chương trình cho mèo nha.',
       tasksHost: document.getElementById('tasks-game'), lesson: L, id: 'game',
       tasks: [
         { text: 'Cho mèo: khi bấm cờ › <b>đặt Điểm thành 0</b>.', ok: function (a) { return a.has('Mèo', 'setVar', function (b) { return b[1] === 'Điểm' && Number(b[2]) === 0; }); } },
-        { text: 'Tiếp theo: <b>liên tục</b> { <b>đi tới con trỏ chuột</b>; <b>nếu</b> &lt;đang chạm <b>Bóng</b>?&gt; <b>thì</b> thay đổi Điểm một lượng 1, đợi 0.5 giây }.', ok: function (a) { return a.has('Mèo', 'forever') && a.has('Mèo', 'gotoMouse') && a.has('Mèo', 'if', function (b) { return b[1] && b[1][0] === 'touching' && b[1][1] === 'Bóng'; }) && a.has('Mèo', 'changeVar'); } },
-        { text: 'Biến <b>Điểm</b> hiện ở góc sân khấu (ô đánh dấu trước tên biến đang bật). Bấm cờ xanh, di chuột (hoặc ngón tay) trên sân khấu để mèo bắt bóng.', ok: function (a) { return Number(a.vars()['Điểm']) >= 1; } },
+        { text: 'Tiếp theo: <b>liên tục</b> { <b>đi tới con trỏ chuột</b>; <b>nếu</b> &lt;đang chạm <b>Banh</b>?&gt; <b>thì</b> thay đổi Điểm một lượng 1, đợi 0.5 giây }.', ok: function (a) { return a.has('Mèo', 'forever') && a.has('Mèo', 'gotoMouse') && a.has('Mèo', 'if', function (b) { return b[1] && b[1][0] === 'touching' && b[1][1] === 'Banh'; }) && a.has('Mèo', 'changeVar'); } },
+        { text: 'Biến <b>Điểm</b> hiện ở góc sân khấu (ô đánh dấu trước tên biến đang bật). Bấm cờ xanh, di chuột (hoặc ngón tay) trên sân khấu để mèo bắt banh.', ok: function (a) { return Number(a.vars()['Điểm']) >= 1; } },
         { text: 'Bấm dừng, chạy lại vài lần: mỗi lần chạy, Điểm bắt đầu từ 0. Lưu tệp <b>MeoBatBong</b>.', ok: function (a) { return a.runs() >= 2 && SL.savedIn(a, MY, 'MeoBatBong'); } }
       ],
-      doneText: 'Trò chơi Mèo bắt bóng chạy đúng kịch bản!'
+      doneText: 'Trò chơi Mèo bắt banh chạy đúng kịch bản!'
     });
 
     Core.pick(document.getElementById('pick-q'), {
       lesson: L, id: 'q',
-      items: [{ label: 'Chương trình có những nhân vật nào?', ok: true }, { label: 'Sân khấu là gì?', ok: true }, { label: 'Hành động của các nhân vật là gì?', ok: true }, { label: 'Làm thế nào để chạy chương trình?', ok: false }]
+      items: [{ label: 'Chương trình có những nhân vật nào?', ok: true }, { label: 'Sân khấu là gì?', ok: true }, { label: 'Hành động của các nhân vật là gì?', ok: true }, { label: 'Làm sao để chạy chương trình?', ok: false }]
     });
     Core.quiz(document.getElementById('quiz-run'), {
       lesson: L, id: 'run',
@@ -223,7 +223,7 @@
 
     window.__solve = function () {
       var a = apps.game; a.setScripts('Mèo', [CAT]); a.flag(); a.mouse(60, 40, false); a.simulate(0.1);
-      var b = a.sprite('Bóng'); a.mouse(b.x, b.y, false); a.simulate(0.1); a.stop(); a.flag(); a.simulate(0.2); a.stop(); a.save('MeoBatBong', MY);
+      var b = a.sprite('Banh'); a.mouse(b.x, b.y, false); a.simulate(0.1); a.stop(); a.flag(); a.simulate(0.2); a.stop(); a.save('MeoBatBong', MY);
       var v = apps.vd; v.removeSprite('Mèo'); v.addSprite('cho', 'Chó'); v.setBackdrop('vuon'); v.setScripts('Chó', [DOG]); v.flag(); v.simulate(2); v.stop(); v.save('VuonCuaEm1', MY);
     };
   });
