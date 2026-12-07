@@ -381,3 +381,14 @@
 - Master giao: QA QC. Dò từng từ trong lớp 5 và câu BOSS mới tìm từ miền Bắc: còn 2 câu chủ đề 4 dùng "thế nào" → đổi thành "ra sao?" ("Em ghi nguồn ra sao?", "Em ghi ra sao?"). Chỉ còn "bố trí" (thuật ngữ SGK, giữ). Đọc lại 42 câu BOSS mới: đáp án đúng hết.
 - `thuthach.html`: `bossbank.js?v=1206a` → `?v=1206b`. `boss.html?g=5` → `ALL OK (6 topics, 20+ questions each)`, chủ đề 4 giữ đủ 23 câu.
 - Gộp vào `main` (fast-forward) và push ngày 2026-12-06 (`c57e5dc`). Bản live đã có `?v=1206b` và 2 câu mới.
+
+## 2026-12-07 – Lớp 3: khung lớp và Bài 1–7
+
+- Master yêu cầu: làm nội dung Lớp 3 theo SGK Tin học 3 Kết nối tri thức (bản mẫu PDF có Bài 1–7), rồi "Go live".
+- Nút "Lớp 3" ở trang chủ và trang thầy cô; đủ 16 bài trong `lessons.js`, Bài 8–16 hiện "Sắp có" (cần sách đầy đủ).
+- `lop3/bai01.html` … `bai07.html` (6, 5, 6, 8, 9, 7, 8 sao); ghi chép sách ở `docs/sgk/lop3-bai01..07.md`. Không dùng emoji.
+- Solo BOSS lớp 3: chủ đề 1 có 34 câu; chủ đề 2, 3 thêm `BOSS_EXTRA['3-2']`, `['3-3']` (15 câu mỗi chủ đề) → 20 câu.
+- Nhánh dựng lại trên `main` (sau đợt Lớp 5): gộp tay `plan.md`, `thuthach.html`, `bossbank.js`.
+- Mọi trang đổi `main.css?v=1206a` → `?v=1207a` (main đã dùng 1206a cho bản sửa thanh sao), `core.js?v=1123a` → `?v=1206a`,
+  `lessons.js?v=1206a`, `bossbank.js?v=1207a`.
+- Kiểm tra trên máy tính sau khi dựng lại: `tools/fit.html?pages=all&solve=1` 46 trang đạt (lop4/bai01 lần đầu 1/9 sao do máy chủ vừa khởi động, chạy lại 9/9); `tools/boss.html` ALL OK lớp 4–5, `?g=3` chủ đề 1–3 đủ 20+. Gộp vào `main` (fast-forward) ngày 2026-12-07, master push.
