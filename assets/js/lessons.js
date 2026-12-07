@@ -14,7 +14,7 @@ window.LESSON_GRADES = {
     { topic: 'Chủ đề 2. Mạng máy tính và Internet', lessons: [ { n: 6, t: 'Khám phá thông tin trên Internet', id: 'l3-b06', stars: 7 } ] },
     { topic: 'Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin', lessons: [
       { n: 7, t: 'Sắp xếp để dễ tìm', id: 'l3-b07', stars: 8 }, { n: 8, t: 'Sơ đồ hình cây. Tổ chức thông tin trong máy tính', id: 'l3-b08', stars: 7 }, { n: 9, t: 'Thực hành với tệp và thư mục trong máy tính', id: 'l3-b09', stars: 8 } ] },
-    { topic: 'Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số', lessons: [ { n: 10, t: 'Bảo vệ thông tin khi dùng máy tính' } ] },
+    { topic: 'Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số', lessons: [ { n: 10, t: 'Bảo vệ thông tin khi dùng máy tính', id: 'l3-b10', stars: 7 } ] },
     { topic: 'Chủ đề 5. Ứng dụng tin học', lessons: [
       { n: 11, t: 'Bài trình chiếu của em' }, { n: 12, t: 'Tìm hiểu về thế giới tự nhiên' }, { n: 13, t: 'Luyện tập sử dụng chuột' } ] },
     { topic: 'Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính', lessons: [
