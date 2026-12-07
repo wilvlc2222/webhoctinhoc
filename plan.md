@@ -71,7 +71,13 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
     thích, giá sách, thư mục ảnh du lịch; cây thư mục dùng `Explorer.treeHTML`. Ghi chép `docs/sgk/lop3-bai08.md`.
     `lessons.js?v=1207b`. fit ALL OK 7/7; BOSS lớp 3 chủ đề 3 có 30 câu (không cần thêm câu). Bài 9 dùng được
     `explorer.js` (trình quản lí tệp giả, đã có ở lớp 4) cho phần thực hành tạo, đổi tên, xoá thư mục.
-  - [ ] Bài 9 tiếp theo.
+  - [x] Bài 9–14 xong trên nhánh `claude/lop3-bai08` (2026-12-07), fit ALL OK từng bài; ghi chú sách trong `docs/sgk/lop3-bai09..16.md`
+    (đã có cả ghi chú Bài 15, 16). widgets.js: Core.order nhận `howto`; blocklab.js: nhận `blocks` (lớp 3 bỏ "lặp lại"),
+    trang lớp 3 dùng ?v=1207a; index.html dùng lessons.js?v=1207c.
+  - [ ] Bài 15 (match điều kiện, số khẩn cấp 111–115, "Nếu… thì…", BlockLab lấy sách / lấy quả cầu, sort phân rác) và
+    Bài 16 (thứ tự việc nhỏ, pick việc dùng máy tính, Slides "Trong hoa", Slides "Que huong", BlockLab "Em làm rô-bốt" 5×5).
+  - [ ] Kiểm BOSS `tools/boss.html?g=3` (chủ đề 3-4, 3-5, 3-6 cần ≥20 câu; thiếu thì thêm BOSS_EXTRA trong bossbank.js, tăng ?v
+    trong thuthach.html), fit `pages=all&solve=1`, rồi DEPLOY_LOG + memory; master push để đưa lên mạng.
 - [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
   thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
 - [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
