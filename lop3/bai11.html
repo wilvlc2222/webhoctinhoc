@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 11. Bài trình chiếu của em – Tin học 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css?v=1207a">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f6fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin học vui">
+<script src="../assets/js/errbox.js?v=1114j"></script>
+<script src="../assets/js/icons.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1206a"></script>
+<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/art.js?v=1114j"></script>
+<script src="../assets/js/telex.js?v=1114j"></script>
+<script src="../assets/js/slides.js?v=1114j"></script>
+<style>
+  /* Bài 11 (lớp 3): first presentation (pretend PowerPoint from slides.js) */
+  .tips { margin: 6px 0; padding-left: 22px; }
+  .tips li { margin: 3px 0; }
+  .scr { width: 100%; max-width: 520px; display: block; margin: 6px auto; }
+  .scr text { font-family: Nunito, sans-serif; }
+  .appico { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: #fff; }
+  .appico .ico { width: 40px; height: 40px; color: #c4462a; }
+  html.eink .appico .ico { color: #000; }
+</style>
+</head>
+<body>
+<header class="topbar lesson-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Về trang chính"><span class="ico" id="brand-ico"></span></a>
+    <div class="lesson-title">
+      <div class="lesson-kicker">Lớp 3 · Chủ đề 5. Ứng dụng tin học</div>
+      <h1>Bài 11. Bài trình chiếu của em</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="stars" data-stars-for="l3-b11" data-stars-total="6"></span>
+      <span class="who">Bạn: <b data-current-name>Khách</b></span>
+      <button class="btn btn-small" id="eink-toggle" aria-pressed="false">Màn hình mực</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. KHỞI ĐỘNG -->
+  <section class="step" data-title="Khởi động">
+    <div class="step-head"><span class="phase phase-start">Khởi động</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="card goals">
+          <b>Học xong bài này, em sẽ:</b>
+          <ul>
+            <li>Biết cách <b>khởi động</b> phần mềm trình chiếu và các phần chính trên màn hình.</li>
+            <li>Biết <b>gõ chữ</b>, <b>thêm trang chiếu</b> và <b>chèn ảnh</b> vào trang chiếu.</li>
+            <li>Biết <b>lưu</b> bài trình chiếu vào thư mục và <b>trình chiếu</b> cho mọi người xem.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <p class="mt0">Ở lớp, thầy cô hay chiếu bài giảng lên màn hình lớn, mỗi lần chuyển sang một trang có chữ và hình ảnh.</p>
+        <details class="reveal"><summary>Em có muốn tự làm một bài như vậy để giới thiệu với các bạn không?</summary>
+          <div>Bài đó gọi là <b>bài trình chiếu</b>, gồm nhiều <b>trang chiếu</b>. Em làm nó bằng <b>phần mềm trình chiếu</b>. Hôm nay em tập làm nha!</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MÀN HÌNH PHẦN MỀM -->
+  <section class="step" data-title="Phần mềm trình chiếu">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Làm quen với phần mềm trình chiếu</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0"><span class="appico"><span class="ico" data-icon="slides"></span><span>Biểu tượng của phần mềm trình chiếu.<br><b>Nháy đúp chuột</b> vào biểu tượng này để khởi động.</span></span></p>
+        <svg class="scr" viewBox="0 0 520 300" role="img" aria-label="Màn hình phần mềm trình chiếu">
+          <rect x="1" y="1" width="518" height="298" rx="6" fill="#fff" stroke="#555" stroke-width="2"/>
+          <rect x="1" y="1" width="518" height="24" rx="6" fill="#c4462a"/>
+          <rect x="1" y="25" width="518" height="46" fill="#f1f3f5" stroke="#999"/>
+          <text x="14" y="44" font-size="13" font-weight="700">File</text><text x="54" y="44" font-size="13" font-weight="700">Home</text><text x="104" y="44" font-size="13" font-weight="700">Insert</text>
+          <rect x="400" y="31" width="104" height="20" rx="4" fill="#fff" stroke="#c4462a"/><text x="412" y="46" font-size="12" font-weight="700">Trình chiếu</text>
+          <rect x="1" y="71" width="110" height="228" fill="#f8f9fa" stroke="#999"/>
+          <rect x="14" y="84" width="84" height="48" fill="#fff" stroke="#c4462a" stroke-width="2"/>
+          <rect x="14" y="142" width="84" height="48" fill="#fff" stroke="#999"/>
+          <rect x="150" y="90" width="330" height="186" fill="#fff" stroke="#999" stroke-width="2"/>
+          <rect x="176" y="122" width="278" height="40" fill="none" stroke="#999" stroke-dasharray="5 4"/><text x="252" y="148" font-size="16">Bấm để gõ tiêu đề</text>
+          <rect x="176" y="178" width="278" height="76" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+          <g font-size="15" font-weight="800" fill="#fff">
+            <circle cx="170" cy="48" r="13" fill="#1c7ed6"/><text x="165" y="54">1</text>
+            <circle cx="56" cy="222" r="13" fill="#1c7ed6"/><text x="51" y="228">2</text>
+            <circle cx="470" cy="104" r="13" fill="#1c7ed6"/><text x="465" y="110">3</text>
+            <circle cx="384" cy="41" r="13" fill="#1c7ed6"/><text x="379" y="47">4</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col">
+        <p class="mt0">Em ghép mỗi phần được đánh số trên màn hình với việc của nó.</p>
+        <div id="match-manhinh"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KHỞI ĐỘNG PHẦN MỀM: QUIZ -->
+  <section class="step" data-title="Em nhớ gì?">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Em nhớ gì về phần mềm trình chiếu?</h2></div>
+    <div class="cols">
+      <div class="col"><div id="quiz-batdau"></div></div>
+    </div>
+  </section>
+
+  <!-- 4. NHIỆM VỤ 2: CÁC LOÀI HOA -->
+  <section class="step" data-title="Các loài hoa">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Bài trình chiếu "Các loài hoa"</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div id="tasks-hoa"></div>
+        <details class="reveal"><summary>Cách làm</summary>
+          <div class="note">Gõ chữ: <b>bấm vào khung</b> trên trang chiếu rồi gõ. Thêm trang: <b>Home › New Slide</b>, chọn bố cục. Chèn ảnh: <b>Insert › Picture</b>, bấm vào ảnh. Lưu: <b>File › Save</b>, chọn thư mục, gõ tên tệp, bấm <b>Save</b>.</div></details>
+      </div>
+      <div class="col"><div id="ss-hoa"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. CHỈNH ẢNH -->
+  <section class="step" data-title="Chỉnh ảnh">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Thêm trang và chỉnh ảnh</h2></div>
+    <div class="cols">
+      <div class="col">
+        <div class="remember"><b>Ghi nhớ</b>
+          <ul class="tips">
+            <li>Thêm trang chiếu mới: <b>Home › New Slide</b> (hoặc nhấn <b>Ctrl+M</b>).</li>
+            <li>Ảnh to quá hay nhỏ quá: <b>kéo nút tròn ở góc ảnh</b>.</li>
+            <li>Muốn đổi chỗ ảnh: đưa chuột vào <b>giữa ảnh</b> rồi <b>kéo thả</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col"><div id="quiz-chinhanh"></div></div>
+    </div>
+  </section>
+
+  <!-- 6. NHIỆM VỤ 3: LƯU -->
+  <section class="step" data-title="Lưu bài">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Các bước lưu bài trình chiếu</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Làm xong bài trình chiếu, em phải <b>lưu</b> lại để lần sau mở ra xem, sửa tiếp được.</p>
+        <div id="order-luu"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LUYỆN TẬP -->
+  <section class="step" data-title="Luyện tập">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Luyện tập: giới thiệu trường em</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div id="tasks-truong"></div>
+        <details class="reveal"><summary>Cách làm</summary>
+          <div class="note">Trình chiếu: bấm nút <b>Trình chiếu</b>, chạm vào trang chiếu để sang trang tiếp cho tới hết.</div></details>
+      </div>
+      <div class="col"><div id="ss-truong"></div></div>
+    </div>
+  </section>
+
+  <!-- 8. VẬN DỤNG -->
+  <section class="step" data-title="Vận dụng">
+    <div class="step-head"><span class="phase phase-apply">Vận dụng</span><h2>Bài trình chiếu về sở thích của em</h2></div>
+    <div class="cols">
+      <div class="col">
+        <details class="reveal"><summary>Em thích làm gì nhất? Đá banh, vẽ tranh, ca hát hay bơi lội? Em làm một bài trình chiếu 2–3 trang về sở thích đó nha.</summary>
+          <div><ol class="tips"><li>Trang 1: tên sở thích và tên em.</li><li>Trang 2: một tấm ảnh về sở thích, có chú thích.</li><li>Trang 3: vì sao em thích.</li></ol>Làm xong, em lưu lại rồi trình chiếu cho bạn bè, ba má cùng xem.</div></details>
+        <details class="reveal"><summary>Muốn bài trình chiếu đẹp hơn, em có thể làm gì?</summary>
+          <div>Em có thể đổi <b>màu nền</b>, đổi <b>màu chữ</b>, <b>cỡ chữ</b>, thêm <b>hiệu ứng</b> khi chuyển trang. Lên lớp 4 em sẽ học kĩ hơn nha.</div></details>
+      </div>
+      <div class="col-side">
+        <div class="card done-mini"><b>Học xong Bài 11!</b><span class="stars" data-stars-for="l3-b11" data-stars-total="6"></span><a class="btn btn-primary btn-small" href="../index.html"><span class="ico" data-icon="home"></span>Trang chính</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="step-nav" id="step-nav" aria-label="Chuyển phần"></nav>
+
+<script>
+(function () {
+  var L = 'l3-b11';
+  var MY = 'D:/Lop 3A/Bao Ngoc';
+  var FOLDERS = [MY, 'D:/Lop 3A', 'D:'];
+  function fillIcons() {
+    var els = document.querySelectorAll('[data-icon]');
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = Icons[els[i].getAttribute('data-icon')] || '';
+    document.getElementById('brand-ico').innerHTML = Icons.robot;
+  }
+  function savedIn(app, name) { var s = app.saved(); return s && s.folder === MY && Core.plain(s.name) === Core.plain(name); }
+  function hasPicWithText(a) { for (var i = 0; i < a.count(); i++) if (a.slide(i).pic && a.anyText(i)) return true; return false; }
+  var apps = {};
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fillIcons();
+
+    Core.match(document.getElementById('match-manhinh'), {
+      lesson: L, id: 'manhinh', leftTitle: 'Phần', rightTitle: 'Việc của nó',
+      pairs: [
+        ['1. Dải lệnh', 'Chứa các lệnh để làm bài trình chiếu'],
+        ['2. Khung bên trái', 'Hiện các trang chiếu nhỏ theo thứ tự'],
+        ['3. Trang chiếu ở giữa', 'Nơi em gõ chữ, chèn ảnh'],
+        ['4. Nút Trình chiếu', 'Chiếu bài lên cả màn hình cho mọi người xem']
+      ]
+    });
+
+    Core.quiz(document.getElementById('quiz-batdau'), {
+      lesson: L, id: 'batdau',
+      questions: [
+        { q: 'Muốn khởi động phần mềm trình chiếu, em làm gì?',
+          options: ['Nháy đúp chuột vào biểu tượng phần mềm trên màn hình nền.', 'Nháy chuột phải vào chỗ trống trên màn hình nền.', 'Nhấn phím Enter.'], answer: 0 },
+        { q: 'Mỗi trang trong bài trình chiếu gọi là gì?',
+          options: ['Trang sách', 'Trang chiếu', 'Thư mục'], answer: 1 },
+        { q: 'Trên trang chiếu, em có thể đưa vào những gì?',
+          options: ['Chỉ có chữ.', 'Chỉ có hình ảnh.', 'Cả chữ và hình ảnh.'], answer: 2 }
+      ]
+    });
+
+    apps.hoa = Slides(document.getElementById('ss-hoa'), {
+      ime: true, folders: FOLDERS, fileName: 'Cac loai hoa', ribbon: ['file', 'home', 'insert'],
+      tasksHost: document.getElementById('tasks-hoa'), lesson: L, id: 'hoa',
+      tasks: [
+        { text: '<b>Trang 1:</b> gõ tiêu đề "Các loài hoa" và tên em.', ok: function (a) { return a.text(0, 'title') && a.text(0, 'sub'); } },
+        { text: 'Thêm một trang chiếu mới (bố cục <b>Ảnh và chú thích</b>).', ok: function (a) { return a.count() > 1; } },
+        { text: 'Chèn ảnh <b>bông hoa</b> vào trang 2 và gõ chú thích.', ok: function (a) { return a.count() > 1 && a.slide(1).pic === 'flower' && a.anyText(1); } },
+        { text: 'Lưu tệp tên <b>Cac loai hoa</b> vào thư mục của em (<b>Bao Ngoc</b>).', ok: function (a) { return savedIn(a, 'Cac loai hoa'); } }
+      ],
+      doneText: 'Em đã làm và lưu bài trình chiếu đầu tiên của mình rồi!'
+    });
+
+    Core.quiz(document.getElementById('quiz-chinhanh'), {
+      lesson: L, id: 'chinhanh',
+      questions: [
+        { q: 'Em muốn thêm một trang chiếu mới. Em dùng lệnh nào?',
+          options: ['Home › New Slide', 'File › Save', 'Insert › Picture'], answer: 0 },
+        { q: 'Tấm ảnh em chèn vào to quá. Em làm sao cho nó nhỏ lại?',
+          options: ['Nhấn phím Delete.', 'Kéo nút tròn ở góc ảnh vào phía trong.', 'Nháy đúp vào tên tệp.'], answer: 1 },
+        { q: 'Muốn đưa tấm ảnh sang bên phải trang chiếu, em làm gì?',
+          options: ['Đưa chuột vào giữa ảnh rồi kéo thả sang phải.', 'Thêm một trang chiếu mới.', 'Tắt phần mềm rồi mở lại.'], answer: 0 }
+      ]
+    });
+
+    Core.order(document.getElementById('order-luu'), {
+      lesson: L, id: 'luu',
+      items: ['Chọn thẻ File, rồi chọn Save', 'Cửa sổ lưu tệp hiện ra', 'Chọn thư mục để lưu', 'Gõ tên tệp', 'Bấm nút Save'],
+      doneText: 'Đúng thứ tự rồi! Lưu xong, tên tệp hiện trên thanh tiêu đề của phần mềm.'
+    });
+
+    apps.truong = Slides(document.getElementById('ss-truong'), {
+      ime: true, folders: FOLDERS, fileName: 'Truong em', ribbon: ['file', 'home', 'insert'],
+      tasksHost: document.getElementById('tasks-truong'), lesson: L, id: 'truong',
+      tasks: [
+        { text: '<b>Trang 1:</b> tên trường em.', ok: function (a) { return !!a.text(0, 'title'); } },
+        { text: '<b>Trang 2:</b> ảnh ngôi trường, có chú thích.', ok: function (a) { return a.count() > 1 && hasPicWithText(a); } },
+        { text: 'Bấm <b>Trình chiếu</b> và xem hết các trang.', ok: function (a, what) { return what === 'show' && a.count() > 1; } },
+        { text: 'Lưu tệp tên <b>Truong em</b> vào thư mục của em (<b>Bao Ngoc</b>).', ok: function (a) { return savedIn(a, 'Truong em'); } }
+      ],
+      doneText: 'Tuyệt vời! Bài trình chiếu về trường em đã xong và được lưu.'
+    });
+
+    window.__solve = function () {
+      var a = apps.hoa;
+      a.set(0, 'title', { text: 'Các loài hoa' }); a.set(0, 'sub', { text: 'Bảo Ngọc – Lớp 3A' });
+      a.add('picture'); a.pic(1, 'flower'); a.set(1, 'caption', { text: 'Hoa mai ngày Tết' });
+      a.save('Cac loai hoa', MY);
+      var b = apps.truong;
+      b.set(0, 'title', { text: 'Trường Tiểu học Lê Văn Tám' });
+      b.add('picture'); b.pic(1, 'school'); b.set(1, 'caption', { text: 'Ngôi trường của em' });
+      b.show();
+      setTimeout(function () {
+        for (var k = 0; k < 3; k++) { var sb = document.querySelector('.ss-showbox'); if (sb) sb.click(); }
+        b.save('Truong em', MY);
+      }, 50);
+    };
+  });
+})();
+</script>
+</body>
+</html>
