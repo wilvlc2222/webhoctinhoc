@@ -66,6 +66,12 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
   thông tin khi dùng máy tính; 11 Bài trình chiếu của em; 12 Tìm hiểu về thế giới tự nhiên; 13 Luyện tập sử dụng chuột;
   14 Em thực hiện công việc như thế nào; 15 Công việc được thực hiện theo điều kiện; 16 Công việc của em và sự trợ giúp
   của máy tính. Làm trên nhánh mới từ `main` (Bài 1–7 đã lên mạng 2026-12-07).
+  - [x] **Bài 8** (2026-12-07, nhánh `claude/lop3-bai08`): `lop3/bai08.html`, 10 bước, 7 sao. Có widget riêng
+    `treeFill` (chạm lá rồi chạm cành, vẽ sơ đồ hình cây bằng ul/li lồng nhau, lớp CSS `.tc-*`) dùng 3 lần: cây sở
+    thích, giá sách, thư mục ảnh du lịch; cây thư mục dùng `Explorer.treeHTML`. Ghi chép `docs/sgk/lop3-bai08.md`.
+    `lessons.js?v=1207b`. fit ALL OK 7/7; BOSS lớp 3 chủ đề 3 có 30 câu (không cần thêm câu). Bài 9 dùng được
+    `explorer.js` (trình quản lí tệp giả, đã có ở lớp 4) cho phần thực hành tạo, đổi tên, xoá thư mục.
+  - [ ] Bài 9 tiếp theo.
 - [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
   thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
 - [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
