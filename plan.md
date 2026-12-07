@@ -56,7 +56,16 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
   phỏng tìm trong máy và trên Internet), bai07 Sắp xếp để dễ tìm (8: tìm cục gôm trong đống lộn xộn và trong khay,
   sáu bài xếp nhóm). Ghi chép sách: `docs/sgk/lop3-bai02..07.md`. Bỏ hết emoji / kí hiệu dingbat ở lop3 (Kindle có
   thể không hiện). `fit.html?pages=all&solve=1`: 42 trang ALL OK. Master cần đọc duyệt câu chữ.
-- [ ] Bài 8 (thiếu nửa sau) và Bài 9–16: PDF mẫu không có; cần sách đầy đủ (Hành trang số, master tạo tài khoản) hoặc tóm tắt VietJack.
+- [ ] **Bài 8–16 (master chọn VietJack, 2026-12-07)**, mỗi bài một phiên, theo thứ tự. Nguồn mỗi bài: trang giải
+  `https://vietjack.com/tin-hoc-3-kn/bai-N-<ten>.jsp` (đủ hoạt động, câu hỏi, đáp án, số trang sách) + trang lý thuyết
+  `.../ly-thuyet-bai-N-...jsp` (phần giải thích, ghi nhớ); link từng bài lấy ở `https://vietjack.com/tin-hoc-3-kn/index.jsp`.
+  Đọc bằng `get_page_text` / JS lấy chữ của `.middle-col`, ghi tóm tắt bằng lời của mình ra `docs/sgk/lop3-baiNN.md`
+  (không chép nguyên văn), rồi dựng bài như Bài 1–7. Hình trong sách chỉ có mô tả: tự vẽ bằng CSS/SVG. Bài 8 trang
+  sách 38–41 (PDF mẫu có 2 trang đầu, xem `docs/sgk/lop3-muc-luc.md`). Sau này có sách thật thì soát lại câu chữ.
+  Tên bài: 8 Sơ đồ hình cây. Tổ chức thông tin trong máy tính; 9 Thực hành với tệp và thư mục trong máy tính; 10 Bảo vệ
+  thông tin khi dùng máy tính; 11 Bài trình chiếu của em; 12 Tìm hiểu về thế giới tự nhiên; 13 Luyện tập sử dụng chuột;
+  14 Em thực hiện công việc như thế nào; 15 Công việc được thực hiện theo điều kiện; 16 Công việc của em và sự trợ giúp
+  của máy tính. Làm trên nhánh mới từ `main` (Bài 1–7 đã lên mạng 2026-12-07).
 - [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
   thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
 - [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
