@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 9. Thực hành với tệp và thư mục trong máy tính – Tin học 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css?v=1207a">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f6fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin học vui">
+<script src="../assets/js/errbox.js?v=1114j"></script>
+<script src="../assets/js/icons.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1206a"></script>
+<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/explorer.js?v=1114j"></script>
+<style>
+  /* Bài 9 (lớp 3): practice in the pretend file manager */
+  .hint-steps { margin: 0; padding-left: 22px; font-size: 16px; }
+  .tips { margin: 6px 0; padding-left: 22px; }
+  .tips li { margin: 3px 0; }
+  .win-parts { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; gap: 4px; border: 3px solid #495057; border-radius: 8px; padding: 4px; background: #f8f9fa; font-size: 14px; }
+  .win-parts div { border: 2px dashed #adb5bd; border-radius: 6px; padding: 6px; background: #fff; }
+  .win-parts .ribbon { grid-column: 1 / 3; background: #e7f5ff; }
+  .win-parts b { display: block; }
+  html.eink .win-parts, html.eink .win-parts div { background: #fff; border-color: #000; }
+</style>
+</head>
+<body>
+<header class="topbar lesson-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Về trang chính"><span class="ico" id="brand-ico"></span></a>
+    <div class="lesson-title">
+      <div class="lesson-kicker">Lớp 3 · Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</div>
+      <h1>Bài 9. Thực hành với tệp và thư mục trong máy tính</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="stars" data-stars-for="l3-b09" data-stars-total="8"></span>
+      <span class="who">Bạn: <b data-current-name>Khách</b></span>
+      <button class="btn btn-small" id="eink-toggle" aria-pressed="false">Màn hình mực</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. KHỞI ĐỘNG -->
+  <section class="step" data-title="Khởi động">
+    <div class="step-head"><span class="phase phase-start">Khởi động</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="card goals">
+          <b>Học xong bài này, em sẽ:</b>
+          <ul>
+            <li>Mở được cửa sổ làm việc với <b>tệp và thư mục</b>, xem bên trong ổ đĩa.</li>
+            <li><b>Tạo</b>, <b>đổi tên</b> và <b>xoá</b> được thư mục.</li>
+            <li><b>Tìm</b> được tệp nằm trong một thư mục cho trước.</li>
+          </ul>
+        </div>
+        <p class="note">Bài này dùng một <b>máy tính giả</b> ngay trên trang. Em cứ thoải mái thử, không có gì trên máy thật bị thay đổi đâu.</p>
+      </div>
+      <div class="col">
+        <p class="mt0">Ở Bài 8, em đã biết tệp và thư mục được xếp theo <b>sơ đồ hình cây</b>. Đây là cây thư mục An muốn có trong ổ đĩa D:</p>
+        <div id="tree-goal"></div>
+        <details class="reveal"><summary>Theo em, muốn có cây thư mục này trên máy tính, An phải làm gì?</summary>
+          <div>An phải <b>tạo các thư mục mới</b>: tạo Truyen tranh và Truyen co tich trong ổ D:, rồi mở Truyen tranh để tạo ba thư mục con bên trong. Hôm nay em sẽ tập làm việc đó.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CỬA SỔ LÀM VIỆC VỚI TỆP VÀ THƯ MỤC -->
+  <section class="step" data-title="Cửa sổ thư mục">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Cửa sổ làm việc với tệp và thư mục</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Trên màn hình nền, em <b>nháy đúp</b> vào biểu tượng thư mục màu vàng để mở cửa sổ làm việc với tệp và thư mục. Cửa sổ có ba phần:</p>
+        <div class="win-parts" aria-label="Các phần của cửa sổ">
+          <div class="ribbon"><b>Dải lệnh Home</b>Có các lệnh New folder (tạo thư mục mới), Rename (đổi tên), Delete (xoá).</div>
+          <div><b>Khung bên trái</b>This PC và các ổ đĩa C:, D:. Nháy vào một ổ đĩa để chọn.</div>
+          <div><b>Khung bên phải</b>Những gì nằm bên trong ổ đĩa hay thư mục đang mở. Nháy đúp vào thư mục để mở nó.</div>
+        </div>
+      </div>
+      <div class="col"><div id="match-lenh"></div></div>
+    </div>
+  </section>
+
+  <!-- 3. NHIỆM VỤ 1 -->
+  <section class="step" data-title="Nhiệm vụ 1">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 1: xem bên trong ổ đĩa</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Em mở ổ đĩa <b>C:</b> rồi ổ đĩa <b>D:</b> xem bên trong có gì.</p>
+        <div id="xp-xem"></div>
+      </div>
+      <div class="col-side"><div id="quiz-xem"></div></div>
+    </div>
+  </section>
+
+  <!-- 4. NHIỆM VỤ 2A: TẠO THƯ MỤC -->
+  <section class="step" data-title="Tạo thư mục">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 2a: tạo cây thư mục cho An</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div id="tasks-tao"></div>
+        <details class="reveal"><summary>Cách tạo một thư mục mới</summary>
+          <div><ol class="hint-steps"><li>Mở nơi cần tạo (ví dụ ổ đĩa <b>D:</b>).</li><li>Bấm <b>New folder</b>.</li><li>Gõ tên thư mục, nhấn <b>Enter</b>.</li></ol></div></details>
+      </div>
+      <div class="col"><div id="xp-tao"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. THỨ TỰ -->
+  <section class="step" data-title="Các bước tạo thư mục">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Sắp xếp các bước tạo thư mục mới</h2></div>
+    <p class="mt0">Trên máy tính thật, An muốn tạo thư mục <b>Truyen tranh</b> trong ổ đĩa D:. Em xếp các bước theo đúng thứ tự nha.</p>
+    <div id="order-tao"></div>
+  </section>
+
+  <!-- 6. NHIỆM VỤ 2B, 2C: ĐỔI TÊN, XOÁ -->
+  <section class="step" data-title="Đổi tên, xoá">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 2b, 2c: đổi tên và xoá thư mục</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div id="tasks-doiten"></div>
+        <details class="reveal"><summary>Cách đổi tên thư mục</summary>
+          <div><ol class="hint-steps"><li>Chạm vào thư mục để <b>chọn</b>.</li><li>Bấm <b>Rename</b>.</li><li>Gõ tên mới, nhấn <b>Enter</b>.</li></ol></div></details>
+        <details class="reveal"><summary>Cách xoá thư mục</summary>
+          <div><ol class="hint-steps"><li>Chạm vào thư mục để <b>chọn</b>.</li><li>Bấm <b>Delete</b>, rồi bấm <b>Xoá</b> để chắc chắn.</li></ol></div></details>
+      </div>
+      <div class="col"><div id="xp-doiten"></div></div>
+    </div>
+  </section>
+
+  <!-- 7. NHIỆM VỤ 3: TÌM TỆP -->
+  <section class="step" data-title="Tìm tệp">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Nhiệm vụ 3: tìm tệp trong thư mục</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Em mở các thư mục trong ổ đĩa D: để tìm tệp, rồi trả lời câu hỏi bên cạnh.</p>
+        <div id="xp-tim"></div>
+      </div>
+      <div class="col-side"><div id="quiz-tim"></div></div>
+    </div>
+  </section>
+
+  <!-- 8. LUYỆN TẬP -->
+  <section class="step" data-title="Luyện tập">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Giá sách trong máy tính</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <p class="mt0">Thư mục <b>Gia sach</b> giống như giá sách của em. Làm lần lượt nha:</p>
+        <div id="tasks-lt"></div>
+      </div>
+      <div class="col"><div id="xp-lt"></div></div>
+    </div>
+  </section>
+
+  <!-- 9. VẬN DỤNG -->
+  <section class="step" data-title="Vận dụng">
+    <div class="step-head"><span class="phase phase-apply">Vận dụng</span><h2>Thư mục ảnh của em</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <p class="mt0">Em tạo thư mục để lưu ảnh của mình cho gọn gàng:</p>
+        <div id="tasks-vd"></div>
+        <div class="card done-mini"><b>Học xong Bài 9!</b><span class="stars" data-stars-for="l3-b09" data-stars-total="8"></span><a class="btn btn-primary btn-small" href="../index.html"><span class="ico" data-icon="home"></span>Trang chính</a></div>
+      </div>
+      <div class="col"><div id="xp-vd"></div></div>
+    </div>
+  </section>
+</main>
+<nav class="step-nav" id="step-nav" aria-label="Chuyển phần"></nav>
+
+<script>
+(function () {
+  var L = 'l3-b09';
+  function fillIcons() {
+    var els = document.querySelectorAll('[data-icon]');
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = Icons[els[i].getAttribute('data-icon')] || '';
+    document.getElementById('brand-ico').innerHTML = Icons.robot;
+  }
+  function F(n, c) { return { n: n, t: 'folder', c: c || [] }; }
+  function file(n, k) { return { n: n, t: 'file', k: k }; }
+  function driveC() { return { n: 'C:', label: 'Win (C:)', t: 'drive', sys: true, c: [
+    { n: 'Program Files', t: 'folder', sys: true }, { n: 'Users', t: 'folder', sys: true }, { n: 'Windows', t: 'folder', sys: true, c: [{ n: 'System32', t: 'folder', sys: true }] }] }; }
+  function D(c) { return { n: 'D:', label: 'Du lieu (D:)', t: 'drive', c: c }; }
+
+  var SIMS = {
+    xem: function () { return { tree: [driveC(), D([F('Hoc tap', [file('Thoi khoa bieu', 'doc')]), F('Am nhac'), file('Anh lop 3A', 'img')])], open: 'C:', height: 230 }; },
+    tao: function () {
+      var T = 'D:/Truyen tranh/';
+      return { tree: [driveC(), D([])], open: 'D:', height: 250, tasksHost: document.getElementById('tasks-tao'), lesson: L, id: 'tao',
+        tasks: [
+          { text: 'Trong ổ <b>D:</b>, tạo thư mục <b>Truyen tranh</b>.', ok: function (fs) { return fs.has('D:/Truyen tranh'); } },
+          { text: 'Trong ổ <b>D:</b>, tạo thư mục <b>Truyen co tich</b>.', ok: function (fs) { return fs.has('D:/Truyen co tich'); } },
+          { text: 'Mở <b>Truyen tranh</b>, tạo ba thư mục con <b>Do-re-mon</b>, <b>Co-nan</b>, <b>Trang Quynh</b>.', ok: function (fs) { return fs.has(T + 'Do-re-mon') && fs.has(T + 'Co-nan') && fs.has(T + 'Trang Quynh'); } }
+        ], doneText: 'Giỏi quá! Cây thư mục của An đã xong, giống hệt hình ở phần Khởi động.' };
+    },
+    doiten: function () {
+      var T = 'D:/Truyen tranh/';
+      return { tree: [driveC(), D([F('Truyen tranh', [F('Do-re-mon'), F('Co-nan'), F('Trang Quynh')]), F('Truyen co tich')])], open: 'D:/Truyen tranh', height: 250,
+        tasksHost: document.getElementById('tasks-doiten'), lesson: L, id: 'doiten',
+        tasks: [
+          { text: 'b) Đổi tên thư mục <b>Do-re-mon</b> thành <b>Hoang tu Ech</b>.', ok: function (fs) { return fs.has(T + 'Hoang tu Ech') && !fs.has(T + 'Do-re-mon'); } },
+          { text: 'c) Xoá thư mục <b>Co-nan</b>.', ok: function (fs) { return !fs.has(T + 'Co-nan'); } }
+        ], doneText: 'Đúng rồi! Thư mục Truyen tranh giờ có Hoang tu Ech và Trang Quynh.' };
+    },
+    tim: function () {
+      return { tree: [driveC(), D([
+        F('Hoc tap', [F('Toan', [file('Bai tap ve nha', 'doc')]), F('Tieng viet', [file('Bai van ta me', 'doc')]), F('My thuat', [file('Ve con meo', 'img')])]),
+        F('Truyen tranh', [F('Do-re-mon', [file('Tap 1', 'doc')]), file('Anh bia', 'img')]),
+        F('Am nhac', [file('Mot con vit', 'vid')])])], open: 'D:', height: 250 };
+    },
+    lt: function () {
+      var G = 'D:/Gia sach/';
+      return { tree: [driveC(), D([F('Gia sach', [F('Truyen tranh')])])], open: 'D:/Gia sach', height: 250, tasksHost: document.getElementById('tasks-lt'), lesson: L, id: 'luyentap',
+        tasks: [
+          { text: 'Trong <b>Gia sach</b>, tạo thêm ba thư mục <b>Truyen co tich</b>, <b>Sach giao khoa</b>, <b>Vo viet</b>.', ok: function (fs) { return fs.has(G + 'Truyen co tich') && fs.has(G + 'Sach giao khoa') && fs.has(G + 'Vo viet'); } },
+          { text: 'Đổi tên <b>Truyen co tich</b> thành <b>Truyen thieu nhi</b>.', ok: function (fs) { return fs.has(G + 'Truyen thieu nhi') && !fs.has(G + 'Truyen co tich'); } },
+          { text: 'Xoá thư mục <b>Vo viet</b>.', ok: function (fs) { return !fs.has(G + 'Vo viet'); } }
+        ], doneText: 'Xong rồi! Giá sách trong máy giờ có Sach giao khoa, Truyen thieu nhi và Truyen tranh.' };
+    },
+    vd: function () {
+      var A = 'D:/Anh chup/';
+      return { tree: [driveC(), D([F('Hoc tap')])], open: 'D:', height: 250, tasksHost: document.getElementById('tasks-vd'), lesson: L, id: 'vandung',
+        tasks: [
+          { text: 'Trong ổ <b>D:</b>, tạo thư mục <b>Anh chup</b>.', ok: function (fs) { return fs.has('D:/Anh chup'); } },
+          { text: 'Trong <b>Anh chup</b>, tạo hai thư mục con <b>Anh lop</b> và <b>Anh gia dinh</b>.', ok: function (fs) { return fs.has(A + 'Anh lop') && fs.has(A + 'Anh gia dinh'); } }
+        ], doneText: 'Tuyệt! Ảnh chụp ở lớp và ảnh gia đình giờ có chỗ riêng, dễ tìm lắm.' };
+    }
+  };
+  var fss = {};
+  function mount(name) {
+    var host = document.getElementById('xp-' + name);
+    host.innerHTML = '';
+    var cfg = SIMS[name]();
+    if (cfg.tasksHost) cfg.tasksHost.innerHTML = '';
+    cfg.onReset = function () { mount(name); };
+    fss[name] = Explorer(host, cfg);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fillIcons();
+    document.getElementById('tree-goal').innerHTML = Explorer.treeHTML([D([F('Truyen co tich'), F('Truyen tranh', [F('Co-nan'), F('Do-re-mon'), F('Trang Quynh')])])]);
+    for (var s in SIMS) if (SIMS.hasOwnProperty(s)) mount(s);
+
+    Core.match(document.getElementById('match-lenh'), {
+      lesson: L, id: 'lenh', leftTitle: 'Em làm', rightTitle: 'Để',
+      pairs: [['Bấm New folder', 'Tạo thư mục mới'], ['Bấm Rename', 'Đổi tên thư mục'], ['Bấm Delete', 'Xoá thư mục'], ['Nháy đúp vào thư mục', 'Mở thư mục, xem bên trong']]
+    });
+
+    Core.quiz(document.getElementById('quiz-xem'), {
+      lesson: L, id: 'xem',
+      questions: [
+        { q: 'Thư mục nào nằm trong ổ đĩa <b>C:</b>?', options: ['Windows', 'Hoc tap', 'Am nhac'], answer: 0 },
+        { q: 'Ổ đĩa <b>D:</b> có mấy thư mục?', options: ['1 thư mục', '2 thư mục', '3 thư mục'], answer: 1 },
+        { q: 'Trong ổ đĩa <b>D:</b>, tệp <b>Thoi khoa bieu</b> nằm trong thư mục nào?', options: ['Am nhac', 'Hoc tap', 'Windows'], answer: 1 }
+      ]
+    });
+
+    Core.order(document.getElementById('order-tao'), {
+      lesson: L, id: 'thutu',
+      items: ['Nháy đúp biểu tượng thư mục trên màn hình nền để mở cửa sổ', 'Nháy vào ổ đĩa D: ở khung bên trái', 'Trong dải lệnh Home, chọn New folder', 'Gõ tên Truyen tranh cho thư mục mới', 'Nhấn phím Enter để kết thúc'],
+      doneText: 'Đúng rồi! Đó là các bước tạo một thư mục mới.'
+    });
+
+    Core.quiz(document.getElementById('quiz-tim'), {
+      lesson: L, id: 'timtep',
+      questions: [
+        { q: 'Tệp <b>Mot con vit</b> nằm trong thư mục nào?', options: ['Hoc tap', 'Am nhac', 'Truyen tranh'], answer: 1 },
+        { q: 'Tệp <b>Ve con meo</b> nằm trong thư mục nào?', options: ['Toan (trong Hoc tap)', 'My thuat (trong Hoc tap)', 'Do-re-mon (trong Truyen tranh)'], answer: 1 },
+        { q: 'Thư mục <b>Truyen tranh</b> có tệp nào nằm ngay bên trong?', options: ['Anh bia', 'Bai van ta me', 'Tap 1'], answer: 0 }
+      ]
+    });
+
+    window.__solve = function () {
+      var f = fss.tao; f.mkdir('D:', 'Truyen tranh'); f.mkdir('D:', 'Truyen co tich');
+      f.mkdir('D:/Truyen tranh', 'Do-re-mon'); f.mkdir('D:/Truyen tranh', 'Co-nan'); f.mkdir('D:/Truyen tranh', 'Trang Quynh');
+      f = fss.doiten; f.rename('D:/Truyen tranh/Do-re-mon', 'Hoang tu Ech'); f.del('D:/Truyen tranh/Co-nan');
+      f = fss.lt; f.mkdir('D:/Gia sach', 'Truyen co tich'); f.mkdir('D:/Gia sach', 'Sach giao khoa'); f.mkdir('D:/Gia sach', 'Vo viet');
+      f.rename('D:/Gia sach/Truyen co tich', 'Truyen thieu nhi'); f.del('D:/Gia sach/Vo viet');
+      f = fss.vd; f.mkdir('D:', 'Anh chup'); f.mkdir('D:/Anh chup', 'Anh lop'); f.mkdir('D:/Anh chup', 'Anh gia dinh');
+    };
+  });
+})();
+</script>
+</body>
+</html>
