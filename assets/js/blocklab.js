@@ -88,7 +88,7 @@
     });
 
     /* palette */
-    var types = ['fwd', 'left', 'right', 'repeat'];
+    var types = cfg.blocks || ['fwd', 'left', 'right', 'repeat']; /* cfg.blocks: a smaller palette, e.g. no repeat for grade 3 */
     for (var i = 0; i < types.length; i++) {
       (function (t) {
         var b = E('button', 'blk blk-' + DEF[t].cls + ' blk-palette', Core.icon(DEF[t].icon) + '<span>' + DEF[t].label + (t === 'repeat' ? ' ... lần' : '') + '</span>');
