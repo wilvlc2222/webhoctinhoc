@@ -100,13 +100,13 @@
   };
 
   /* ---------- order: tap the steps in the right order ----------
-     cfg = { lesson, id, items: [step1, step2, ...] (correct order), doneText, hint } */
+     cfg = { lesson, id, items: [step1, step2, ...] (correct order), doneText, hint, howto } */
   Core.order = function (host, cfg) {
     var n = cfg.items.length, next = 0;
     var wrap = E('div', 'order');
     var pool = E('div', 'order-pool');
     var list = E('ol', 'order-list');
-    host.appendChild(Core.howto('Chạm vào việc làm <b>trước tiên</b>, rồi tới việc tiếp theo, cho đến hết.'));
+    host.appendChild(Core.howto(cfg.howto || 'Chạm vào việc làm <b>trước tiên</b>, rồi tới việc tiếp theo, cho đến hết.'));
     var fb = E('div', 'feedback'); fb.setAttribute('data-react', '1');
     fb.setAttribute('aria-live', 'polite');
     var idx = [];
