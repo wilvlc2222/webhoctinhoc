@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 15. Công việc được thực hiện theo điều kiện – Tin học 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css?v=1207a">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f6fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin học vui">
+<script src="../assets/js/errbox.js?v=1114j"></script>
+<script src="../assets/js/icons.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1206a"></script>
+<script src="../assets/js/widgets.js?v=1207a"></script>
+<script src="../assets/js/blocklab.js?v=1207a"></script>
+<style>
+  /* Bài 15 (lớp 3): jobs that depend on a condition, "Nếu … thì …" */
+  .tips { margin: 6px 0; padding-left: 22px; }
+  .tips li { margin: 3px 0; }
+  .ifthen { border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 8px 12px; margin: 6px 0; font-size: 18px; }
+  .ifthen b { color: #1c7ed6; }
+  .warn { border-left: 6px solid #e03131; background: #fff5f5; padding: 8px 10px; border-radius: 6px; }
+  html.eink .ifthen b { color: #000; }
+  html.eink .warn { background: #fff; border-left-color: #000; }
+</style>
+</head>
+<body>
+<header class="topbar lesson-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Về trang chính"><span class="ico" id="brand-ico"></span></a>
+    <div class="lesson-title">
+      <div class="lesson-kicker">Lớp 3 · Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+      <h1>Bài 15. Công việc được thực hiện theo điều kiện</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="stars" data-stars-for="l3-b15" data-stars-total="7"></span>
+      <span class="who">Bạn: <b data-current-name>Khách</b></span>
+      <button class="btn btn-small" id="eink-toggle" aria-pressed="false">Màn hình mực</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. KHỞI ĐỘNG -->
+  <section class="step" data-title="Khởi động">
+    <div class="step-head"><span class="phase phase-start">Khởi động</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="card goals">
+          <b>Học xong bài này, em sẽ:</b>
+          <ul>
+            <li>Biết có những việc chỉ làm khi <b>một điều kiện</b> xảy ra.</li>
+            <li>Biết dùng cách nói <b>"Nếu … thì …"</b>.</li>
+            <li>Biết chọn đường đi cho rô-bốt tuỳ theo điều kiện.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <details class="reveal"><summary>Chuẩn bị đi học, em thấy trời mưa. Em sẽ làm gì?</summary>
+          <div>Em lấy <b>cây dù</b> hoặc áo mưa để khỏi bị ướt.</div></details>
+        <details class="reveal"><summary>Đứng ở ngã tư, khi nào em được sang đường?</summary>
+          <div>Khi đèn giao thông dành cho người đi bộ chuyển sang <b>màu xanh</b>.</div></details>
+        <p>Việc em làm <b>tuỳ thuộc</b> vào điều đang xảy ra: trời mưa hay không, đèn xanh hay đèn đỏ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TUỲ ĐIỀU KIỆN -->
+  <section class="step" data-title="Tuỳ điều kiện">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Công việc tuỳ thuộc vào điều kiện</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Khi điều ở cột trái xảy ra, em làm việc gì? Em ghép cho đúng.</p>
+        <div id="match-dieukien"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SỐ KHẨN CẤP -->
+  <section class="step" data-title="Số khẩn cấp">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Gặp chuyện khẩn cấp, em gọi số nào?</h2></div>
+    <div class="cols">
+      <div class="col">
+        <div id="match-khancap"></div>
+      </div>
+      <div class="col-side">
+        <div class="warn"><b>Nhớ nha:</b> chỉ gọi khi có chuyện thật. Không gọi để đùa giỡn. Nếu được, em nhờ người lớn gọi giúp.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. NẾU … THÌ … -->
+  <section class="step" data-title="Nếu … thì …">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Cách nói "Nếu … thì …"</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <p class="mt0">Chiều Chủ nhật, Khoa định đi đá banh với các bạn, nhưng còn tuỳ trời có mưa hay không.</p>
+        <div class="ifthen"><b>Nếu</b> trời không mưa <b>thì</b> Khoa đi đá banh với các bạn.</div>
+        <p>Sau chữ <b>Nếu</b> là <b>điều kiện</b>. Sau chữ <b>thì</b> là <b>việc sẽ làm</b>.</p>
+      </div>
+      <div class="col">
+        <p class="mt0">Em ghép để được câu "Nếu … thì …" đúng.</p>
+        <div id="match-neuthi"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LUYỆN TẬP: CHUYỂN CÂU -->
+  <section class="step" data-title="Chuyển câu">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Nói lại bằng "Nếu … thì …"</h2></div>
+    <div class="cols">
+      <div class="col"><div id="quiz-chuyencau"></div></div>
+    </div>
+  </section>
+
+  <!-- 6. RÔ-BỐT -->
+  <section class="step" data-title="Rô-bốt chọn đường">
+    <div class="step-head" id="lab-head"><span class="phase phase-practice">Luyện tập</span><h2>Rô-bốt chọn đường</h2></div>
+    <p class="mt0"><b>Nếu</b> phải lấy quyển sách <b>thì</b> Bíp đi một đường. <b>Nếu</b> phải lấy quả cầu <b>thì</b> Bíp đi đường khác. Lấy xong, Bíp về ô có lá cờ.</p>
+    <div id="lab"></div>
+  </section>
+
+  <!-- 7. VẬN DỤNG -->
+  <section class="step" data-title="Vận dụng">
+    <div class="step-head"><span class="phase phase-apply">Vận dụng</span><h2>Phân loại rác bằng "Nếu … thì …"</h2></div>
+    <div class="cols">
+      <div class="col">
+        <div class="ifthen"><b>Nếu</b> là hạt trái cây <b>thì</b> bỏ vào thùng rác hữu cơ.</div>
+        <div id="sort-phanrac"></div>
+      </div>
+      <div class="col-side">
+        <details class="reveal"><summary>Em kể một việc hằng ngày có làm hay không là tuỳ điều kiện.</summary>
+          <div>Ví dụ: <b>Nếu</b> hôm nay trời nắng đẹp <b>thì</b> má cho em ra công viên chơi.</div></details>
+        <div class="card done-mini"><b>Học xong Bài 15!</b><span class="stars" data-stars-for="l3-b15" data-stars-total="7"></span><a class="btn btn-primary btn-small" href="../index.html"><span class="ico" data-icon="home"></span>Trang chính</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="step-nav" id="step-nav" aria-label="Chuyển phần"></nav>
+
+<script>
+(function () {
+  var L = 'l3-b15';
+  function fillIcons() {
+    var els = document.querySelectorAll('[data-icon]');
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = Icons[els[i].getAttribute('data-icon')] || '';
+    document.getElementById('brand-ico').innerHTML = Icons.robot;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fillIcons();
+
+    Core.match(document.getElementById('match-dieukien'), {
+      lesson: L, id: 'dieukien', leftTitle: 'Khi', rightTitle: 'Em làm',
+      pairs: [
+        ['Gặp cô giáo', 'Em nói: "Em chào cô ạ!"'],
+        ['Giặt xong quần áo', 'Đem quần áo đi phơi'],
+        ['Bị sốt', 'Cặp nhiệt độ'],
+        ['Bút máy hết mực', 'Bơm mực vào bút']
+      ]
+    });
+
+    Core.match(document.getElementById('match-khancap'), {
+      lesson: L, id: 'khancap', leftTitle: 'Chuyện xảy ra', rightTitle: 'Số gọi',
+      pairs: [
+        ['Trẻ em bị bắt nạt, bị đánh đập', '111 – Bảo vệ trẻ em'],
+        ['Gặp nạn, cần người tới cứu', '112 – Cứu nạn'],
+        ['Thấy kẻ gian, kẻ trộm', '113 – Công an'],
+        ['Thấy nhà bị cháy', '114 – Cứu hoả'],
+        ['Có người bị bệnh nặng, cần xe cứu thương', '115 – Cấp cứu']
+      ]
+    });
+
+    Core.match(document.getElementById('match-neuthi'), {
+      lesson: L, id: 'neuthi', leftTitle: 'Nếu …', rightTitle: 'thì …',
+      pairs: [
+        ['Nếu đồng hồ báo thức reo buổi sáng', 'thì em thức dậy'],
+        ['Nếu phích cắm máy tính bị lỏng hay bị tuột', 'thì em báo cho người lớn biết'],
+        ['Nếu đèn giao thông màu đỏ', 'thì em dừng lại'],
+        ['Nếu máy tính bị bám bụi', 'thì em lau bằng khăn mềm hoặc chổi phủi bụi']
+      ]
+    });
+
+    Core.quiz(document.getElementById('quiz-chuyencau'), {
+      lesson: L, id: 'chuyencau',
+      questions: [
+        { q: '"Khi máy tính xách tay báo sắp hết pin, em báo người lớn để cắm sạc." Nói bằng "Nếu … thì …" là:',
+          options: ['Nếu em báo người lớn thì máy tính sắp hết pin.', 'Nếu máy tính xách tay báo sắp hết pin thì em báo người lớn để cắm sạc.', 'Nếu cắm sạc thì máy tính hết pin.'], answer: 1 },
+        { q: '"Khi ngửi thấy mùi khét từ dây điện, em chạy ra ngoài báo người lớn." Nói bằng "Nếu … thì …" là:',
+          options: ['Nếu ngửi thấy mùi khét từ dây điện thì em chạy ra ngoài báo người lớn.', 'Nếu em chạy ra ngoài thì có mùi khét.', 'Nếu báo người lớn thì dây điện bị khét.'], answer: 0 },
+        { q: 'Trong câu "Nếu đi học muộn thì lớp em bị trừ điểm thi đua", điều kiện là gì?',
+          options: ['Lớp em bị trừ điểm thi đua', 'Đi học muộn', 'Đi học sớm'], answer: 1 }
+      ]
+    });
+
+    var lab = BlockLab(document.getElementById('lab'), {
+      lesson: L, tabsHost: document.getElementById('lab-head'), blocks: ['fwd', 'left', 'right'],
+      levels: [
+        { id: 'laysach', title: 'Nếu lấy sách', cols: 4, rows: 3, start: [0, 0, 0], stars: [[3, 1]], goal: [2, 2],
+          text: 'Ngôi sao là chỗ để <b>quyển sách</b>. Bíp đến lấy sách rồi về ô có <b>lá cờ</b>. Bíp đang nhìn lên trên.' },
+        { id: 'laycau', title: 'Nếu lấy quả cầu', cols: 4, rows: 3, start: [0, 0, 0], stars: [[1, 1]], goal: [2, 2],
+          text: 'Lần này ngôi sao là chỗ để <b>quả cầu</b>. Bíp đến lấy quả cầu rồi về ô có <b>lá cờ</b>.' }
+      ]
+    });
+
+    Core.sort(document.getElementById('sort-phanrac'), {
+      lesson: L, id: 'phanrac',
+      bins: [{ id: 'hc', label: 'Rác hữu cơ' }, { id: 'gl', label: 'Giấy loại' }, { id: 'tc', label: 'Rác tái chế (nhựa, lon)' }],
+      items: [
+        { label: 'Vỏ chuối', bin: 'hc' }, { label: 'Đồ ăn thừa', bin: 'hc' }, { label: 'Lá cây khô', bin: 'hc' },
+        { label: 'Giấy nháp', bin: 'gl' }, { label: 'Báo cũ', bin: 'gl' },
+        { label: 'Chai nhựa', bin: 'tc' }, { label: 'Lon nước ngọt', bin: 'tc' }
+      ],
+      doneText: 'Giỏi quá! Nếu phân loại rác đúng thì rác được xử lí dễ hơn, môi trường sạch hơn.'
+    });
+
+    window.__solve = function () {
+      var F = ['fwd'], LT = ['left'], RT = ['right'];
+      return lab.play(0, [RT, F, F, F, RT, F, RT, F, LT, F]).then(function () { return lab.play(1, [RT, F, RT, F, LT, F, RT, F]); });
+    };
+  });
+})();
+</script>
+</body>
+</html>
