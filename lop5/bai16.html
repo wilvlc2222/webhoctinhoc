@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/telex.js?v=1114j"></script>
 <script src="../assets/js/sprites.js?v=1115a"></script>
 <script src="../assets/js/scratch.js?v=1114j"></script>
@@ -154,9 +154,9 @@
     Core.quiz(document.getElementById('quiz-idea'), {
       lesson: L, id: 'idea',
       questions: [
-        { q: 'Chương trình gồm những <b>nhân vật</b> nào?', options: ['Mèo và trái banh', 'Chỉ có mèo', 'Mèo, chó và trái banh'], answer: 0 },
-        { q: '<b>Trái banh</b> hành động ra sao?', options: ['Đứng yên một chỗ', 'Di chuyển liên tục trên sân khấu', 'Đi theo con trỏ chuột'], answer: 1 },
-        { q: '<b>Mèo</b> hành động ra sao?', options: ['Đi theo con trỏ chuột; chạm banh thì tăng điểm thêm 1', 'Chạy ngẫu nhiên khắp nơi', 'Đứng yên và kêu meo'], answer: 0 },
+        { boss: false, q: 'Chương trình gồm những <b>nhân vật</b> nào?', options: ['Mèo và trái banh', 'Chỉ có mèo', 'Mèo, chó và trái banh'], answer: 0 },
+        { boss: false, q: '<b>Trái banh</b> hành động ra sao?', options: ['Đứng yên một chỗ', 'Di chuyển liên tục trên sân khấu', 'Đi theo con trỏ chuột'], answer: 1 },
+        { boss: false, q: '<b>Mèo</b> hành động ra sao?', options: ['Đi theo con trỏ chuột; chạm banh thì tăng điểm thêm 1', 'Chạy ngẫu nhiên khắp nơi', 'Đứng yên và kêu meo'], answer: 0 },
         { q: 'Lệnh nào dùng cho việc "nếu mèo chạm banh thì tăng điểm"?', options: [SL.blockHTML(['if', ['touching', 'Banh'], []]), SL.blockHTML(['forever', []]), SL.blockHTML(['repeat', 10, []])], answer: 0 }
       ]
     });

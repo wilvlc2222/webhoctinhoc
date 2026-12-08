@@ -14,12 +14,12 @@
 and counts the questions left after that page's filters (<code>NEEDS_PAGE</code> and <code>OPTIONS_BELOW</code> are read from thuthach.html itself).
 The extra questions of <code>assets/js/bossbank.js</code> are counted too. A topic needs 20 questions (20 points).
 Result also in <code>window.bossShort</code> and <code>window.bossData</code>.
-Add <code>?list=1</code> to print the questions the filter dropped, <code>?g=4</code> to check one grade only.</p>
+Add <code>?list=1</code> to print the questions the filter dropped, <code>?kept=1</code> the ones it kept, <code>?g=4</code> to check one grade only.</p>
 <pre id="out"></pre>
 <script src="../assets/js/bossbank.js"></script>
 <script>
 (function () {
-  var out = document.getElementById('out'), list = /[?&]list=1/.test(location.search), only = /[?&]g=(\d)/.exec(location.search), NEED = 20;
+  var out = document.getElementById('out'), list = /[?&]list=1/.test(location.search), keptList = /[?&]kept=1/.test(location.search), only = /[?&]g=(\d)/.exec(location.search), NEED = 20;
   function log(s, bad) { var e = document.createElement('div'); if (bad) e.className = 'bad'; e.textContent = s; out.appendChild(e); }
   function plain(html) { var x = document.createElement('div'); x.innerHTML = html; return (x.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
   function frame(src) {
@@ -39,7 +39,7 @@ Add <code>?list=1</code> to print the questions the filter dropped, <code>?g=4</
     var f0 = await frame('../lop4/bai01.html'), C = f0.contentWindow.Core, data = {}, low = [], cache = {};
     var g0 = only ? +only[1] : 4, g1 = only ? +only[1] : 5;
     for (var g = g0; g <= g1; g++) for (var t = 1; t <= 6; t++) {
-      var lessons = C.topicLessons(g, t), seen = {}, kept = 0, dropped = [], per = [];
+      var lessons = C.topicLessons(g, t), seen = {}, kept = 0, dropped = [], keptQs = [], per = [];
       /* the same test as add() in thuthach.html */
       var take = function (id, q, options, answer) {
         var key = plain(q);
@@ -50,7 +50,7 @@ Add <code>?list=1</code> to print the questions the filter dropped, <code>?g=4</
           if (!ot || texts[ot]) { dropped.push(id + ' (đáp án giống nhau): ' + key); return false; }
           texts[ot] = 1;
         }
-        seen[key] = 1; kept++; return true;
+        seen[key] = 1; kept++; keptQs.push(id + ': ' + key); return true;
       };
       for (var i = 0; i < lessons.length; i++) {
         var id = lessons[i];
@@ -59,8 +59,9 @@ Add <code>?list=1</code> to print the questions the filter dropped, <code>?g=4</
           try {
             var bank = (f.contentWindow.Core && f.contentWindow.Core.quizBank) || [];
             bank.forEach(function (b) {
-              if (b.type === 'quiz') (b.questions || []).forEach(function (q) { qs.push([String(q.q), (q.options || []).map(String), q.answer]); });
-              if (b.type === 'tf') (b.items || []).forEach(function (q) { qs.push([String(q.t), ['Đúng', 'Sai'], q.ok ? 0 : 1]); });
+              if (b.boss === false) return;
+              if (b.type === 'quiz') (b.questions || []).forEach(function (q) { if (q.boss !== false) qs.push([String(q.q), (q.options || []).map(String), q.answer]); });
+              if (b.type === 'tf') (b.items || []).forEach(function (q) { if (q.boss !== false) qs.push([String(q.t), ['Đúng', 'Sai'], q.ok ? 0 : 1]); });
             });
           } catch (e) {}
           cache[id] = qs;
@@ -77,6 +78,7 @@ Add <code>?list=1</code> to print the questions the filter dropped, <code>?g=4</
       if (kept < NEED) low.push(g + '-' + t);
       log('Lớp ' + g + ' chủ đề ' + t + ': ' + kept + ' câu dùng được, ' + dropped.length + ' câu bị lọc (' + per.join(', ') + ')', kept < NEED);
       if (list) dropped.forEach(function (d) { log('    - ' + d); });
+      if (keptList) keptQs.forEach(function (d) { log('    + ' + d); });
     }
     document.body.removeChild(f0);
     window.bossData = data;

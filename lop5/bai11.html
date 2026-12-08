@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/sprites.js?v=1115a"></script>
 <script src="../assets/js/scratch.js?v=1114j"></script>
 <script src="../assets/js/scratchlesson.js?v=1114j"></script>
@@ -336,10 +336,10 @@
     Core.quiz(document.getElementById('quiz-find'), {
       lesson: L, id: 'find',
       questions: [
-        { q: 'Nhóm lệnh nào được lặp lại?',
+        { boss: false, q: 'Nhóm lệnh nào được lặp lại?',
           options: ['Chỉ có "di chuyển 10 bước"', 'Nhóm "di chuyển 10 bước, trang phục kế tiếp, đợi 1 giây"', 'Khối "khi bấm vào lá cờ xanh"'],
           answer: 1 },
-        { q: 'Nhóm lệnh đó lặp lại mấy lần?', options: ['2 lần', '3 lần', '9 lần'], answer: 1, explain: 'Có 9 khối, cứ 3 khối thành 1 nhóm, nên lặp 3 lần.' }
+        { boss: false, q: 'Nhóm lệnh đó lặp lại mấy lần?', options: ['2 lần', '3 lần', '9 lần'], answer: 1, explain: 'Có 9 khối, cứ 3 khối thành 1 nhóm, nên lặp 3 lần.' }
       ]
     });
     Core.quiz(document.getElementById('quiz'), {

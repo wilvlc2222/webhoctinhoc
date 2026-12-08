@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/telex.js?v=1114j"></script>
 <script src="../assets/js/sprites.js?v=1115a"></script>
 <script src="../assets/js/scratch.js?v=1114j"></script>
@@ -215,8 +215,8 @@
       lesson: L, id: 'lt',
       questions: [
         { q: '<b>a)</b> Chương trình bên trái có cấu trúc tuần tự hay không?', options: ['Có: các lệnh được thực hiện lần lượt từ trên xuống.', 'Không: các lệnh được thực hiện ngẫu nhiên.'], answer: 0 },
-        { q: '<b>b)</b> Sau khi nói "Xin chào bạn!", mèo làm gì <b>tiếp theo</b>?', options: ['Di chuyển 50 bước', 'Đổi sang trang phục tiếp theo', 'Nói "Chúc bạn vui vẻ!"'], answer: 1 },
-        { q: '<b>b)</b> Việc mèo làm <b>cuối cùng</b> là gì?', options: ['Nói "Chúc bạn vui vẻ!"', 'Di chuyển 50 bước', 'Nói "Xin chào bạn!"'], answer: 0 },
+        { boss: false, q: '<b>b)</b> Sau khi nói "Xin chào bạn!", mèo làm gì <b>tiếp theo</b>?', options: ['Di chuyển 50 bước', 'Đổi sang trang phục tiếp theo', 'Nói "Chúc bạn vui vẻ!"'], answer: 1 },
+        { boss: false, q: '<b>b)</b> Việc mèo làm <b>cuối cùng</b> là gì?', options: ['Nói "Chúc bạn vui vẻ!"', 'Di chuyển 50 bước', 'Nói "Xin chào bạn!"'], answer: 0 },
         { q: 'Chim bồ câu có hai động tác (trang phục). Lệnh nào đổi động tác để chim như đang bay?', options: [B(['nextCostume']), B(['nextBackdrop']), B(['changeSize', 10])], answer: 0 }
       ]
     });
@@ -231,7 +231,7 @@
     var OK = [['flag'], ['move', 100], ['turnL', 90], ['move', 100], ['turnR', 90], ['move', 100]];
     Core.quiz(document.getElementById('quiz-path'), {
       lesson: L, id: 'path',
-      questions: [{ q: 'Khối lệnh nào điều khiển bọ dừa đi đúng như hình?', options: [SL.scriptHTML(OK), SL.scriptHTML([['flag'], ['move', 100], ['turnR', 90], ['move', 100], ['turnL', 90], ['move', 100]]), SL.scriptHTML([['flag'], ['move', 100], ['turnL', 90], ['move', 100], ['turnL', 90], ['move', 100]])], answer: 0,
+      questions: [{ boss: false, q: 'Khối lệnh nào điều khiển bọ dừa đi đúng như hình?', options: [SL.scriptHTML(OK), SL.scriptHTML([['flag'], ['move', 100], ['turnR', 90], ['move', 100], ['turnL', 90], ['move', 100]]), SL.scriptHTML([['flag'], ['move', 100], ['turnL', 90], ['move', 100], ['turnL', 90], ['move', 100]])], answer: 0,
         explain: 'Đi 100 bước, xoay trái 90 độ để đi lên, đi 100 bước, xoay phải 90 độ để đi tiếp sang phải, đi 100 bước.' }]
     });
 

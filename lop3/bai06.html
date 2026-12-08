@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <style>
   /* Bài 6 (lớp 3): family story cards, "computer vs Internet" search sim, weather table */
   .fam { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 8px; }
@@ -319,9 +319,9 @@
     Core.quiz(document.getElementById('quiz-thoitiet'), {
       lesson: L, id: 'thoitiet',
       questions: [
-        { q: 'Ngày <b>thứ Hai</b>, lớp An nên tổ chức lễ Kết nạp Đội viên ở đâu?',
+        { boss: false, q: 'Ngày <b>thứ Hai</b>, lớp An nên tổ chức lễ Kết nạp Đội viên ở đâu?',
           options: ['Ở trong lớp, vì thứ Hai có mưa rào và dông.', 'Ở ngoài sân trường, vì thứ Hai trời nắng.'], answer: 0 },
-        { q: 'Theo dự báo, ngày nào trong tuần tới <b>ít mây, trời nắng</b>?', options: ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Sáu'], answer: 1 }
+        { boss: false, q: 'Theo dự báo, ngày nào trong tuần tới <b>ít mây, trời nắng</b>?', options: ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Sáu'], answer: 1 }
       ]
     });
 

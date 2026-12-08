@@ -85,13 +85,19 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
   - [ ] **Master:** đọc duyệt câu chữ Bài 8–16 và 30 câu BOSS mới; có sách thật thì soát lại.
 - [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
   thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
-- [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
+- [x] Trang hướng dẫn nhắc chọn Lớp 3, 4, 5 (2026-12-08, một dòng trong mục Đăng nhập).
+- [x] BOSS lớp 3 bỏ 18 câu chỉ hiểu được khi nhìn hình trong bài (cây thư mục Bài 8–9, dự báo thời tiết Bài 6, câu
+  chuyện Bài 16...) bằng cờ `boss: false`; thêm 5 câu `BOSS_EXTRA` (3-2: 3, 3-6: 2). **Master:** đọc 5 câu mới.
 - Ghi chú: `sync.js` không còn đếm lượt vào khi xem thử trên localhost (trước đây mỗi lần xem thử cộng 1 lượt vào Sheet thật).
 
 ## 4. Lớp 5 – đã mở trên trang chủ (2026-12-06)
 
 - [x] **Solo BOSS lớp 5 đủ 20 câu mọi chủ đề** — xong 2026-12-06: thêm vào `assets/js/bossbank.js` 18 câu `'5-1'`, 13 câu `'5-2'`, 11 câu `'5-4'` (bám bài 1, 2, 5). Đếm lại: 5-1 22, 5-2 23, 5-3 20, 5-4 23, 5-5 27, 5-6 54 câu. `bossplay.js?g=5`: 6 chủ đề đều thắng 2 lần, không lỗi, không tràn 720px. Master cần đọc duyệt 42 câu mới.
-- [ ] Soát lại các câu lớp 5 mà bộ lọc bỏ nhầm hoặc giữ nhầm (xem danh sách `?list=1`).
+- [x] Soát câu lớp 5 bộ lọc giữ nhầm (2026-12-08): 31 câu chỉ hiểu được khi nhìn trang bài (tình huống, hình, "a) b) c)"
+  theo một chương trình, 5 ý đúng/sai trơn của Paint) gắn `boss: false`; thêm 10 câu `BOSS_EXTRA` (5-3: 5, 5-4: 5).
+  Câu bộ lọc bỏ thì đều đúng là cần trang, giữ nguyên. **Master:** đọc 10 câu mới.
+- Cờ `boss: false`: đặt trên một câu (`{ boss: false, q: ... }`) hoặc cả khối (`Core.quiz/truefalse(el, { boss: false, ... })`)
+  thì Solo BOSS bỏ qua. Xem câu BOSS giữ lại: `tools/boss.html?g=5&kept=1`.
 
 ## 5. Cách kiểm tra khi làm tiếp
 

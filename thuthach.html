@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="assets/js/errbox.js?v=1114j"></script>
 <script src="assets/js/icons.js?v=1114j"></script>
-<script src="assets/js/core.js?v=1206a"></script>
-<script src="assets/js/bossbank.js?v=1208a"></script>
+<script src="assets/js/core.js?v=1208b"></script>
+<script src="assets/js/bossbank.js?v=1208b"></script>
 </head>
 <body>
 <header class="topbar">
@@ -166,7 +166,7 @@
       /* options that differ only by a picture drawn with the lesson's own styles cannot be told apart here */
       for (var o = 0, texts = {}; o < options.length; o++) { var ot = plain(String(options[o])); if (!ot || texts[ot]) return; texts[ot] = 1; }
       seen[key] = 1;
-      bank.push({ q: String(q).replace(/^\s*(<b>)?\s*(Câu|Bài|Luyện tập|Vận dụng)\s+\d+[.:]?\s*(<\/b>)?\s*/i, ''), options: options, answer: answer });
+      bank.push({ q: String(q).replace(/^\s*(<b>)?\s*((Câu|Bài|Luyện tập|Vận dụng|Hoạt động)\s+\d+[a-z]?[.:]?|\d+\.)\s*(<\/b>)?\s*/i, ''), options: options, answer: answer });
     }
     function next() {
       if (i >= lessons.length) {
@@ -185,8 +185,10 @@
           var list = (f.contentWindow.Core && f.contentWindow.Core.quizBank) || [];
           for (var a = 0; a < list.length; a++) {
             var b = list[a], k;
-            if (b.type === 'quiz') for (k = 0; k < (b.questions || []).length; k++) add(b.questions[k].q, b.questions[k].options, b.questions[k].answer);
-            if (b.type === 'tf') for (k = 0; k < (b.items || []).length; k++) add(b.items[k].t, ['Đúng', 'Sai'], b.items[k].ok ? 0 : 1);
+            /* boss: false on a block or a question = it only makes sense next to its lesson page */
+            if (b.boss === false) continue;
+            if (b.type === 'quiz') for (k = 0; k < (b.questions || []).length; k++) if (b.questions[k].boss !== false) add(b.questions[k].q, b.questions[k].options, b.questions[k].answer);
+            if (b.type === 'tf') for (k = 0; k < (b.items || []).length; k++) if (b.items[k].boss !== false) add(b.items[k].t, ['Đúng', 'Sai'], b.items[k].ok ? 0 : 1);
           }
         } catch (e) {}
         if (f.parentNode) f.parentNode.removeChild(f);

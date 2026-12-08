@@ -340,7 +340,7 @@
   /* cfg = { lesson, id, questions: [{ q, options: [], answer: index, explain }] } */
   /* One question is shown at a time, with numbered pips to jump between them. */
   Core.quiz = function (host, cfg) {
-    (Core.quizBank = Core.quizBank || []).push({ type: 'quiz', questions: cfg.questions });   /* thuthach.html reuses these questions */
+    (Core.quizBank = Core.quizBank || []).push({ type: 'quiz', questions: cfg.questions, boss: cfg.boss });   /* thuthach.html reuses these questions */
     var solved = 0;
     var total = cfg.questions.length;
     var cards = [], pips = [], isSolved = [];

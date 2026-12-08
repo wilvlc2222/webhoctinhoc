@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/art.js?v=1114j"></script>
 <style>
   .walls { display: flex; gap: 10px; }
@@ -245,8 +245,8 @@
     Core.quiz(document.getElementById('quiz-who'), {
       lesson: L, id: 'who',
       questions: [
-        { q: 'Bài thơ (Bài 1) là của tác giả nào?', options: ['Nhà thơ Xuân Quỳnh', 'Bạn Ngô Hà Trang', 'Cả lớp 5A'], answer: 0 },
-        { q: 'Bài viết (Bài 2) là của ai?', options: ['Nhà thơ Xuân Quỳnh', 'Bạn Ngô Hà Trang, lớp 5A', 'Cô giáo chủ nhiệm'], answer: 1 },
+        { boss: false, q: 'Bài thơ (Bài 1) là của tác giả nào?', options: ['Nhà thơ Xuân Quỳnh', 'Bạn Ngô Hà Trang', 'Cả lớp 5A'], answer: 0 },
+        { boss: false, q: 'Bài viết (Bài 2) là của ai?', options: ['Nhà thơ Xuân Quỳnh', 'Bạn Ngô Hà Trang, lớp 5A', 'Cô giáo chủ nhiệm'], answer: 1 },
         { q: 'Theo em, tại sao phải <b>ghi rõ tên tác giả</b>?', options: ['Để bài báo dài hơn.', 'Để người đọc biết ai đã làm ra bài đó, tôn trọng công sức của tác giả.', 'Vì tên tác giả làm bài đẹp hơn.'], answer: 1 }
       ]
     });
@@ -266,9 +266,9 @@
     Core.quiz(document.getElementById('quiz-case'), {
       lesson: L, id: 'case',
       questions: [
-        { q: 'Ở <b>tình huống 1</b>, việc làm của Bình ra sao?', options: ['Đúng, vì An để quên thì ai cũng được đọc.', 'Sai, Bình đã vi phạm tính riêng tư của An.', 'Đúng, nếu Bình chỉ kể cho bạn thân.'], answer: 1,
+        { boss: false, q: 'Ở <b>tình huống 1</b>, việc làm của Bình ra sao?', options: ['Đúng, vì An để quên thì ai cũng được đọc.', 'Sai, Bình đã vi phạm tính riêng tư của An.', 'Đúng, nếu Bình chỉ kể cho bạn thân.'], answer: 1,
           explain: 'Nhật kí là thông tin riêng tư. Thấy nhật kí bạn để quên, em cất giữ giúp và trả lại bạn.' },
-        { q: 'Ở <b>tình huống 2</b>, Hoa nên làm gì?', options: ['Cứ dùng, vì tranh trên máy tính ai cũng lấy được.', 'Dùng rồi ghi tên mình là tác giả.', 'Hỏi Minh trước; được cho phép thì dùng và ghi rõ Minh là tác giả.'], answer: 2,
+        { boss: false, q: 'Ở <b>tình huống 2</b>, Hoa nên làm gì?', options: ['Cứ dùng, vì tranh trên máy tính ai cũng lấy được.', 'Dùng rồi ghi tên mình là tác giả.', 'Hỏi Minh trước; được cho phép thì dùng và ghi rõ Minh là tác giả.'], answer: 2,
           explain: 'Đó là cách tôn trọng bản quyền nội dung thông tin.' }
       ]
     });
@@ -289,7 +289,7 @@
     Core.quiz(document.getElementById('quiz-lt'), {
       lesson: L, id: 'lt',
       questions: [
-        { q: '<b>Luyện tập 1.</b> Bức ảnh <b>Cánh đồng</b> có nguồn là ai?', options: ['Lê Văn Hải', 'Phạm Thu Hà', 'Không có nguồn'], answer: 0 },
+        { boss: false, q: '<b>Luyện tập 1.</b> Bức ảnh <b>Cánh đồng</b> có nguồn là ai?', options: ['Lê Văn Hải', 'Phạm Thu Hà', 'Không có nguồn'], answer: 0 },
         { q: '<b>Luyện tập 1.</b> Vì sao trang sách phải ghi rõ nguồn của mỗi bức ảnh?', options: ['Để tôn trọng bản quyền của người chụp ảnh.', 'Để trang sách có nhiều chữ hơn.', 'Vì ảnh không có nguồn thì không in được.'], answer: 0 },
         { q: '<b>Luyện tập 2a.</b> Đọc tin nhắn trên điện thoại của người khác mà không được phép.', options: AG, answer: 1, explain: 'Tin nhắn là thông tin riêng tư.' },
         { q: '<b>Luyện tập 2b.</b> Xin phép dùng hình ảnh, bài viết của người khác trong bài trình chiếu và ghi rõ nguồn.', options: AG, answer: 0, explain: 'Đó là tôn trọng bản quyền.' },
@@ -306,7 +306,7 @@
     });
     Core.quiz(document.getElementById('quiz-poem'), {
       lesson: L, id: 'poem',
-      questions: [{ q: 'Các bạn bàn nhau. Em sẽ làm theo cách của bạn nào?', options: [
+      questions: [{ boss: false, q: 'Các bạn bàn nhau. Em sẽ làm theo cách của bạn nào?', options: [
         'Ánh: dùng bài thơ mà không cần ghi nguồn.',
         'Toàn: dùng bài thơ và ghi "tác giả chưa rõ".',
         'Bình: dùng bài thơ và ghi địa chỉ trang web có bài thơ đó.',

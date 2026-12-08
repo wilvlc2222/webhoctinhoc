@@ -87,6 +87,14 @@ window.BOSS_EXTRA = {
     { t: 'Muốn chia sẻ tệp cho bạn, cách duy nhất là in ra giấy.', ok: false },
     { t: 'Cắm USB vào máy tính cần nhẹ tay, đúng chiều.', ok: true }
   ],
+  /* Lớp 5, chủ đề 3 (Bài 3. Thông tin trong giải quyết vấn đề; Bài 4. Cây thư mục và tìm kiếm tệp) */
+  '5-3': [
+    { q: 'Bạn Minh cần chọn đồ mặc cho chuyến đi Đà Lạt. Thông tin nào giúp Minh nhiều nhất?', options: ['Giá vé xem phim', 'Tên các bạn cùng lớp', 'Thời tiết ở Đà Lạt những ngày đi'], answer: 2 },
+    { q: 'Muốn giải quyết tốt một vấn đề, việc đầu tiên em nên làm là gì?', options: ['Tìm hiểu, thu thập thông tin về vấn đề', 'Đoán đại một cách làm', 'Bỏ qua vấn đề'], answer: 0 },
+    { q: 'Đặt tên tệp ảnh chụp buổi cắm trại, tên nào dễ tìm lại nhất?', options: ['anh1.jpg', 'Cam-trai-lop-5A.jpg', 'abcxyz.jpg'], answer: 1 },
+    { q: 'Em chỉ nhớ một phần tên tệp mà quên chỗ lưu. Em làm gì để tìm nhanh?', options: ['Mở lần lượt từng tệp trong máy', 'Gõ phần tên nhớ được vào ô tìm kiếm', 'Tạo lại một tệp mới'], answer: 1 },
+    { t: 'Nên lưu mọi tệp chung một chỗ, không cần chia ra các thư mục.', ok: false }
+  ],
   /* Lớp 5, chủ đề 4 (Bài 5. Bản quyền nội dung thông tin) */
   '5-4': [
     { q: 'Bản quyền nội dung thông tin là quyền của ai?', options: ['Của người đọc', 'Của tác giả', 'Của bất kì ai tìm thấy trên mạng'], answer: 1 },
@@ -99,7 +107,12 @@ window.BOSS_EXTRA = {
     { t: 'Chép bài của bạn trong giờ kiểm tra là truy cập nội dung của người khác khi chưa được phép.', ok: true },
     { t: 'Lấy hình ảnh trên mạng để dùng thì không cần ghi nguồn.', ok: false },
     { t: 'Khi đang làm sản phẩm, tác giả cần giữ bí mật sản phẩm của mình.', ok: true },
-    { t: 'Truy cập nội dung của người khác khi chưa được phép, dù vô tình hay cố ý, đều là sai.', ok: true }
+    { t: 'Truy cập nội dung của người khác khi chưa được phép, dù vô tình hay cố ý, đều là sai.', ok: true },
+    { q: 'Em muốn dùng một bức ảnh của bạn Lan trong bài trình chiếu. Em nên làm gì?', options: ['Xin phép Lan và ghi rõ tên Lan dưới ảnh', 'Cứ dùng, không cần hỏi', 'Ghi tên mình dưới ảnh'], answer: 0 },
+    { q: 'Bạn Nam đọc lén nhật kí của em gái. Việc làm đó ra sao?', options: ['Sai, vì nhật kí là thông tin riêng tư', 'Đúng, vì là người trong nhà', 'Không sao, vì chỉ đọc chứ không kể'], answer: 0 },
+    { q: 'Ghi rõ nguồn khi dùng bài viết, hình ảnh của người khác là để làm gì?', options: ['Để bài dài hơn', 'Để tôn trọng tác giả và bản quyền', 'Để khoe với bạn bè'], answer: 1 },
+    { t: 'Bài viết do em tự viết ra thì em là tác giả của bài viết đó.', ok: true },
+    { t: 'Chép nguyên bài văn trên mạng rồi ghi tên mình là tác giả là việc làm đúng.', ok: false }
   ],
   /* Lớp 3, chủ đề 2 (Bài 6. Khám phá thông tin trên Internet) */
   '3-2': [
@@ -117,7 +130,10 @@ window.BOSS_EXTRA = {
     { t: 'Khi dùng Internet, em cần được thầy cô hoặc ba má cho phép và hướng dẫn.', ok: true },
     { t: 'Có những thông tin không có sẵn trong máy tính nhưng tìm thấy được trên Internet.', ok: true },
     { t: 'Trên Internet chỉ có tin tức, không có phim hoạt hình hay ca nhạc.', ok: false },
-    { t: 'Gặp trang có nội dung khó hiểu, em có thể nhờ người lớn giúp tìm trang phù hợp.', ok: true }
+    { t: 'Gặp trang có nội dung khó hiểu, em có thể nhờ người lớn giúp tìm trang phù hợp.', ok: true },
+    { q: 'Em muốn nghe một bài hát thiếu nhi trên Internet. Em nên làm gì trước?', options: ['Tự bấm vào mọi trang lạ', 'Xin phép ba má hoặc thầy cô', 'Tải ngay mọi thứ về máy'], answer: 1 },
+    { q: 'Thông tin trên Internet được cập nhật ra sao?', options: ['Không bao giờ thay đổi', 'Chỉ đổi mỗi năm một lần', 'Thường xuyên được cập nhật'], answer: 2 },
+    { t: 'Trên Internet, em có thể xem dự báo thời tiết của nhiều ngày tới.', ok: true }
   ],
   /* Lớp 3, chủ đề 3 (Bài 7. Sắp xếp để dễ tìm) */
   '3-3': [
@@ -174,6 +190,8 @@ window.BOSS_EXTRA = {
     { t: 'Có việc phải làm đúng thứ tự thì mới cho kết quả đúng.', ok: true },
     { t: 'Sau chữ "Nếu" là việc sẽ làm, sau chữ "thì" là điều kiện.', ok: false },
     { t: 'Máy tính có thể giúp em gõ chữ, chèn ảnh và trình chiếu bài cho cả lớp xem.', ok: true },
-    { t: 'Chỉ nên gọi số khẩn cấp khi có chuyện thật, không gọi để đùa giỡn.', ok: true }
+    { t: 'Chỉ nên gọi số khẩn cấp khi có chuyện thật, không gọi để đùa giỡn.', ok: true },
+    { q: 'Trong câu "Nếu làm bài xong sớm thì em đọc thêm truyện", việc sẽ làm là gì?', options: ['Làm bài xong sớm', 'Em đọc thêm truyện', 'Em đi ngủ'], answer: 1 },
+    { t: 'Máy tính có thể giúp em tìm thông tin trên Internet để làm bài.', ok: true }
   ]
 };

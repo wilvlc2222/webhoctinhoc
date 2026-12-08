@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/explorer.js?v=1114j"></script>
 <style>
   /* Bài 9 (lớp 3): practice in the pretend file manager */
@@ -255,9 +255,9 @@
     Core.quiz(document.getElementById('quiz-xem'), {
       lesson: L, id: 'xem',
       questions: [
-        { q: 'Thư mục nào nằm trong ổ đĩa <b>C:</b>?', options: ['Windows', 'Hoc tap', 'Am nhac'], answer: 0 },
-        { q: 'Ổ đĩa <b>D:</b> có mấy thư mục?', options: ['1 thư mục', '2 thư mục', '3 thư mục'], answer: 1 },
-        { q: 'Trong ổ đĩa <b>D:</b>, tệp <b>Thoi khoa bieu</b> nằm trong thư mục nào?', options: ['Am nhac', 'Hoc tap', 'Windows'], answer: 1 }
+        { boss: false, q: 'Thư mục nào nằm trong ổ đĩa <b>C:</b>?', options: ['Windows', 'Hoc tap', 'Am nhac'], answer: 0 },
+        { boss: false, q: 'Ổ đĩa <b>D:</b> có mấy thư mục?', options: ['1 thư mục', '2 thư mục', '3 thư mục'], answer: 1 },
+        { boss: false, q: 'Trong ổ đĩa <b>D:</b>, tệp <b>Thoi khoa bieu</b> nằm trong thư mục nào?', options: ['Am nhac', 'Hoc tap', 'Windows'], answer: 1 }
       ]
     });
 
@@ -270,9 +270,9 @@
     Core.quiz(document.getElementById('quiz-tim'), {
       lesson: L, id: 'timtep',
       questions: [
-        { q: 'Tệp <b>Mot con vit</b> nằm trong thư mục nào?', options: ['Hoc tap', 'Am nhac', 'Truyen tranh'], answer: 1 },
-        { q: 'Tệp <b>Ve con meo</b> nằm trong thư mục nào?', options: ['Toan (trong Hoc tap)', 'My thuat (trong Hoc tap)', 'Do-re-mon (trong Truyen tranh)'], answer: 1 },
-        { q: 'Thư mục <b>Truyen tranh</b> có tệp nào nằm ngay bên trong?', options: ['Anh bia', 'Bai van ta me', 'Tap 1'], answer: 0 }
+        { boss: false, q: 'Tệp <b>Mot con vit</b> nằm trong thư mục nào?', options: ['Hoc tap', 'Am nhac', 'Truyen tranh'], answer: 1 },
+        { boss: false, q: 'Tệp <b>Ve con meo</b> nằm trong thư mục nào?', options: ['Toan (trong Hoc tap)', 'My thuat (trong Hoc tap)', 'Do-re-mon (trong Truyen tranh)'], answer: 1 },
+        { boss: false, q: 'Thư mục <b>Truyen tranh</b> có tệp nào nằm ngay bên trong?', options: ['Anh bia', 'Bai van ta me', 'Tap 1'], answer: 0 }
       ]
     });
 

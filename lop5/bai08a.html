@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/telex.js?v=1114j"></script>
 <script src="../assets/js/paint.js?v=1114j"></script>
 <style>
@@ -250,7 +250,7 @@
     Core.quiz(document.getElementById('quiz-what'), {
       lesson: L, id: 'what',
       questions: [
-        { q: 'Tấm thiệp sinh nhật gồm những thông tin dạng nào?', options: ['Dạng chữ và dạng hình ảnh.', 'Dạng chữ và dạng âm thanh.', 'Dạng hình ảnh và dạng âm thanh.', 'Dạng chữ, hình ảnh và âm thanh.'], answer: 0 },
+        { boss: false, q: 'Tấm thiệp sinh nhật gồm những thông tin dạng nào?', options: ['Dạng chữ và dạng hình ảnh.', 'Dạng chữ và dạng âm thanh.', 'Dạng hình ảnh và dạng âm thanh.', 'Dạng chữ, hình ảnh và âm thanh.'], answer: 0 },
         { q: 'Phần mềm đồ hoạ cho phép em làm gì?', options: ['Xem ảnh và xem video.', 'Soạn thảo văn bản, tạo bài trình chiếu.', 'Vẽ hình, tô màu và chỉnh sửa hình.', 'Chơi trò chơi.'], answer: 2 }
       ]
     });
@@ -318,7 +318,7 @@
       text: 'a) Phần mềm đồ hoạ cung cấp các [công cụ] giúp em vẽ hình, [chỉnh sửa] hình... để có thể tạo các sản phẩm đồ hoạ.\nb) Phần mềm đồ hoạ có các công cụ [vẽ hình], [chọn], viết chữ, [tô màu]... giúp em vẽ hình hiệu quả, dễ dàng chỉnh sửa.'
     });
     Core.truefalse(document.getElementById('tf-1'), {
-      lesson: L, id: 'tf1',
+      lesson: L, id: 'tf1', boss: false,
       items: [{ t: 'Hộp công cụ', ok: true }, { t: 'Hộp màu', ok: true }, { t: 'Trang vẽ', ok: true }, { t: 'Bàn phím ảo để gõ chữ', ok: false }, { t: 'Hộp thư điện tử', ok: false }]
     });
     Core.match(document.getElementById('match-area'), {

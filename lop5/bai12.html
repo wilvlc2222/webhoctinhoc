@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/telex.js?v=1114j"></script>
 <script src="../assets/js/sprites.js?v=1115a"></script>
 <script src="../assets/js/scratch.js?v=1114j"></script>
@@ -189,7 +189,7 @@
       lesson: L, id: 'bt1',
       questions: [
         { q: 'Nhân vật cần làm lần lượt: di chuyển 5 bước, đổi động tác, đợi 2 giây, nếu chạm cạnh thì bật lại. Khối lệnh nào đúng?', options: [S([['move', 5], ['nextCostume'], ['bounce'], ['wait', 2]]), S([['nextCostume'], ['move', 5], ['wait', 2], ['bounce']]), S(A5)], answer: 2 },
-        { q: 'Khối lệnh nào lặp lại <b>5 lần</b> các hành động ở câu trên?', options: [S([['repeat', 5, A5]]), S([['forever', A5]]), S([['repeat', 10, A5]])], answer: 0 },
+        { boss: false, q: 'Khối lệnh nào lặp lại <b>5 lần</b> các hành động ở câu trên?', options: [S([['repeat', 5, A5]]), S([['forever', A5]]), S([['repeat', 10, A5]])], answer: 0 },
         { q: 'Khối lệnh nào làm nhân vật <b>lặp lại liên tục</b>: đi tới vị trí ngẫu nhiên, nếu chạm cạnh thì bật lại?', options: [S([['repeat', 10, [['gotoRandom'], ['bounce']]]]), S([['forever', [['gotoRandom'], ['bounce']]]]), S([['until', ['touching', 'edge'], [['gotoRandom'], ['bounce']]]])], answer: 1,
           explain: 'Lặp lại 10 là số lần biết trước; lặp cho đến khi là lặp có điều kiện; chỉ <b>liên tục</b> mới lặp mãi.' }
       ]

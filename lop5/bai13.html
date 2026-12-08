@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/telex.js?v=1114j"></script>
 <script src="../assets/js/sprites.js?v=1115a"></script>
 <script src="../assets/js/scratch.js?v=1114j"></script>
@@ -176,8 +176,8 @@
     Core.quiz(document.getElementById('quiz-cat'), {
       lesson: L, id: 'cat',
       questions: [
-        { q: '<b>Hoạt động 1.</b> Điều kiện để mèo đổi màu là gì?', options: ['Bấm phím trắng', 'Con trỏ chuột chạm vào mèo', 'Mèo chạm cạnh sân khấu'], answer: 1 },
-        { q: '<b>Hoạt động 2.</b> Khi con trỏ chuột <b>không còn</b> chạm vào mèo thì sao?', options: ['Mèo vẫn đổi màu liên tục', 'Mèo trở về màu vàng ban đầu', 'Mèo biến mất'], answer: 1 }
+        { boss: false, q: '<b>Hoạt động 1.</b> Điều kiện để mèo đổi màu là gì?', options: ['Bấm phím trắng', 'Con trỏ chuột chạm vào mèo', 'Mèo chạm cạnh sân khấu'], answer: 1 },
+        { boss: false, q: '<b>Hoạt động 2.</b> Khi con trỏ chuột <b>không còn</b> chạm vào mèo thì sao?', options: ['Mèo vẫn đổi màu liên tục', 'Mèo trở về màu vàng ban đầu', 'Mèo biến mất'], answer: 1 }
       ]
     });
     Core.fill(document.getElementById('fill-road'), {
@@ -227,9 +227,9 @@
     Core.quiz(document.getElementById('quiz-bt3'), {
       lesson: L, id: 'bt3',
       questions: [
-        { q: '<b>a)</b> Khi chạy, máy tính hiện nội dung gì đầu tiên?', options: ['3 + 5 = ?', 'HOAN HÔ!', 'Không hiện gì'], answer: 0 },
-        { q: '<b>b)</b> Người dùng cần làm gì?', options: ['Bấm một phím trên bàn phím', 'Vẽ một hình vuông', 'Nói vào micro'], answer: 0 },
-        { q: '<b>c)</b> Chương trình xử lí ra sao?', options: ['Nếu phím 8 được bấm thì nói "HOAN HÔ!"', 'Bấm phím nào cũng nói "HOAN HÔ!"', 'Nói "HOAN HÔ!" rồi mới hỏi 3 + 5'], answer: 0 }
+        { boss: false, q: '<b>a)</b> Khi chạy, máy tính hiện nội dung gì đầu tiên?', options: ['3 + 5 = ?', 'HOAN HÔ!', 'Không hiện gì'], answer: 0 },
+        { boss: false, q: '<b>b)</b> Người dùng cần làm gì?', options: ['Bấm một phím trên bàn phím', 'Vẽ một hình vuông', 'Nói vào micro'], answer: 0 },
+        { boss: false, q: '<b>c)</b> Chương trình xử lí ra sao?', options: ['Nếu phím 8 được bấm thì nói "HOAN HÔ!"', 'Bấm phím nào cũng nói "HOAN HÔ!"', 'Nói "HOAN HÔ!" rồi mới hỏi 3 + 5'], answer: 0 }
       ]
     });
 

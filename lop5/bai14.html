@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/telex.js?v=1114j"></script>
 <script src="../assets/js/sprites.js?v=1115a"></script>
 <script src="../assets/js/scratch.js?v=1114j"></script>
@@ -170,13 +170,13 @@
     document.getElementById('hi-prog').innerHTML = S(HI);
     Core.quiz(document.getElementById('quiz-why'), {
       lesson: L, id: 'why',
-      questions: [{ q: 'Vì sao mèo chào <b>đúng tên</b> em vừa gõ?', options: ['Vì tên em gõ vào được lưu trong biến <b>trả lời</b>, rồi mèo dùng biến đó để chào.', 'Vì máy tính đoán được tên em.', 'Vì mèo thuộc tên tất cả học sinh.'], answer: 0 }]
+      questions: [{ boss: false, q: 'Vì sao mèo chào <b>đúng tên</b> em vừa gõ?', options: ['Vì tên em gõ vào được lưu trong biến <b>trả lời</b>, rồi mèo dùng biến đó để chào.', 'Vì máy tính đoán được tên em.', 'Vì mèo thuộc tên tất cả học sinh.'], answer: 0 }]
     });
     Core.quiz(document.getElementById('quiz-seven'), {
       lesson: L, id: 'seven',
       questions: [
-        { q: 'Giá trị của biến <b>trả lời</b> bằng bao nhiêu?', options: ['0', '7', 'Chưa có giá trị'], answer: 1 },
-        { q: 'Người dùng đã nhập gì từ bàn phím?', options: ['Số 7', 'Chữ "trả lời"', 'Không nhập gì'], answer: 0 }
+        { boss: false, q: 'Giá trị của biến <b>trả lời</b> bằng bao nhiêu?', options: ['0', '7', 'Chưa có giá trị'], answer: 1 },
+        { boss: false, q: 'Người dùng đã nhập gì từ bàn phím?', options: ['Số 7', 'Chữ "trả lời"', 'Không nhập gì'], answer: 0 }
       ]
     });
     Core.match(document.getElementById('match-var'), {

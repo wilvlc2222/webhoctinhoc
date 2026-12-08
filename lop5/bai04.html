@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/explorer.js?v=1114j"></script>
 <style>
   .trees { display: flex; gap: 10px; }
@@ -316,9 +316,9 @@
     Core.quiz(document.getElementById('quiz-tree'), {
       lesson: L, id: 'tree',
       questions: [
-        { q: 'Cây thư mục nào có cấu trúc <b>hợp lí hơn</b>?', options: ['Cây thư mục 1', 'Cây thư mục 2'], answer: 1,
+        { boss: false, q: 'Cây thư mục nào có cấu trúc <b>hợp lí hơn</b>?', options: ['Cây thư mục 1', 'Cây thư mục 2'], answer: 1,
           explain: 'Ở cây 2, ảnh của bạn nào nằm trong thư mục mang tên bạn đó, nhìn là biết ngay.' },
-        { q: 'Ở <b>Cây thư mục 1</b>, có điều gì <b>chưa hợp lí</b>?', options: ['Thư mục An lại nằm trong thư mục Khoa.', 'Ảnh Tuyet-roi.jpg của Minh lại nằm ngoài thư mục Minh.', 'Cả hai điều trên.'], answer: 2,
+        { boss: false, q: 'Ở <b>Cây thư mục 1</b>, có điều gì <b>chưa hợp lí</b>?', options: ['Thư mục An lại nằm trong thư mục Khoa.', 'Ảnh Tuyet-roi.jpg của Minh lại nằm ngoài thư mục Minh.', 'Cả hai điều trên.'], answer: 2,
           explain: 'Xếp lẫn lộn như vậy thì khi cần sẽ khó tìm.' }
       ]
     });
@@ -390,7 +390,7 @@
       questions: [
         { q: 'Em đang mở thư mục <b>Tep-Hinh-Anh</b>, gõ <b>Thamquan</b> vào ô tìm kiếm rồi nhấn Enter. Máy tìm ở đâu?',
           options: ['Trong ổ đĩa D:', 'Trong thư mục Bai-tap-nhom', 'Trong cả máy tính', 'Trong thư mục Tep-Hinh-Anh'], answer: 3 },
-        { q: 'Muốn tìm <b>ảnh chụp ngày khai giảng</b>, em mở thư mục nào?',
+        { boss: false, q: 'Muốn tìm <b>ảnh chụp ngày khai giảng</b>, em mở thư mục nào?',
           options: ['D:\\Bai-tap-nhom\\Tep-Trinh-Chieu', 'C:\\Bai-tap-nhom\\Tep-Trinh-Chieu', 'C:\\Bai-tap-nhom\\Tep-Hinh-Anh\\Anh-Khai-Giang', 'D:\\Bai-tap-nhom\\Tep-Hinh-Anh\\Anh-Khai-Giang'], answer: 3 }
       ]
     });

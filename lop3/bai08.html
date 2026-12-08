@@ -16,8 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="../assets/js/errbox.js?v=1114j"></script>
 <script src="../assets/js/icons.js?v=1114j"></script>
-<script src="../assets/js/core.js?v=1206a"></script>
-<script src="../assets/js/widgets.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1208b"></script>
+<script src="../assets/js/widgets.js?v=1208b"></script>
 <script src="../assets/js/explorer.js?v=1114j"></script>
 <style>
   /* Bài 8 (lớp 3): tree charts (root -> branches -> leaves), drawn with nested lists */
@@ -383,10 +383,10 @@
     Core.quiz(document.getElementById('quiz-hinh50'), {
       lesson: L, id: 'hinh50',
       questions: [
-        { q: 'Ổ đĩa trong hình tên là gì?', options: ['Ổ đĩa C', 'Ổ đĩa D', 'Truyen tranh'], answer: 1 },
-        { q: 'Thư mục <b>Truyen tranh</b> chứa những thư mục con nào?', options: ['Toan, Tieng viet', 'Do-re-mon, Co-nan, Trang Quynh', 'Hoc tap, Truyen tranh'], answer: 1 },
-        { q: 'Thư mục <b>Truyen tranh</b> chứa tệp nào?', options: ['Anh.jpg', 'Co-nan', 'Hoc tap'], answer: 0 },
-        { q: 'Thư mục <b>Co-nan</b> nằm trong thư mục nào?', options: ['Hoc tap', 'Truyen tranh', 'Do-re-mon'], answer: 1 }
+        { boss: false, q: 'Ổ đĩa trong hình tên là gì?', options: ['Ổ đĩa C', 'Ổ đĩa D', 'Truyen tranh'], answer: 1 },
+        { boss: false, q: 'Thư mục <b>Truyen tranh</b> chứa những thư mục con nào?', options: ['Toan, Tieng viet', 'Do-re-mon, Co-nan, Trang Quynh', 'Hoc tap, Truyen tranh'], answer: 1 },
+        { boss: false, q: 'Thư mục <b>Truyen tranh</b> chứa tệp nào?', options: ['Anh.jpg', 'Co-nan', 'Hoc tap'], answer: 0 },
+        { boss: false, q: 'Thư mục <b>Co-nan</b> nằm trong thư mục nào?', options: ['Hoc tap', 'Truyen tranh', 'Do-re-mon'], answer: 1 }
       ]
     });
 
@@ -404,8 +404,8 @@
     Core.quiz(document.getElementById('quiz-khongcay'), {
       lesson: L, id: 'khongcay',
       questions: [
-        { q: 'Sơ đồ nào <b>không phải</b> là sơ đồ hình cây?', options: ['Sơ đồ A', 'Sơ đồ B', 'Sơ đồ C'], answer: 1 },
-        { q: 'Vì sao sơ đồ đó không phải là sơ đồ hình cây?', options: ['Vì nó có quá nhiều chấm tròn.', 'Vì nó không có gốc và không chia thành các nhánh.', 'Vì nó nằm ngang.'], answer: 1 }
+        { boss: false, q: 'Sơ đồ nào <b>không phải</b> là sơ đồ hình cây?', options: ['Sơ đồ A', 'Sơ đồ B', 'Sơ đồ C'], answer: 1 },
+        { boss: false, q: 'Vì sao sơ đồ đó không phải là sơ đồ hình cây?', options: ['Vì nó có quá nhiều chấm tròn.', 'Vì nó không có gốc và không chia thành các nhánh.', 'Vì nó nằm ngang.'], answer: 1 }
       ]
     });
 
