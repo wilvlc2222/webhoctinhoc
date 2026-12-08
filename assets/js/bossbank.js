@@ -136,5 +136,44 @@ window.BOSS_EXTRA = {
     { t: 'Khi đồ vật đã được sắp xếp, muốn tìm một đồ vật em chỉ cần tìm trong nhóm tương ứng.', ok: true },
     { t: 'Nhóm càng nhiều đồ vật thì tìm càng nhanh.', ok: false },
     { t: 'Các số từ 1 đến 20 có thể xếp thành nhóm số chẵn và nhóm số lẻ.', ok: true }
+  ],
+  /* Lớp 3, chủ đề 4 (Bài 10. Bảo vệ thông tin khi dùng máy tính) */
+  '3-4': [
+    { q: 'Thông tin nào là thông tin cá nhân của em?', options: ['Họ tên và địa chỉ nhà em', 'Tên một bài hát thiếu nhi', 'Tên một con sông'], answer: 0 },
+    { q: 'Ngoài Internet, em còn có thể chép thông tin sang máy tính khác bằng gì?', options: ['Bằng USB hoặc thẻ nhớ', 'Bằng bút chì', 'Bằng cục tẩy'], answer: 0 },
+    { q: 'Người lạ trên mạng hỏi địa chỉ nhà em. Em làm gì?', options: ['Trả lời ngay cho vui.', 'Không trả lời và kể cho ba má biết.', 'Gửi luôn cả số điện thoại của ba.'], answer: 1 },
+    { q: 'Vì sao nên đặt mật khẩu cho máy tính?', options: ['Để máy chạy nhanh hơn.', 'Để người khác không tự ý xem thông tin trong máy.', 'Để màn hình sáng hơn.'], answer: 1 },
+    { q: 'Mật khẩu của em nên cho ai biết?', options: ['Cho tất cả các bạn trong lớp.', 'Cho người lạ hỏi trên mạng.', 'Giữ kín, chỉ ba má biết khi cần.'], answer: 2 },
+    { q: 'Người lạ gửi cho em một tệp trên mạng. Em nên làm gì?', options: ['Mở tệp ra xem ngay.', 'Không mở, báo cho người lớn biết.', 'Gửi tệp đó cho các bạn.'], answer: 1 },
+    { q: 'Kẻ xấu có thông tin cá nhân của em thì có thể làm gì?', options: ['Mạo danh em để lừa bạn bè, người thân.', 'Giúp em học giỏi hơn.', 'Không làm được gì cả.'], answer: 0 },
+    { q: 'Thông tin nào em có thể chia sẻ với các bạn?', options: ['Số điện thoại của ba', 'Nơi làm việc của má', 'Bài thơ em thích nhất'], answer: 2 },
+    { q: 'Máy tính lưu được những dạng thông tin nào?', options: ['Chỉ có chữ', 'Chữ, hình ảnh và âm thanh', 'Chỉ có hình ảnh'], answer: 1 },
+    { t: 'Máy tính chỉ trao đổi thông tin được khi có Internet.', ok: false },
+    { t: 'USB là thiết bị dùng để lưu trữ và trao đổi thông tin.', ok: true },
+    { t: 'Em không nên trò chuyện hay gửi thông tin cá nhân cho người lạ trên mạng.', ok: true },
+    { t: 'Ảnh gia đình em có thể được lưu trong máy tính.', ok: true }
+  ],
+  /* Lớp 3, chủ đề 5 (Bài 11–13. Trình chiếu, thế giới tự nhiên, chuột) */
+  '3-5': [
+    { q: 'Muốn thêm một trang chiếu mới, em chọn lệnh nào?', options: ['New Slide', 'Save', 'Delete'], answer: 0 },
+    { q: 'Muốn chèn ảnh vào trang chiếu, em chọn thẻ nào trên dải lệnh?', options: ['Thẻ Home', 'Thẻ Insert', 'Thẻ File'], answer: 1 },
+    { q: 'Muốn lưu bài trình chiếu, em chọn lệnh nào?', options: ['File › Save', 'Insert › Picture', 'Home › New Slide'], answer: 0 },
+    { t: 'Nháy nút phải chuột thường mở ra một bảng chọn các lệnh.', ok: true }
+  ],
+  /* Lớp 3, chủ đề 6 (Bài 14–16. Giải quyết vấn đề với sự trợ giúp của máy tính) */
+  '3-6': [
+    { q: 'Buổi sáng, việc nào em làm trước tiên?', options: ['Thức dậy', 'Ăn sáng', 'Mang giày dép đi học'], answer: 0 },
+    { q: 'Vì sao nên chia một việc lớn thành các việc nhỏ?', options: ['Để dễ làm hơn, biết việc nào làm trước, việc nào làm sau.', 'Để khỏi phải làm.', 'Để làm lâu hơn.'], answer: 0 },
+    { q: 'Trong câu "Nếu trời mưa thì em mang áo mưa", điều kiện là gì?', options: ['Em mang áo mưa', 'Trời mưa', 'Đi học'], answer: 1 },
+    { q: 'Nếu đèn giao thông màu đỏ thì em làm gì?', options: ['Dừng lại', 'Chạy thật nhanh qua đường', 'Đi tiếp như thường'], answer: 0 },
+    { q: 'Thấy nhà bị cháy, em gọi số nào?', options: ['113', '114', '115'], answer: 1 },
+    { q: 'Có người bị bệnh nặng cần xe cứu thương, em gọi số nào?', options: ['111', '114', '115'], answer: 2 },
+    { q: 'Khi làm bài trình chiếu, việc nào làm trên máy tính?', options: ['Cả nhóm bàn ý tưởng', 'Gõ chữ và chèn ảnh vào trang chiếu', 'Đo chỗ trồng hoa'], answer: 1 },
+    { q: 'Làm bài trình chiếu, việc nhỏ nào làm đầu tiên?', options: ['Lên ý tưởng', 'Lưu tệp', 'Trình chiếu cho cả lớp xem'], answer: 0 },
+    { q: 'Vẽ ngôi nhà, em vẽ gì trước?', options: ['Cánh cửa ra vào', 'Khung nhà và mái nhà', 'Hai cửa sổ'], answer: 1 },
+    { t: 'Có việc phải làm đúng thứ tự thì mới cho kết quả đúng.', ok: true },
+    { t: 'Sau chữ "Nếu" là việc sẽ làm, sau chữ "thì" là điều kiện.', ok: false },
+    { t: 'Máy tính có thể giúp em gõ chữ, chèn ảnh và trình chiếu bài cho cả lớp xem.', ok: true },
+    { t: 'Chỉ nên gọi số khẩn cấp khi có chuyện thật, không gọi để đùa giỡn.', ok: true }
   ]
 };
