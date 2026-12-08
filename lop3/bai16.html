@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 16. Công việc của em và sự trợ giúp của máy tính – Tin học 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css?v=1207a">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f6fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin học vui">
+<script src="../assets/js/errbox.js?v=1114j"></script>
+<script src="../assets/js/icons.js?v=1114j"></script>
+<script src="../assets/js/core.js?v=1206a"></script>
+<script src="../assets/js/widgets.js?v=1207a"></script>
+<script src="../assets/js/art.js?v=1114j"></script>
+<script src="../assets/js/telex.js?v=1114j"></script>
+<script src="../assets/js/slides.js?v=1114j"></script>
+<script src="../assets/js/blocklab.js?v=1207a"></script>
+<style>
+  /* Bài 16 (lớp 3): split a big job into small jobs, do some of them on the computer */
+  .tips { margin: 6px 0; padding-left: 22px; }
+  .tips li { margin: 3px 0; }
+  .story { border: 2px solid var(--line); border-radius: 10px; background: #fff; padding: 8px 12px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<header class="topbar lesson-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Về trang chính"><span class="ico" id="brand-ico"></span></a>
+    <div class="lesson-title">
+      <div class="lesson-kicker">Lớp 3 · Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính</div>
+      <h1>Bài 16. Công việc của em và sự trợ giúp của máy tính</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="stars" data-stars-for="l3-b16" data-stars-total="7"></span>
+      <span class="who">Bạn: <b data-current-name>Khách</b></span>
+      <button class="btn btn-small" id="eink-toggle" aria-pressed="false">Màn hình mực</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 1. KHỞI ĐỘNG -->
+  <section class="step" data-title="Khởi động">
+    <div class="step-head"><span class="phase phase-start">Khởi động</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="card goals">
+          <b>Học xong bài này, em sẽ:</b>
+          <ul>
+            <li>Biết chia một việc lớn thành <b>các việc nhỏ</b>.</li>
+            <li>Biết việc nào có thể nhờ <b>máy tính</b> giúp.</li>
+            <li>Tự làm một bài trình chiếu theo kế hoạch.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col">
+        <details class="reveal"><summary>Em đã từng làm việc gì với sự giúp đỡ của máy tính?</summary>
+          <div>Ví dụ: gõ một bài văn ngắn, làm bài trình chiếu giới thiệu trường em, vẽ tranh tặng má.</div></details>
+        <p>Hôm nay em sẽ cùng nhóm bạn Minh, An, Khoa làm một sản phẩm thật, có máy tính giúp sức.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CÔNG VIỆC CỦA EM -->
+  <section class="step" data-title="Công việc của em">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Công việc của nhóm bạn Minh</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div class="story">Trường gửi <b>thông báo</b>: mỗi lớp trồng một bồn hoa trước cửa lớp. Lớp 3A đã có <b>kế hoạch</b>. Cô giao cho Minh, An và Khoa làm một <b>bài trình chiếu</b> để thuyết minh kế hoạch trồng hoa trước cả lớp.</div>
+      </div>
+      <div class="col"><div id="quiz-sanpham"></div></div>
+    </div>
+  </section>
+
+  <!-- 3. CHIA VIỆC LỚN -->
+  <section class="step" data-title="Chia việc lớn">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Chia việc lớn thành các việc nhỏ</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Làm bài trình chiếu là một việc lớn. Nhóm Minh chia ra bốn việc nhỏ. Em xếp các việc nhỏ theo đúng thứ tự.</p>
+        <div id="order-cacviec"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MÁY TÍNH GIÚP GÌ -->
+  <section class="step" data-title="Máy tính giúp gì">
+    <div class="step-head"><span class="phase phase-explore">Khám phá</span><h2>Việc nào cần máy tính giúp?</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Có việc nhóm Minh tự làm, có việc phải làm trên máy tính. Em chọn những việc <b>làm trên máy tính</b>.</p>
+        <div id="pick-maytinh"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. THỰC HÀNH: TRỒNG HOA -->
+  <section class="step" data-title="Trồng hoa">
+    <div class="step-head"><span class="phase phase-practice">Thực hành</span><h2>Bài trình chiếu "Trồng hoa trước cửa lớp"</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div id="tasks-tronghoa"></div>
+        <details class="reveal"><summary>Cách làm</summary>
+          <div class="note">Thêm trang: <b>Home › New Slide</b>, chọn bố cục. Mỗi ý gõ một dòng, hết ý nhấn <b>Enter</b>. Chèn ảnh: <b>Insert › Picture</b>. Trình chiếu: bấm nút <b>Trình chiếu</b>, chạm vào trang để sang trang tiếp. Lưu: <b>File › Save</b>.</div></details>
+      </div>
+      <div class="col"><div id="ss-tronghoa"></div></div>
+    </div>
+  </section>
+
+  <!-- 6. LUYỆN TẬP: CHUẨN BỊ -->
+  <section class="step" data-title="Chuẩn bị">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Chuẩn bị bài "Cảnh đẹp quê hương em"</h2></div>
+    <div class="cols">
+      <div class="col">
+        <p class="mt0">Em sẽ làm bài trình chiếu giới thiệu cảnh đẹp quê hương. Mỗi việc nhỏ, em làm gì? Em ghép cho đúng.</p>
+        <div id="match-viecnho"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LUYỆN TẬP: QUÊ HƯƠNG -->
+  <section class="step" data-title="Quê hương em">
+    <div class="step-head"><span class="phase phase-practice">Luyện tập</span><h2>Bài trình chiếu "Cảnh đẹp quê hương em"</h2></div>
+    <div class="cols">
+      <div class="col-side">
+        <div id="tasks-quehuong"></div>
+        <details class="reveal"><summary>Gợi ý nội dung</summary>
+          <div class="note">Trang 1: tên bài và tên em. Các trang sau: ảnh cảnh đẹp (cây cầu, ngôi chùa, chợ, biển…) kèm một câu chú thích.</div></details>
+      </div>
+      <div class="col"><div id="ss-quehuong"></div></div>
+    </div>
+  </section>
+
+  <!-- 8. VẬN DỤNG: EM LÀM RÔ-BỐT -->
+  <section class="step" data-title="Em làm rô-bốt">
+    <div class="step-head" id="lab-head"><span class="phase phase-apply">Vận dụng</span><h2>Trò chơi "Em làm rô-bốt"</h2></div>
+    <p class="mt0">Rô-bốt chỉ làm theo lệnh <b>tiến 1 ô</b>, <b>quay trái</b>, <b>quay phải</b>. Em chỉ dẫn Bíp nhặt hết đồ vật.</p>
+    <div id="lab"></div>
+  </section>
+
+  <!-- 9. TỔNG KẾT -->
+  <section class="step" data-title="Tổng kết">
+    <div class="step-head"><span class="phase phase-apply">Vận dụng</span><h2>Em nhớ gì sau bài học?</h2></div>
+    <div class="cols">
+      <div class="col">
+        <div class="remember"><b>Ghi nhớ</b>
+          <ul class="tips">
+            <li>Việc lớn nên chia thành <b>các việc nhỏ</b>, làm lần lượt từng việc.</li>
+            <li>Có việc em tự làm, có việc <b>máy tính giúp</b> em làm nhanh và đẹp hơn: gõ chữ, chèn ảnh, trình chiếu, lưu tệp.</li>
+          </ul>
+        </div>
+        <details class="reveal"><summary>Ở lớp, em chơi "Em làm rô-bốt" như thế nào?</summary>
+          <div>Kẻ lưới 5 × 5 ô trên sàn, đặt đồ vật ở vài ô. Một bạn làm rô-bốt, hai bạn kia thay phiên ra lệnh để rô-bốt nhặt đồ trong 2 phút. Bạn nào nhặt được ít hơn sẽ làm rô-bốt ở lượt sau.</div></details>
+      </div>
+      <div class="col-side">
+        <div class="card done-mini"><b>Học xong Bài 16!</b><span class="stars" data-stars-for="l3-b16" data-stars-total="7"></span><a class="btn btn-primary btn-small" href="../index.html"><span class="ico" data-icon="home"></span>Trang chính</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="step-nav" id="step-nav" aria-label="Chuyển phần"></nav>
+
+<script>
+(function () {
+  var L = 'l3-b16';
+  var MY = 'D:/Lop 3A/Bao Ngoc';
+  var FOLDERS = [MY, 'D:/Lop 3A', 'D:'];
+  function fillIcons() {
+    var els = document.querySelectorAll('[data-icon]');
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = Icons[els[i].getAttribute('data-icon')] || '';
+    document.getElementById('brand-ico').innerHTML = Icons.robot;
+  }
+  function savedIn(app, name) { var s = app.saved(); return s && s.folder === MY && Core.plain(s.name) === Core.plain(name); }
+  function hasPicWithText(a) { for (var i = 0; i < a.count(); i++) if (a.slide(i).pic && a.anyText(i)) return true; return false; }
+  function hasList(a) {
+    for (var i = 0; i < a.count(); i++) {
+      var lines = a.text(i, 'body').split('\n').filter(function (t) { return t.replace(/\s+/g, ''); });
+      if (a.text(i, 'title') && lines.length >= 2) return true;
+    }
+    return false;
+  }
+  var apps = {};
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fillIcons();
+
+    Core.quiz(document.getElementById('quiz-sanpham'), {
+      lesson: L, id: 'sanpham',
+      questions: [
+        { q: 'Nhóm Minh, An, Khoa cần làm sản phẩm gì?',
+          options: ['Một bức tranh vẽ bồn hoa', 'Một bài trình chiếu thuyết minh kế hoạch trồng hoa', 'Một bài hát về các loài hoa'], answer: 1 },
+        { q: 'Các bạn dựa vào đâu để làm sản phẩm?',
+          options: ['Thông báo của trường và kế hoạch của lớp', 'Một bộ phim hoạt hình', 'Lời kể của bạn ở lớp khác'], answer: 0 },
+        { q: 'Vì sao nên chia việc lớn thành các việc nhỏ?',
+          options: ['Để khỏi phải làm', 'Để dễ làm hơn, biết việc nào làm trước, việc nào làm sau', 'Để làm lâu hơn'], answer: 1 }
+      ]
+    });
+
+    Core.order(document.getElementById('order-cacviec'), {
+      lesson: L, id: 'cacviec',
+      items: ['Lên ý tưởng: cả nhóm bàn trồng hoa gì, trồng ở đâu', 'Chuẩn bị nội dung: viết các ý, chọn ảnh hoa', 'Tạo bài trình chiếu trên máy tính', 'Hoàn thành sản phẩm: trình chiếu thử, sửa lỗi, lưu tệp'],
+      doneText: 'Đúng rồi! Có ý tưởng và nội dung trước, rồi mới làm trên máy tính.'
+    });
+
+    Core.pick(document.getElementById('pick-maytinh'), {
+      lesson: L, id: 'maytinh',
+      items: [
+        { label: 'Gõ chữ vào các trang chiếu', ok: true },
+        { label: 'Chèn ảnh bông hoa vào trang chiếu', ok: true },
+        { label: 'Trình chiếu cho cả lớp xem', ok: true },
+        { label: 'Lưu tệp bài trình chiếu', ok: true },
+        { label: 'Cả nhóm ngồi bàn ý tưởng với nhau', ok: false },
+        { label: 'Đọc thông báo trên bảng tin của trường', ok: false },
+        { label: 'Đo chỗ trồng hoa trước cửa lớp', ok: false }
+      ],
+      doneText: 'Giỏi quá! Tạo bài trình chiếu và hoàn thành sản phẩm là hai việc nhỏ làm trên máy tính.'
+    });
+
+    apps.tronghoa = Slides(document.getElementById('ss-tronghoa'), {
+      ime: true, folders: FOLDERS, fileName: 'Trong hoa', ribbon: ['file', 'home', 'insert'],
+      tasksHost: document.getElementById('tasks-tronghoa'), lesson: L, id: 'tronghoa',
+      tasks: [
+        { text: '<b>Trang 1:</b> gõ tiêu đề "Trồng hoa trước cửa lớp" và tên nhóm.', ok: function (a) { return a.text(0, 'title') && a.text(0, 'sub'); } },
+        { text: 'Trang <b>Tiêu đề và nội dung</b>: "Vì sao trồng hoa" và ít nhất <b>2 ý</b>, mỗi ý một dòng.', ok: hasList },
+        { text: 'Thêm trang có ảnh <b>bông hoa</b> và gõ chú thích.', ok: function (a) { for (var i = 0; i < a.count(); i++) if (a.slide(i).pic === 'flower' && a.anyText(i)) return true; return false; } },
+        { text: 'Bấm <b>Trình chiếu</b> và xem hết các trang.', ok: function (a, what) { return what === 'show' && a.count() > 2; } },
+        { text: 'Lưu tệp tên <b>Trong hoa</b> vào thư mục của em (<b>Bao Ngoc</b>).', ok: function (a) { return savedIn(a, 'Trong hoa'); } }
+      ],
+      doneText: 'Tuyệt vời! Bài trình chiếu trồng hoa đã sẵn sàng.'
+    });
+
+    Core.match(document.getElementById('match-viecnho'), {
+      lesson: L, id: 'viecnho', leftTitle: 'Việc nhỏ', rightTitle: 'Em làm',
+      pairs: [
+        ['Lên ý tưởng', 'Chọn cảnh đẹp muốn giới thiệu'],
+        ['Chuẩn bị nội dung', 'Chọn ảnh, viết một câu cho mỗi trang'],
+        ['Tạo bài trình chiếu', 'Gõ chữ, chèn ảnh trên máy tính'],
+        ['Hoàn thành sản phẩm', 'Trình chiếu thử, sửa lỗi rồi lưu tệp']
+      ]
+    });
+
+    apps.quehuong = Slides(document.getElementById('ss-quehuong'), {
+      ime: true, folders: FOLDERS, fileName: 'Que huong em', ribbon: ['file', 'home', 'insert'],
+      tasksHost: document.getElementById('tasks-quehuong'), lesson: L, id: 'quehuong',
+      tasks: [
+        { text: '<b>Trang 1:</b> gõ tiêu đề "Cảnh đẹp quê hương em" và tên em.', ok: function (a) { return a.text(0, 'title') && a.text(0, 'sub'); } },
+        { text: 'Có ít nhất <b>3 trang chiếu</b>.', ok: function (a) { return a.count() >= 3; } },
+        { text: 'Có ảnh một cảnh đẹp, kèm chú thích.', ok: hasPicWithText },
+        { text: 'Lưu tệp tên <b>Que huong em</b> vào thư mục của em (<b>Bao Ngoc</b>).', ok: function (a) { return savedIn(a, 'Que huong em'); } }
+      ],
+      doneText: 'Hay quá! Em đã tự làm bài trình chiếu giới thiệu quê hương mình.'
+    });
+
+    var lab = BlockLab(document.getElementById('lab'), {
+      lesson: L, tabsHost: document.getElementById('lab-head'), blocks: ['fwd', 'left', 'right'],
+      levels: [
+        { id: 'lamrobot', title: 'Nhặt đồ vật', cols: 5, rows: 5, start: [2, 2, 0], stars: [[2, 0], [4, 2], [1, 4]],
+          text: 'Mỗi ngôi sao là một <b>đồ vật</b>. Bíp đứng ở giữa lưới, đang nhìn lên trên. Em xếp lệnh để Bíp nhặt hết <b>3 đồ vật</b>.' }
+      ]
+    });
+
+    window.__solve = function () {
+      var a = apps.tronghoa;
+      a.set(0, 'title', { text: 'Trồng hoa trước cửa lớp' }); a.set(0, 'sub', { text: 'Nhóm Minh, An, Khoa – Lớp 3A' });
+      a.add('content'); a.set(1, 'title', { text: 'Vì sao trồng hoa' }); a.set(1, 'body', { text: 'Lớp học đẹp hơn\nEm biết chăm sóc cây' });
+      a.add('picture'); a.pic(2, 'flower'); a.set(2, 'caption', { text: 'Bồn hoa mười giờ' });
+      a.show();
+      var b = apps.quehuong;
+      b.set(0, 'title', { text: 'Cảnh đẹp quê hương em' }); b.set(0, 'sub', { text: 'Bảo Ngọc – Lớp 3A' });
+      b.add('picture'); b.pic(1, 'bridge'); b.set(1, 'caption', { text: 'Cây cầu bắc qua sông' });
+      b.add('picture'); b.pic(2, 'market'); b.set(2, 'caption', { text: 'Chợ quê buổi sáng' });
+      b.save('Que huong em', MY);
+      var F = ['fwd'], RT = ['right'];
+      return new Promise(function (done) {
+        setTimeout(function () {
+          for (var k = 0; k < 4; k++) { var sb = document.querySelector('.ss-showbox'); if (sb) sb.click(); }
+          a.save('Trong hoa', MY);
+          done();
+        }, 50);
+      }).then(function () { return lab.play(0, [F, F, RT, F, F, RT, F, F, F, F, RT, F, F, F]); });
+    };
+  });
+})();
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ window.LESSON_GRADES = {
       { n: 11, t: 'Bài trình chiếu của em', id: 'l3-b11', stars: 6 }, { n: 12, t: 'Tìm hiểu về thế giới tự nhiên', id: 'l3-b12', stars: 7 }, { n: 13, t: 'Luyện tập sử dụng chuột', id: 'l3-b13', stars: 6 } ] },
     { topic: 'Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính', lessons: [
       { n: 14, t: 'Em thực hiện công việc như thế nào?', id: 'l3-b14', stars: 7 }, { n: 15, t: 'Công việc được thực hiện theo điều kiện', id: 'l3-b15', stars: 7 },
-      { n: 16, t: 'Công việc của em và sự trợ giúp của máy tính' } ] }
+      { n: 16, t: 'Công việc của em và sự trợ giúp của máy tính', id: 'l3-b16', stars: 7 } ] }
   ],
   '4': [
     { topic: 'Chủ đề 1. Máy tính và em', lessons: [
