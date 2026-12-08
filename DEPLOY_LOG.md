@@ -404,7 +404,7 @@
 - Kiểm tra trên máy: `tools/fit.html?pages=all&solve=1` → ALL OK (51 trang, đủ sao); `tools/boss.html` → ALL OK (12 chủ đề, 20+ câu).
 - Gộp vào `main` (fast-forward) và master push ngày 2026-12-08 (`640a706`); GitHub Pages dựng xong 02:00 UTC. Bản live: index nạp `lessons.js?v=1208a` (16 bài lớp 3 có `id`), 16 trang `lop3/bai01..16.html` trả 200, `widgets.js` / `blocklab.js` `?v=1207a` bản mới, `thuthach.html` nạp `bossbank.js?v=1208a` có chủ đề 3-6; trang chủ Lớp 3 hiện đủ 16 bài, không còn "Sắp có", không lỗi.
 
-## 2026-12-08 – Hoàn tất: dọn câu Solo BOSS lớp 3 và 5, trang hướng dẫn (chờ master push)
+## 2026-12-08 – Hoàn tất: dọn câu Solo BOSS lớp 3 và 5, trang hướng dẫn (đã lên mạng 2026-12-08)
 
 - Cờ mới `boss: false` (trên câu hoặc cả khối) để Solo BOSS bỏ câu chỉ hiểu được khi nhìn trang bài: `core.js`, `widgets.js`
   đưa cờ khối vào `Core.quizBank`; `thuthach.html` và `tools/boss.html` bỏ qua. `tools/boss.html?kept=1` in câu được giữ.
@@ -415,3 +415,5 @@
 - `core.js`, `widgets.js`, `bossbank.js` → `?v=1208b` ở mọi trang.
 - Kiểm tra trên máy: `tools/boss.html` ALL OK lớp 4–5 và `?g=3` ALL OK (mọi chủ đề 20+ câu); `bossplay.js` lớp 3 và 5:
   12 chủ đề đều thắng 2 lần, không lỗi, không tràn 720px; `tools/fit.html?pages=all&solve=1` ALL OK (51 trang).
+- Gộp vào `main` (fast-forward) và master push ngày 2026-12-08 (`bf62f8c`). Bản live: `huongdan.html` có dòng chọn lớp,
+  `thuthach.html` bỏ câu `boss: false`, `bossbank.js?v=1208b` có `'5-3'`, `core.js`/`widgets.js?v=1208b` đúng bản mới.
