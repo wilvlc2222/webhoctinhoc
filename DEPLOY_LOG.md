@@ -428,3 +428,4 @@
 - Link "về trang chủ" ở mọi trang bài (`lop3/`, `lop4/`, `lop5/`), `thuthach.html`, `game.js`, `core.js` giờ trỏ về `lop.html`; `huongdan.html`, `giaovien.html` và logo của `lop.html` trỏ về `index.html`.
 - Mọi trang: `core.js?v=1208b` → `?v=1208c`, `main.css?v=1207a` → `?v=1208c`, `lessons.js?v=1208a` → `?v=1208c`.
 - Kiểm tra trên máy tính: `tools/fit.html?pages=all&solve=1` → `ALL OK (51 pages)`; trang chọn lớp vừa khung 1280×720; `lop.html?g=3/4/5` hiện đúng lớp (16/17/18 thẻ bài), không lỗi; `?g=9` quay về trang chọn lớp. Bản Lớp 3–5 trên nhánh cũ đã thử ở 375×812, 800×1280 và màn hình mực (CSS giữ nguyên).
+- Gộp vào `main` (fast-forward) và push ngày 2026-12-08 (`9133a73`). Bản live: `index.html` là trang chọn lớp, `lop.html` trả 200, `lessons.js?v=1208c` có `GRADE_INFO`.
