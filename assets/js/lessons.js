@@ -1,7 +1,7 @@
 /* The one list of lessons: grade → topics → lessons. Everything else reads it from here:
-   the home page (index.html draws its grid and map from it) and game.js (Core.LESSONS, Core.topicLessons,
+   the home page (lop.html draws its grid and map from it) and game.js (Core.LESSONS, Core.topicLessons,
    Core.TOPIC_NAMES, used by the lesson pages, the boss challenge and the teacher page).
-   index.html loads this file with a script tag before core.js; on other pages core.js loads it before game.js.
+   lop.html and index.html load this file with a script tag before core.js; on other pages core.js loads it before game.js.
    n = number shown to the learner, t = title, id = key of the lesson's stars,
    stars = number of activities that give a star (must match data-stars-total in the lesson page).
    The page of a lesson is found from its id: 'l5-b08a' → 'lop5/bai08a.html' (href is filled in below).
@@ -62,3 +62,12 @@ window.LESSON_GRADES = {
     if (l.id) l.href =l.id.replace(/^l(\d)-b/, 'lop$1/bai') + '.html';
   }
 })();
+
+/* The grade cards on the landing page (index.html). open = the card leads to lop.html?g=N;
+   a closed grade shows "Sắp có" and lop.html sends it back to the landing.
+   Tin học is a subject from Lớp 3 (GDPT 2018): Lớp 1 and 2 have no textbook, so they have no card (Master 2026-12-06). */
+window.GRADE_INFO = {
+  '3': { open: true, sub: 'Tin học 3' },
+  '4': { open: true, sub: 'Tin học 4' },
+  '5': { open: true, sub: 'Tin học 5' }
+};

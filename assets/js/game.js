@@ -63,7 +63,7 @@
   };
 
   /* ---------- boss unlock: a topic's BOSS opens once the learner has 80% of the topic's stars ----------
-     (a BOSS already beaten stays open). Used by the boss menu (index.html) and thuthach.html. */
+     (a BOSS already beaten stays open). Used by the boss menu (lop.html) and thuthach.html. */
   Core.BOSS_UNLOCK = 0.8;
   Core.topicStars = function (grade, topic) {
     var ls = Core.topicLessons(grade, topic), have = 0, total = 0, i;
@@ -181,7 +181,7 @@
       '<p>' + MEDAL_SAY[m] + '</p>' +
       '<p class="result-hint">Huy chương: đồng từ 40% số sao, bạc từ 70%, vàng khi đủ sao. Kim cương: làm đúng ngay lần đầu.</p>' +
       '<div class="bip-actions"><button class="btn" data-k="stay" type="button">Học tiếp bài này</button>' +
-        '<a class="btn" href="' + pre + 'index.html">Về trang chủ</a>' +
+        '<a class="btn" href="' + pre + 'lop.html">Về trang chủ</a>' +
         (next ? '<a class="btn btn-primary" href="' + pre + Core.lessonHref(next) + '">Bài tiếp theo &rsaquo;</a>' : '') + '</div>');
     Core.on(M.$('[data-k="stay"]'), M.close);
     if (m === 'gold' && Core.sound) Core.sound('level');

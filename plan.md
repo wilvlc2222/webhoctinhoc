@@ -145,3 +145,7 @@ Ba việc đầu đã làm và đưa lên mạng 2026-11-16 (ghi trong `DEPLOY_L
   - Bản đồ bài học: đoạn đường Bíp đã đi (từ bài 1 tới chỗ Bíp đứng) tô màu cam đậm (`.map-walked`); học xong hết thì tô cả đường (master dặn thêm).
 - [x] **Rà UI/UX toàn bộ bằng máy quét** — xong 2026-11-16 (chi tiết trong `DEPLOY_LOG.md`): sửa 5 trang tràn ngang trên điện thoại, nới vùng chạm của các nút tí hon trên máy cảm ứng, phím Esc đóng popup. Lần sau rà lại: `tools/uiscan.js` (cách dùng ở đầu tệp).
 - [ ] **Master xem thử trên máy thật** 3 chỗ trên. Còn chưa làm (nếu master muốn): khung ngang, trang chủ ở chế độ bản đồ, 17 bài thành 3 hàng × 204px nên phải cuộn trong khung; hướng sửa là hạ `rowH` hoặc thu nhỏ nút bản đồ.
+
+## 9. Trang chọn lớp (master giao 2026-12-06, xong 2026-12-08)
+
+- [x] `index.html` là trang chọn lớp (3 thẻ Lớp 3, 4, 5); danh sách bài ở `lop.html?g=N`. Lớp 1, 2 bỏ theo lời master (không có SGK). Lớp nào mở do `GRADE_INFO` cuối `assets/js/lessons.js` quyết định; thêm lớp hay đóng lớp thì sửa ở đó và đổi `?v=` của `core.js`.

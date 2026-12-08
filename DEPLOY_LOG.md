@@ -417,3 +417,14 @@
   12 chủ đề đều thắng 2 lần, không lỗi, không tràn 720px; `tools/fit.html?pages=all&solve=1` ALL OK (51 trang).
 - Gộp vào `main` (fast-forward) và master push ngày 2026-12-08 (`bf62f8c`). Bản live: `huongdan.html` có dòng chọn lớp,
   `thuthach.html` bỏ câu `boss: false`, `bossbank.js?v=1208b` có `'5-3'`, `core.js`/`widgets.js?v=1208b` đúng bản mới.
+
+## 2026-12-08 – Trang chọn lớp (Lớp 3–5)
+
+- Master yêu cầu (2026-12-06): trang landing chọn lớp; Lớp 1, Lớp 2 bỏ vì không có SGK Tin học (GDPT 2018 bắt đầu từ Lớp 3). Bố cục master chọn: một thẻ lớn cho mỗi lớp.
+- Làm lại trên `main` mới (đã có Lớp 3 đủ 16 bài, Lớp 5 đã mở); nhánh cũ `claude/landing-page-class-selection-dda4c5` (`b018788`) dựa trên `main` cũ, không gộp.
+- `index.html` cũ đổi tên thành `lop.html` (danh sách bài, đọc lớp từ `?g=N`, nếu không có thì lấy lớp học gần nhất; lớp chưa mở thì quay về trang chọn lớp). Ba nút Lớp 3/4/5 đổi thành "‹ Chọn lớp" + nhãn lớp đang xem.
+- `index.html` mới: Bíp + 3 thẻ Lớp 3, 4, 5, mỗi lớp một màu; thẻ hiện số bài, số sao của em đang đăng nhập, lớp học gần nhất có nhãn "Em đang học". Bài chưa làm (không có `id`) không được đếm.
+- `assets/js/lessons.js`: thêm `GRADE_INFO` (lớp nào mở, dòng chữ dưới tên lớp); cả 3 lớp đều mở.
+- Link "về trang chủ" ở mọi trang bài (`lop3/`, `lop4/`, `lop5/`), `thuthach.html`, `game.js`, `core.js` giờ trỏ về `lop.html`; `huongdan.html`, `giaovien.html` và logo của `lop.html` trỏ về `index.html`.
+- Mọi trang: `core.js?v=1208b` → `?v=1208c`, `main.css?v=1207a` → `?v=1208c`, `lessons.js?v=1208a` → `?v=1208c`.
+- Kiểm tra trên máy tính: `tools/fit.html?pages=all&solve=1` → `ALL OK (51 pages)`; trang chọn lớp vừa khung 1280×720; `lop.html?g=3/4/5` hiện đúng lớp (16/17/18 thẻ bài), không lỗi; `?g=9` quay về trang chọn lớp. Bản Lớp 3–5 trên nhánh cũ đã thử ở 375×812, 800×1280 và màn hình mực (CSS giữ nguyên).

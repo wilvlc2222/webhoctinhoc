@@ -547,7 +547,7 @@
     try { framed = window.self !== window.top; } catch (e) { framed = true; }
     if (!Core.currentName() && !framed && document.querySelector('.step')) {
       var home = document.querySelector('a.brand');
-      window.location.replace((home ? home.getAttribute('href') : '../index.html').replace(/#.*$/, '') + '#ten');
+      window.location.replace((home ? home.getAttribute('href') : '../lop.html').replace(/#.*$/, '') + '#ten');
       return;
     }
     var t = document.getElementById('eink-toggle');
@@ -581,7 +581,7 @@
   })();
 
   /* ---------- popups (.bip-modal): the page behind must not scroll ----------
-     Every popup is a .bip-modal appended to <body> (index.html, game.js, mascot.js). While one is there,
+     Every popup is a .bip-modal appended to <body> (lop.html, game.js, mascot.js). While one is there,
      <html> gets .has-modal (main.css turns scrolling off). Older iPads ignore overflow:hidden on the page,
      so a swipe that is not inside a scrollable popup card is cancelled too. */
   (function () {

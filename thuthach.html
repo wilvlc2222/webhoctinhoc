@@ -6,7 +6,7 @@
 <title>Solo BOSS – Tin học vui</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=1207a">
+<link rel="stylesheet" href="assets/css/main.css?v=1208c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -16,15 +16,15 @@
 <meta name="apple-mobile-web-app-title" content="Tin học vui">
 <script src="assets/js/errbox.js?v=1114j"></script>
 <script src="assets/js/icons.js?v=1114j"></script>
-<script src="assets/js/core.js?v=1208b"></script>
+<script src="assets/js/core.js?v=1208c"></script>
 <script src="assets/js/bossbank.js?v=1208b"></script>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="ico" id="brand-ico"></span>Tin học vui</a>
+    <a class="brand" href="lop.html"><span class="ico" id="brand-ico"></span>Tin học vui</a>
     <div class="topbar-right">
-      <a class="btn btn-small btn-primary" href="index.html">&lsaquo; Về trang chủ</a>
+      <a class="btn btn-small btn-primary" href="lop.html">&lsaquo; Về trang chủ</a>
       <button class="btn btn-small" id="eink-toggle" aria-pressed="false">Màn hình mực</button>
     </div>
   </div>
@@ -203,7 +203,7 @@
 
   function ready() {
     if (bank.length < 4) {
-      screen('<h2>Chưa có thử thách</h2><p>Chủ đề này chưa có đủ câu hỏi để solo với BOSS. Em chọn chủ đề khác nha.</p><a class="btn btn-primary" href="index.html">&lsaquo; Về trang chủ</a>');
+      screen('<h2>Chưa có thử thách</h2><p>Chủ đề này chưa có đủ câu hỏi để solo với BOSS. Em chọn chủ đề khác nha.</p><a class="btn btn-primary" href="lop.html">&lsaquo; Về trang chủ</a>');
       return;
     }
     queue = shuffle(bank.slice());
@@ -260,7 +260,7 @@
     setBug('is-down');
     screen('<h2>Em đã thắng BOSS Bọ Lỗi!</h2><p class="boss-lead">Em đánh bại Bọ Lỗi của chủ đề ' + topic + ' với <b>' + hpMax + '/' + hpMax + ' điểm</b> trong <b>' + secs + '</b> giây, còn <b>' + hearts + '</b> HP.</p>' +
       (first ? '<p class="boss-reward">' + Core.gemIcon + 'Phần thưởng thắng lần đầu: <b>+3 kim cương</b></p>' : '<p>Em đã nhận phần thưởng của thử thách này từ lần thắng trước.</p>') +
-      '<div class="bip-actions"><button class="btn" id="boss-again" type="button">Đấu lại</button><a class="btn btn-primary" href="index.html">&lsaquo; Về trang chủ</a></div>');
+      '<div class="bip-actions"><button class="btn" id="boss-again" type="button">Đấu lại</button><a class="btn btn-primary" href="lop.html">&lsaquo; Về trang chủ</a></div>');
     Core.on(document.getElementById('boss-again'), ready);
     if (Core.sound) Core.sound('level');
     if (Core.react) Core.react('win');
@@ -271,7 +271,7 @@
     stopClock();
     if (Core.music) Core.music(null);
     screen((timeUp ? '<h2>Hết giờ! BOSS thắng lần này</h2><p class="boss-lead">Hết ' + LIMIT / 60 + ' phút rồi. ' : '<h2>BOSS thắng lần này</h2><p class="boss-lead">') + 'Em được <b>' + (hpMax - hp) + '/' + hpMax + ' điểm</b>. Không sao cả! Em xem lại các bài của chủ đề ' + topic + ' rồi đấu lại nha. BOSS còn <b>' + hp + '</b> HP.</p>' +
-      '<div class="bip-actions"><a class="btn" href="index.html">&lsaquo; Về trang chủ</a><button class="btn btn-primary" id="boss-again" type="button">Đấu lại</button></div>');
+      '<div class="bip-actions"><a class="btn" href="lop.html">&lsaquo; Về trang chủ</a><button class="btn btn-primary" id="boss-again" type="button">Đấu lại</button></div>');
     Core.on(document.getElementById('boss-again'), ready);
   }
 
@@ -281,13 +281,13 @@
     screen('<h2>BOSS chưa mở</h2><p class="boss-lead">Em cần có <b>' + s.need + ' sao</b> của chủ đề ' + topic + ' (' + Math.round(Core.BOSS_UNLOCK * 100) + '% số sao) thì mới vào đấu được. ' +
       'Em đang có <b>' + s.have + '/' + s.total + '</b> sao, còn thiếu <b>' + (s.need - s.have) + '</b> sao.</p>' +
       '<div class="boss-unlock">' + Core.bossBar(s) + '</div><p>Em học tiếp các bài của chủ đề này để lấy thêm sao nha.</p>' +
-      '<a class="btn btn-primary" href="index.html">&lsaquo; Về trang chủ</a>');
+      '<a class="btn btn-primary" href="lop.html">&lsaquo; Về trang chủ</a>');
   }
 
   function start() {
     if (started) return;
-    if (!Core.currentName()) { location.replace('index.html#ten'); return; }
-    if (!Core.topicLessons || topic < 1 || topic > 6 || !Core.topicLessons(grade, topic).length) { location.replace('index.html'); return; }
+    if (!Core.currentName()) { location.replace('lop.html#ten'); return; }
+    if (!Core.topicLessons || topic < 1 || topic > 6 || !Core.topicLessons(grade, topic).length) { location.replace('lop.html'); return; }
     started = true;
     main = document.getElementById('boss-main');
     document.getElementById('boss-topic').innerHTML = 'Chủ đề ' + topic + ' · Lớp ' + grade;
