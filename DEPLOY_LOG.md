@@ -392,3 +392,14 @@
 - Mọi trang đổi `main.css?v=1206a` → `?v=1207a` (main đã dùng 1206a cho bản sửa thanh sao), `core.js?v=1123a` → `?v=1206a`,
   `lessons.js?v=1206a`, `bossbank.js?v=1207a`.
 - Kiểm tra trên máy tính sau khi dựng lại: `tools/fit.html?pages=all&solve=1` 46 trang đạt (lop4/bai01 lần đầu 1/9 sao do máy chủ vừa khởi động, chạy lại 9/9); `tools/boss.html` ALL OK lớp 4–5, `?g=3` chủ đề 1–3 đủ 20+. Gộp vào `main` (fast-forward) ngày 2026-12-07, master push.
+
+## 2026-12-07 → 2026-12-08 – Lớp 3: Bài 8–16 (nhánh `claude/lop3-bai08`, chưa đưa lên mạng)
+
+- Master giao: làm xong Lớp 3 Bài 8–16, nguồn VietJack (ghi chú bằng lời của mình ở `docs/sgk/lop3-bai08..16.md`).
+- `lop3/bai08.html` … `bai16.html` (7, 8, 7, 6, 7, 6, 7, 7, 7 sao); không emoji. Widget mới riêng trang:
+  `treeFill` (Bài 8), hệ Mặt Trời (Bài 12), trò chơi chuột 5 mức và cuộn trang chiếu (Bài 13).
+- `widgets.js?v=1207a`: Core.order nhận `howto`. `blocklab.js?v=1207a`: nhận `blocks` (lớp 3 không có khối "lặp lại"),
+  level không có `goal` thì chỉ cần nhặt hết sao.
+- `lessons.js?v=1208a`, `bossbank.js?v=1208a` (thêm 30 câu cho chủ đề 3-4, 3-5, 3-6).
+- Kiểm tra trên máy: `tools/fit.html?pages=all&solve=1` → ALL OK (51 trang, đủ sao); `tools/boss.html` → ALL OK (12 chủ đề, 20+ câu).
+- Chờ master: gộp vào `main` và push.

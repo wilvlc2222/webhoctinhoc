@@ -39,7 +39,7 @@ Bản live (GitHub Pages, repo `wilvlc2222/webhoctinhoc`) đi theo `main`; lịc
 - [x] Danh sách bài lặp ở hai chỗ — xong 2026-11-13: `tools/fit.html` lấy số bài từ `lessons.js`; số sao trên trang bài lấy từ `lessons.js` (`Core.renderStars`), `data-stars-total` trong từng trang chỉ còn là số dự phòng lúc danh sách chưa nạp xong.
 - Ghi chú (không phải lỗi): Kindle không có Web Audio nên im lặng, không có nút nhạc, nút âm thanh.
 
-## 3b. Lớp 3 – đang làm (master giao 2026-12-06, mỗi bài một phiên)
+## 3b. Lớp 3 – đủ 16 bài (master giao 2026-12-06; Bài 8–16 xong 2026-12-08, chờ đưa lên mạng)
 
 Nguồn: `SGK Tin học 3-mau.pdf` (bản mẫu 40 trang, tới trang sách 39: đủ Bài 1–7, Bài 8 chỉ có 2 trang đầu; trang PDF = trang sách + 1;
 nằm cạnh hai PDF kia, không đưa lên git). Mục lục: `docs/sgk/lop3-muc-luc.md`. Đọc trang PDF: Windows.Data.Pdf qua
@@ -56,7 +56,7 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
   phỏng tìm trong máy và trên Internet), bai07 Sắp xếp để dễ tìm (8: tìm cục gôm trong đống lộn xộn và trong khay,
   sáu bài xếp nhóm). Ghi chép sách: `docs/sgk/lop3-bai02..07.md`. Bỏ hết emoji / kí hiệu dingbat ở lop3 (Kindle có
   thể không hiện). `fit.html?pages=all&solve=1`: 42 trang ALL OK. Master cần đọc duyệt câu chữ.
-- [ ] **Bài 8–16 (master chọn VietJack, 2026-12-07)**, mỗi bài một phiên, theo thứ tự. Nguồn mỗi bài: trang giải
+- [x] **Bài 8–16 (master chọn VietJack, 2026-12-07)**, mỗi bài một phiên, theo thứ tự. Nguồn mỗi bài: trang giải
   `https://vietjack.com/tin-hoc-3-kn/bai-N-<ten>.jsp` (đủ hoạt động, câu hỏi, đáp án, số trang sách) + trang lý thuyết
   `.../ly-thuyet-bai-N-...jsp` (phần giải thích, ghi nhớ); link từng bài lấy ở `https://vietjack.com/tin-hoc-3-kn/index.jsp`.
   Đọc bằng `get_page_text` / JS lấy chữ của `.middle-col`, ghi tóm tắt bằng lời của mình ra `docs/sgk/lop3-baiNN.md`
@@ -74,10 +74,15 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
   - [x] Bài 9–14 xong trên nhánh `claude/lop3-bai08` (2026-12-07), fit ALL OK từng bài; ghi chú sách trong `docs/sgk/lop3-bai09..16.md`
     (đã có cả ghi chú Bài 15, 16). widgets.js: Core.order nhận `howto`; blocklab.js: nhận `blocks` (lớp 3 bỏ "lặp lại"),
     trang lớp 3 dùng ?v=1207a; index.html dùng lessons.js?v=1207c.
-  - [ ] Bài 15 (match điều kiện, số khẩn cấp 111–115, "Nếu… thì…", BlockLab lấy sách / lấy quả cầu, sort phân rác) và
-    Bài 16 (thứ tự việc nhỏ, pick việc dùng máy tính, Slides "Trong hoa", Slides "Que huong", BlockLab "Em làm rô-bốt" 5×5).
-  - [ ] Kiểm BOSS `tools/boss.html?g=3` (chủ đề 3-4, 3-5, 3-6 cần ≥20 câu; thiếu thì thêm BOSS_EXTRA trong bossbank.js, tăng ?v
-    trong thuthach.html), fit `pages=all&solve=1`, rồi DEPLOY_LOG + memory; master push để đưa lên mạng.
+  - [x] Bài 15 (2026-12-08, 7 sao: điều kiện, số khẩn cấp 111–115, "Nếu… thì…", chuyển câu, BlockLab lấy sách / lấy
+    quả cầu, phân loại rác) và Bài 16 (2026-12-08, 9 phần, 7 sao: sản phẩm của nhóm Minh, thứ tự 4 việc nhỏ, chọn việc
+    làm trên máy tính, Slides "Trong hoa", ghép việc nhỏ, Slides "Que huong em", BlockLab "Em làm rô-bốt" 5×5 không cờ).
+    `lessons.js?v=1208a`.
+  - [x] BOSS lớp 3 (2026-12-08): thêm `BOSS_EXTRA['3-4']` 13 câu, `['3-5']` 4 câu, `['3-6']` 13 câu → 22 / 23 / 22 câu;
+    `thuthach.html` nạp `bossbank.js?v=1208a`. `boss.html` (mọi lớp) ALL OK 12 chủ đề; `fit.html?pages=all&solve=1`
+    ALL OK 51 trang.
+  - [ ] **Master:** gộp nhánh `claude/lop3-bai08` vào `main` rồi push để đưa Bài 8–16 lên mạng; đọc duyệt câu chữ
+    Bài 8–16 và 30 câu BOSS mới; có sách thật thì soát lại.
 - [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
   thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
 - [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
