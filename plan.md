@@ -39,7 +39,7 @@ Bản live (GitHub Pages, repo `wilvlc2222/webhoctinhoc`) đi theo `main`; lịc
 - [x] Danh sách bài lặp ở hai chỗ — xong 2026-11-13: `tools/fit.html` lấy số bài từ `lessons.js`; số sao trên trang bài lấy từ `lessons.js` (`Core.renderStars`), `data-stars-total` trong từng trang chỉ còn là số dự phòng lúc danh sách chưa nạp xong.
 - Ghi chú (không phải lỗi): Kindle không có Web Audio nên im lặng, không có nút nhạc, nút âm thanh.
 
-## 3b. Lớp 3 – đủ 16 bài (master giao 2026-12-06; Bài 8–16 xong 2026-12-08, chờ đưa lên mạng)
+## 3b. Lớp 3 – đủ 16 bài (master giao 2026-12-06; Bài 8–16 lên mạng 2026-12-08)
 
 Nguồn: `SGK Tin học 3-mau.pdf` (bản mẫu 40 trang, tới trang sách 39: đủ Bài 1–7, Bài 8 chỉ có 2 trang đầu; trang PDF = trang sách + 1;
 nằm cạnh hai PDF kia, không đưa lên git). Mục lục: `docs/sgk/lop3-muc-luc.md`. Đọc trang PDF: Windows.Data.Pdf qua
@@ -81,8 +81,8 @@ PowerShell (script mẫu: render ra PNG rồi Read), mỗi bài đọc ảnh m�
   - [x] BOSS lớp 3 (2026-12-08): thêm `BOSS_EXTRA['3-4']` 13 câu, `['3-5']` 4 câu, `['3-6']` 13 câu → 22 / 23 / 22 câu;
     `thuthach.html` nạp `bossbank.js?v=1208a`. `boss.html` (mọi lớp) ALL OK 12 chủ đề; `fit.html?pages=all&solve=1`
     ALL OK 51 trang.
-  - [ ] **Master:** gộp nhánh `claude/lop3-bai08` vào `main` rồi push để đưa Bài 8–16 lên mạng; đọc duyệt câu chữ
-    Bài 8–16 và 30 câu BOSS mới; có sách thật thì soát lại.
+  - [x] Lên mạng 2026-12-08 (`640a706`, master push).
+  - [ ] **Master:** đọc duyệt câu chữ Bài 8–16 và 30 câu BOSS mới; có sách thật thì soát lại.
 - [x] Solo BOSS lớp 3 (`tools/boss.html?g=3`): chủ đề 1 có 34 câu; chủ đề 2 và 3 mỗi chủ đề 5 câu từ bài + 15 câu
   thêm `BOSS_EXTRA['3-2']`, `['3-3']` = 20. Chủ đề 4–6 chờ bài. `thuthach.html` nạp `bossbank.js?v=1206b`.
 - [ ] Trang hướng dẫn và lời chào chưa nhắc Lớp 3 (lời chào hiện là câu chung, không cần đổi).
